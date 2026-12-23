@@ -1,0 +1,465 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const [lead, ...rest] = posts;
+const formatDate = (date: Date) =>
+  `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+const latest = posts[0]?.data.date;
+---
+
+<BaseLayout
+  title="写作"
+  description="关于 MIT 开源插件 AI Debug Assistant 的实现与边界、VideoRec 与 AI 问数的设计笔记，以及为什么作品集应该先放可复核的证据。工程复盘与设计笔记。"
+>
+  <header class="page-hero writing-hero">
+    <div class="container page-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>写作</span>
+      </nav>
+      <p class="eyebrow">NOTES <span aria-hidden="true">/</span> 02</p>
+      <div class="writing-hero__grid">
+        <h1 class="page-hero__title">把设计写清楚，<br /><em>再动手</em>。</h1>
+        <div class="writing-hero__aside">
+          <p class="page-hero__dek">
+            比“我觉得这个架构不错”更有用的，是每个选择背后的约束、被放弃的替代方案，以及下一步怎么证明它——无论是尚未开始的设计方案，还是已经写进仓库的代码。
+          </p>
+          <div class="page-hero__meta">
+            <span class="pill pill--orange">{posts.length} 篇笔记</span>
+            {latest && <span class="pill">最近更新 {formatDate(latest)}</span>}
+            <span class="pill">每篇约 5–7 分钟</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {lead && (
+    <section class="section notes" aria-labelledby="notes-title">
+      <div class="container">
+        <div class="notes__head">
+          <h2 class="mono" id="notes-title">ALL NOTES / 全部笔记</h2>
+          <p>从新到旧。既有 MIT 开源插件的工程复盘，也有两个尚未开始的项目设计方案，以及这个作品集自己的构建日志。</p>
+        </div>
+
+        <a class="note-lead" href={`/writing/${lead.id}/`}>
+          <div class="note-lead__left">
+            <span class="note-lead__no mono">01</span>
+            <p class="eyebrow eyebrow--light">LATEST <span aria-hidden="true">/</span> {lead.data.series}</p>
+            <h2 class="note-lead__title">{lead.data.title}</h2>
+          </div>
+          <div class="note-lead__right">
+            <p class="note-lead__desc">{lead.data.description}</p>
+            <div class="note-lead__meta mono">
+              <time datetime={lead.data.date.toISOString()}>{formatDate(lead.data.date)}</time>
+              <span>{lead.data.readingTime ?? '阅读笔记'}</span>
+            </div>
+            <span class="btn btn--light btn--small note-lead__cta">
+              读这篇笔记 <span class="arrow" aria-hidden="true">→</span>
+            </span>
+            <span class="note-lead__stamp mono" aria-hidden="true">FIELD NOTE<br />2026</span>
+          </div>
+        </a>
+
+        <div class="note-list">
+          {
+            rest.map((post, index) => (
+              <a class="note-card" href={`/writing/${post.id}/`}>
+                <div class="note-card__top mono">
+                  <span>NOTE {String(index + 2).padStart(2, '0')}</span>
+                  <span>{post.data.series}</span>
+                </div>
+                <h2>{post.data.title}</h2>
+                <p class="note-card__desc">{post.data.description}</p>
+                <div class="note-card__foot mono">
+                  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                  <span>{post.data.readingTime ?? '阅读笔记'}</span>
+                  <span class="note-card__arrow" aria-hidden="true">→</span>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="writing-rules" aria-labelledby="rules-title">
+    <div class="container writing-rules__grid">
+      <div>
+        <p class="eyebrow eyebrow--light">HOW I WRITE <span aria-hidden="true">/</span> 写作约定</p>
+        <h2 id="rules-title">不写没有口径的数字，<br />也不写没做过的结论。</h2>
+      </div>
+      <ol class="writing-rules__list">
+        <li>
+          <span class="mono">01</span>
+          <div>
+            <h3>数字带身份</h3>
+            <p>设计目标、验收线、实测结果分开写。没有实测，就不把目标写成成绩。</p>
+          </div>
+        </li>
+        <li>
+          <span class="mono">02</span>
+          <div>
+            <h3>限制写在前面</h3>
+            <p>先说你不能做什么、数据是怎么造的、哪些条件没验证；再谈结构上的选择。</p>
+          </div>
+        </li>
+        <li>
+          <span class="mono">03</span>
+          <div>
+            <h3>结论必须能复核</h3>
+            <p>每个判断尽量给到可复现的输入、指标口径和失败样例，而不是只给“效果不错”。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="writing-end">
+    <div class="container writing-end__inner">
+      <div>
+        <p class="eyebrow">OPEN TO TALK</p>
+        <h2>你在招 AI 应用、Java 后端或全栈方向的人？<br /><em>我们可以从一张架构图，或一段真实代码聊起。</em></h2>
+      </div>
+      <a class="btn btn--primary" href="/contact/">给我留句话 <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .writing-hero {
+    background:
+      radial-gradient(50rem 25rem at 100% -10%, rgba(236, 89, 40, 0.18), transparent 65%),
+      var(--paper);
+  }
+
+  .writing-hero .page-hero__crumb {
+    margin-bottom: clamp(1.8rem, 4vw, 3rem);
+  }
+
+  .writing-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+
+  .writing-hero__aside .page-hero__dek {
+    margin-top: 0;
+  }
+
+  .notes {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .notes__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.7rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .notes__head h2 {
+    color: var(--orange-deep);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .notes__head p {
+    max-width: 36rem;
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.75;
+  }
+
+  .note-lead {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(1.8rem, 5vw, 4rem);
+    overflow: hidden;
+    padding: clamp(1.8rem, 4vw, 3.4rem);
+    border-radius: 20px;
+    background:
+      radial-gradient(36rem 24rem at 90% 0%, rgba(236, 89, 40, 0.33), transparent 65%),
+      var(--green-deep);
+    color: var(--cream);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+
+  .note-lead:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--orange);
+  }
+
+  .note-lead__no {
+    display: block;
+    margin-bottom: 0.7rem;
+    color: var(--orange-bright);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .note-lead__title {
+    max-width: 15em;
+    margin-top: 1.1rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 4.3vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .note-lead__right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 0.4rem;
+  }
+
+  .note-lead__desc {
+    color: var(--cream-soft);
+    font-size: 0.99rem;
+    line-height: 1.95;
+  }
+
+  .note-lead__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    margin-top: 1.15rem;
+    color: var(--cream-soft);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+  }
+
+  .note-lead__cta {
+    margin-top: 1.5rem;
+  }
+
+  .note-lead__stamp {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 0.3rem 0.45rem;
+    border: 1px solid rgba(245, 237, 221, 0.3);
+    color: rgba(245, 237, 221, 0.55);
+    font-size: 0.58rem;
+    letter-spacing: 0.09em;
+    line-height: 1.55;
+    text-align: center;
+    transform: rotate(4deg);
+  }
+
+  .note-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+  }
+
+  .note-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 19rem;
+    padding: 1.5rem 1.5rem 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--paper-bright);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+
+  .note-card:hover {
+    border-color: var(--ink);
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .note-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 0.8rem;
+    color: var(--ink-faint);
+    font-size: 0.63rem;
+    letter-spacing: 0.05em;
+  }
+
+  .note-card__top > span:first-child {
+    color: var(--orange-deep);
+  }
+
+  .note-card h2 {
+    margin-top: 1.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.34;
+    text-wrap: balance;
+  }
+
+  .note-card__desc {
+    flex: 1;
+    margin-top: 0.8rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .note-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 1rem;
+    margin-top: 1.4rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-faint);
+    font-size: 0.64rem;
+  }
+
+  .note-card__arrow {
+    margin-left: auto;
+    color: var(--orange-deep);
+    font-size: 1rem;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .note-card:hover .note-card__arrow {
+    transform: translateX(4px);
+  }
+
+  .writing-rules {
+    margin-top: var(--section-y);
+    padding-block: var(--section-y);
+    background: var(--green-deep);
+    color: var(--cream);
+  }
+
+  .writing-rules__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: start;
+  }
+
+  .writing-rules h2 {
+    margin-top: 0.9rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+
+  .writing-rules__list {
+    border-top: 1px solid var(--line-cream);
+  }
+
+  .writing-rules__list li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--line-cream);
+  }
+
+  .writing-rules__list li > span {
+    padding-top: 0.25rem;
+    color: var(--orange-bright);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+
+  .writing-rules__list h3 {
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+  }
+
+  .writing-rules__list p {
+    margin-top: 0.25rem;
+    color: var(--cream-soft);
+    font-size: 0.9rem;
+    line-height: 1.9;
+  }
+
+  .writing-end {
+    padding-block: clamp(3.2rem, 7vw, 6rem);
+    background: var(--paper);
+  }
+
+  .writing-end__inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.6rem 3rem;
+  }
+
+  .writing-end h2 {
+    margin-top: 0.8rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3.8vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .writing-end h2 em {
+    color: var(--orange-deep);
+    font-style: normal;
+  }
+
+  @media (max-width: 900px) {
+    .writing-hero__grid,
+    .note-lead,
+    .writing-rules__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .note-lead__title {
+      max-width: 17em;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .note-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .note-card {
+      min-height: 0;
+    }
+
+    .note-lead__stamp {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .note-lead {
+      border-radius: 15px;
+    }
+
+    .note-lead:hover {
+      box-shadow: 5px 5px 0 var(--orange);
+    }
+  }
+</style>

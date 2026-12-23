@@ -1,0 +1,354 @@
+---
+interface Props {
+  kind: 'recommendation' | 'llm';
+}
+
+const { kind } = Astro.props;
+---
+
+{
+  kind === 'recommendation' ? (
+    <div class="motif motif--rec" aria-hidden="true">
+      <div class="motif__top">
+        <span>5-WAY RECALL</span>
+        <span class="motif__top-right">
+          <span class="motif__dot" /> 并行 · 单路 20ms 超时
+        </span>
+      </div>
+
+      <div class="motif__channels">
+        <span class="channel channel--hot">热门</span>
+        <span class="channel">ItemCF</span>
+        <span class="channel">标签</span>
+        <span class="channel">新内容</span>
+        <span class="channel channel--vector">向量 <i>+</i></span>
+      </div>
+      <div class="motif__bus" />
+
+      <div class="motif__stages">
+        <div class="stage">
+          <span class="stage__kicker">01 / COARSE</span>
+          <strong>粗排</strong>
+          <span class="stage__meta">5 路 → 200</span>
+        </div>
+        <span class="motif__arrow">→</span>
+        <div class="stage">
+          <span class="stage__kicker">02 / RERANK</span>
+          <strong>重排</strong>
+          <span class="stage__meta">规则 · LR · 打散</span>
+        </div>
+        <span class="motif__arrow">→</span>
+        <div class="stage stage--result">
+          <span class="stage__kicker">03 / SERVE</span>
+          <strong>Top K</strong>
+          <span class="stage__meta">Top 20 · 兜底</span>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="motif motif--llm" aria-hidden="true">
+      <div class="motif__top">
+        <span>QUESTION → ANSWER</span>
+        <span class="motif__top-right">
+          <span class="motif__dot" /> 只读 · 可审计
+        </span>
+      </div>
+
+      <div class="question">
+        <span class="question__mark">Q</span>
+        <p>“上月华东区，回款率最高的 5 个客户？”</p>
+      </div>
+
+      <div class="motif__pipeline">
+        <div class="pnode">
+          <span class="pnode__no">01 / MAP</span>
+          <strong>语义层</strong>
+          <small>指标 · 维度 · 口径</small>
+        </div>
+        <span class="motif__arrow">→</span>
+        <div class="pnode pnode--guard">
+          <span class="pnode__no">02 / GUARD</span>
+          <strong>SQL 守卫</strong>
+          <small>只读 · 行级过滤</small>
+        </div>
+        <span class="motif__arrow">→</span>
+        <div class="pnode pnode--result">
+          <span class="pnode__no">03 / ANSWER</span>
+          <strong>答案+证据</strong>
+          <small>结果 · SQL · 口径</small>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .motif {
+    margin-top: 1.2rem;
+    padding-top: 0.86rem;
+    border-top: 1px solid var(--card-line);
+    color: var(--card-fg);
+  }
+
+  .motif__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    color: var(--card-muted);
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .motif__top-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  .motif__dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--card-accent);
+  }
+
+  .motif__channels {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+
+  .channel {
+    position: relative;
+    padding: 0.38rem 0.2rem;
+    border: 1px solid var(--card-line);
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--card-fg) 4%, transparent);
+    font-size: 0.66rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .channel::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 11px;
+    background: var(--card-line);
+  }
+
+  .channel--hot {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .channel--hot::after {
+    background: var(--orange);
+  }
+
+  .channel--vector {
+    border-style: dashed;
+  }
+
+  .channel--vector i {
+    color: var(--card-accent);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .motif__bus {
+    position: relative;
+    height: 1px;
+    margin: 8px 10% 0;
+    background: var(--card-line);
+  }
+
+  .motif__bus::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 15px;
+    background: var(--card-line);
+  }
+
+  .motif__stages,
+  .motif__pipeline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.35rem;
+    margin-top: 0.95rem;
+  }
+
+  .stage,
+  .pnode {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.62rem 0.62rem 0.56rem;
+    border: 1px solid var(--card-line);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--card-fg) 4%, transparent);
+  }
+
+  .stage__kicker,
+  .pnode__no {
+    color: var(--card-muted);
+    font-family: var(--font-mono);
+    font-size: 0.51rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .stage strong,
+  .pnode strong {
+    margin-top: 0.1rem;
+    font-family: var(--font-serif);
+    font-size: clamp(0.95rem, 1.35vw, 1.22rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .stage__meta,
+  .pnode small {
+    margin-top: 0.08rem;
+    color: var(--card-muted);
+    font-size: 0.61rem;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .stage--result,
+  .pnode--result {
+    border-color: var(--card-accent);
+  }
+
+  .stage--result .stage__kicker,
+  .pnode--result .pnode__no {
+    color: var(--card-accent);
+  }
+
+  .motif__arrow {
+    align-self: center;
+    color: var(--card-accent);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1;
+  }
+
+  .question {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.62rem;
+    margin-top: 0.9rem;
+    padding: 0.62rem 0.74rem;
+    border-left: 2px solid var(--orange);
+    border-radius: 0 7px 7px 0;
+    background: color-mix(in srgb, var(--card-fg) 6%, transparent);
+  }
+
+  .question__mark {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .question p {
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.65;
+  }
+
+  .pnode--guard {
+    border-color: var(--orange);
+    background: color-mix(in srgb, var(--orange) 11%, transparent);
+  }
+
+  .pnode--guard .pnode__no {
+    color: var(--card-accent);
+  }
+
+  .pnode--result {
+    border-color: var(--card-fg);
+  }
+
+  .pnode--result .pnode__no {
+    color: var(--card-accent);
+  }
+
+  @media (max-width: 480px) {
+    .motif {
+      margin-top: 1rem;
+    }
+
+    .channel {
+      padding-inline: 0.1rem;
+      font-size: 0.59rem;
+    }
+
+    .motif__stages,
+    .motif__pipeline {
+      gap: 0.22rem;
+    }
+
+    .stage,
+    .pnode {
+      padding: 0.52rem 0.38rem 0.45rem;
+    }
+
+    .stage strong,
+    .pnode strong {
+      font-size: 0.86rem;
+    }
+
+    .stage__meta,
+    .pnode small {
+      font-size: 0.56rem;
+    }
+
+    .stage__kicker,
+    .pnode__no {
+      font-size: 0.44rem;
+      letter-spacing: 0.02em;
+    }
+
+    .motif__arrow {
+      font-size: 0.62rem;
+    }
+
+    .question p {
+      font-size: 0.79rem;
+    }
+  }
+</style>

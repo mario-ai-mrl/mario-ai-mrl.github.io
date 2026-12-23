@@ -1,0 +1,26 @@
+{
+  "name": "mario-portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A zero-cost, content-driven portfolio site for Mario — AI applications, Java backend and full-stack work.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "assets": "node scripts/make-assets.mjs",
+    "qa": "node scripts/qa.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright-core": "^1.66.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

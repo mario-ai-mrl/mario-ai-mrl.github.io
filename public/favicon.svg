@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MARIO / 马睿隆">
+  <rect width="64" height="64" rx="15" fill="#173a2f"/>
+  <path d="M16 49V15h10l6 12 6-12h10v34H38V29l-6 13-6-13v20z" fill="#f5eddd"/>
+  <circle cx="52" cy="16" r="4.2" fill="#ff7b4a"/>
+</svg>

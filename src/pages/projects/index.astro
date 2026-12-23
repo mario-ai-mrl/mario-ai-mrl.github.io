@@ -1,0 +1,757 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { AI_DEBUG_REPO, EVIDENCE_CHAIN } from '../../data/content';
+import { SITE } from '../../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const aiDebugPage = projects.find((project) => project.id === AI_DEBUG_REPO.projectId);
+const flagshipProjects = projects.filter((project) => project.id !== AI_DEBUG_REPO.projectId);
+const planned = EVIDENCE_CHAIN.filter((item) => item.kind !== '上游贡献');
+
+// AI_DEBUG_REPO is always shown, even while its case-study markdown is still being written.
+const publicSourceCount = 1;
+const flagshipCount = flagshipProjects.length;
+const totalCount = publicSourceCount + flagshipCount;
+const asOf = SITE.updatedAt.replaceAll('-', '.');
+const numerals = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十'];
+const cn = (value: number) => numerals[value] ?? String(value);
+
+const aiDebugHref = aiDebugPage ? AI_DEBUG_REPO.href : AI_DEBUG_REPO.repo;
+const aiDebugExternal = !aiDebugPage;
+const aiDebugStack = aiDebugPage?.data.stack ?? ['Kotlin', 'IntelliJ Platform', 'Gradle', 'LLM APIs', 'Loki'];
+const flagshipNames = flagshipProjects.map((project) => project.data.cardTitle ?? project.data.title).join('、');
+const licenseHref = `${AI_DEBUG_REPO.repo}/blob/main/LICENSE.md`;
+
+const plannedStatus: Record<string, string> = {
+  queued: '排队中 · 未开始',
+  planned: '计划中 · 未开始',
+  building: '进行中',
+};
+
+const readingOrder = [
+  {
+    no: '01',
+    title: '先看 AI Debug Assistant',
+    detail: '先看已经发生的：一个以 MIT License 开源的 IntelliJ IDEA 排障插件，怎样收集 4 类上下文、让补丁先过 diff 确认。它没有自动化测试或量化评测数据。',
+    href: aiDebugHref,
+    external: aiDebugExternal,
+    cta: 'MIT 开源 · 已公开仓库',
+  },
+  {
+    no: '02',
+    title: '再看 VideoRec',
+    detail: '看一个尚未开始的推荐在线服务设计：怎样用 150ms 预算把召回、排序、超时与兜底安排清楚。目前只有设计目标，没有仓库或实测。',
+    href: '/projects/video-rec/',
+    external: false,
+    cta: '计划中 · 尚未开始',
+  },
+  {
+    no: '03',
+    title: '再看 AI 问数',
+    detail: '看尚未开始的 NL2SQL 设计方案：22 张 ERP 表上，语义层、SQL 守卫与 50 题验收线怎样配合。',
+    href: '/projects/ai-ask-data/',
+    external: false,
+    cta: '计划中 · 尚未开始',
+  },
+  {
+    no: '04',
+    title: '最后看判断',
+    detail: '延迟预算、NL2SQL 防线，以及为什么“能复核”比 demo 重要——设计判断都收在这里。',
+    href: '/writing/',
+    external: false,
+    cta: '设计笔记',
+  },
+];
+---
+
+<BaseLayout
+  title="项目"
+  description={`${totalCount} 个项目：AI Debug Assistant 已以 MIT License 开源；${flagshipNames} 尚未开始，只有设计目标与验收线。已开源的写清实现与缺口，计划中的不冒充实测。`}
+>
+  <header class="page-hero projects-hero">
+    <div class="container page-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>项目</span>
+      </nav>
+      <p class="eyebrow">SELECTED WORK <span aria-hidden="true">/</span> 01</p>
+      <h1 class="page-hero__title">{cn(publicSourceCount)}个已 MIT 开源，<br /><em>{cn(flagshipCount)}个仍在计划</em>。</h1>
+      <p class="page-hero__dek">
+        先看已经以 MIT License 开源的 AI Debug Assistant，再看尚未开始的 VideoRec 与 AI 问数——它们目前只有设计目标。每个数字都标清口径：设计目标、验收线、实测结果，互不冒充。
+      </p>
+      <div class="page-hero__meta">
+        <span class="pill pill--orange">{totalCount} 个项目 · {publicSourceCount} 个已开源</span>
+        <span class="pill">{flagshipCount} 个计划中 · 尚未开始</span>
+        <span class="pill">AI Debug Assistant · MIT License（OSI 开源）</span>
+        <span class="pill">状态截至 {asOf}</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section projects-list" aria-labelledby="work-title">
+    <div class="container">
+      <div class="projects-list__head">
+        <h2 id="work-title" class="mono">THE WORK / {totalCount} 个项目</h2>
+        <p>一个以 MIT License 开源的 IDE 排障插件，两个尚未开始的项目。已开源的给仓库与案例，计划中的只写设计目标。</p>
+      </div>
+
+      <article class="public-source" aria-labelledby="public-source-title">
+        <div class="public-source__top mono">
+          <span class="public-source__tag">OPEN SOURCE / MIT 开源</span>
+          <span class="public-source__badge">{AI_DEBUG_REPO.license}</span>
+        </div>
+        <div class="public-source__body">
+          <div class="public-source__copy">
+            <p class="public-source__kicker mono">INTELLIJ IDEA PLUGIN · AI DEBUGGING</p>
+            <h3 class="public-source__title" id="public-source-title">
+              <a
+                href={aiDebugHref}
+                target={aiDebugExternal ? '_blank' : undefined}
+                rel={aiDebugExternal ? 'noopener noreferrer' : undefined}
+              >
+                {AI_DEBUG_REPO.name} <span aria-hidden="true">↗</span>
+              </a>
+            </h3>
+            <p class="public-source__summary">{AI_DEBUG_REPO.summary}</p>
+            <p class="public-source__stack mono">{aiDebugStack.slice(0, 5).join(' · ')}</p>
+          </div>
+          <dl class="public-source__facts" aria-label="AI Debug Assistant 项目事实">
+            {
+              AI_DEBUG_REPO.facts.map((fact) => (
+                <div class="public-fact">
+                  <dt>{fact.label}</dt>
+                  <dd class="public-fact__value">{fact.value}</dd>
+                  <dd class="public-fact__note">{fact.note}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+        <div class="public-source__foot">
+          <a
+            class="btn btn--light btn--small"
+            href={aiDebugHref}
+            target={aiDebugExternal ? '_blank' : undefined}
+            rel={aiDebugExternal ? 'noopener noreferrer' : undefined}
+          >
+            {aiDebugPage ? '读完整案例' : '去 GitHub 看源码'} <span class="arrow" aria-hidden="true">{aiDebugExternal ? '↗' : '→'}</span>
+          </a>
+          <a class="text-link text-link--light public-source__repo" href={AI_DEBUG_REPO.repo} target="_blank" rel="noopener noreferrer">
+            GitHub 仓库 <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link text-link--light public-source__repo" href={licenseHref} target="_blank" rel="noopener noreferrer">
+            MIT LICENSE <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      {
+        flagshipProjects.length > 0 && (
+          <>
+            <p class="project-grid__label mono">PLANNED PROJECTS / {flagshipCount} 个计划中项目 · 尚未开始</p>
+            <p class="project-grid__note">VideoRec 与 AI 问数都还没有开始：目前只有设计目标与验收线，没有代码、仓库或实测结果。下面的数字全部是待验证目标。</p>
+            <div class="project-grid">
+              {flagshipProjects.map((project) => <ProjectCard project={project} />)}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="reading-order" aria-labelledby="order-title">
+    <div class="container">
+      <div class="reading-order__head">
+        <p class="eyebrow">READING PATH <span aria-hidden="true">/</span> 建议阅读顺序</p>
+        <h2 class="section-title" id="order-title">先看问题，<em>再看边界</em>。</h2>
+      </div>
+      <ol class="reading-order__grid">
+        {
+          readingOrder.map((item) => (
+            <li class="reading-order__item">
+              <span class="reading-order__no mono">{item.no}</span>
+              <p class="reading-order__kicker mono">{item.cta}</p>
+              <h3 class="reading-order__title">{item.title}</h3>
+              <p class="reading-order__detail">{item.detail}</p>
+              <a
+                class="text-link reading-order__link"
+                href={item.href}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+              >
+                开始阅读 <span class="arrow" aria-hidden="true">{item.external ? '↗' : '→'}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section planned" aria-labelledby="planned-title">
+    <div class="container planned__grid">
+      <div>
+        <p class="eyebrow">WHAT COMES NEXT <span aria-hidden="true">/</span> 下一步计划</p>
+        <h2 class="section-title" id="planned-title">开源只是第一步，<br /><em>把可复用的部分拆出来</em>。</h2>
+        <p class="section-dek">
+          “足量的开源项目”不是多写几个 demo，而是把项目里最难复用的能力拆成独立组件、公开复现与上游小 PR。这些还都是计划，尚未开始，没有仓库或实测。
+        </p>
+        <a class="btn btn--ghost btn--small planned__cta" href="/contributions/#roadmap">看完整公开路线 <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="planned__list">
+        {
+          planned.map((item) => (
+            <li class="planned__item">
+              <div class="planned__meta mono">
+                <span>{item.id}</span>
+                <span>{item.kind}</span>
+                <span class="planned__when">{item.when} · {plannedStatus[item.status] ?? '未开始'}</span>
+              </div>
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <div class="tags">
+                {item.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="projects-foot">
+    <div class="container projects-foot__inner">
+      <div>
+        <p class="eyebrow eyebrow--light">EVIDENCE FIRST</p>
+        <h2>MIT 已开源，<br />其余仍是计划。</h2>
+      </div>
+      <div class="projects-foot__side">
+        <p>
+          截至 {asOf}：AI Debug Assistant 已以 MIT License 开源（OSI 开源），仓库有真实代码与许可证，但没有自动化测试或量化评测数据。VideoRec 与 AI 问数尚未开始：目前只有设计目标与验收线，没有代码、仓库或实测结果。各项目的状态与证据各自写清，不用计划冒充成绩。
+        </p>
+        <div class="projects-foot__actions">
+          <a class="btn btn--light btn--small" href="/contributions/#license">看 MIT 许可证 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="text-link text-link--light" href="/contributions/#roadmap">看公开路线 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="text-link text-link--light" href={licenseHref} target="_blank" rel="noopener noreferrer">读 MIT LICENSE <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .projects-hero {
+    background:
+      radial-gradient(60rem 28rem at 95% -20%, rgba(236, 89, 40, 0.16), transparent 65%),
+      var(--paper);
+  }
+
+  .projects-hero .eyebrow {
+    margin-bottom: 1rem;
+  }
+
+  .projects-hero .page-hero__title {
+    max-width: 11em;
+  }
+
+  .projects-hero .page-hero__dek {
+    max-width: 48rem;
+  }
+
+  .projects-list {
+    padding-top: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .projects-list__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .projects-list__head h2 {
+    color: var(--orange-deep);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .projects-list__head p {
+    color: var(--ink-soft);
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+
+  .public-source {
+    position: relative;
+    padding: clamp(1.35rem, 2.6vw, 2rem);
+    margin-bottom: clamp(2rem, 3.4vw, 2.8rem);
+    overflow: hidden;
+    border: 1px solid var(--ink);
+    border-radius: 23px;
+    background: var(--green);
+    color: var(--cream);
+    box-shadow: 7px 7px 0 var(--orange);
+  }
+
+  .public-source::after {
+    content: "";
+    position: absolute;
+    right: -11rem;
+    bottom: -18rem;
+    width: 34rem;
+    height: 34rem;
+    border: 1px solid var(--line-cream);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4.5rem rgba(245, 237, 221, 0.025), 0 0 0 9rem rgba(245, 237, 221, 0.02);
+    pointer-events: none;
+  }
+
+  .public-source__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line-cream);
+    font-size: 0.63rem;
+    letter-spacing: 0.08em;
+  }
+
+  .public-source__tag {
+    color: var(--orange-bright);
+  }
+
+  .public-source__badge {
+    color: var(--cream-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .public-source__body {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(15rem, 0.85fr);
+    align-items: end;
+    gap: clamp(1.4rem, 4vw, 3.4rem);
+    padding-top: 1.25rem;
+  }
+
+  .public-source__kicker {
+    color: var(--cream-soft);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .public-source__title {
+    margin-top: 0.35rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 4.2vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1.08;
+  }
+
+  .public-source__title a {
+    color: inherit;
+  }
+
+  .public-source__title a:hover {
+    color: var(--orange-bright);
+  }
+
+  .public-source__title span {
+    display: inline-block;
+    margin-left: 0.1em;
+    color: var(--orange-bright);
+    font-family: var(--font-mono);
+    font-size: 0.4em;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+
+  .public-source__summary {
+    max-width: 42rem;
+    margin-top: 0.8rem;
+    color: var(--cream-soft);
+    font-size: 0.92rem;
+    line-height: 1.85;
+  }
+
+  .public-source__stack {
+    margin-top: 0.9rem;
+    color: rgba(245, 237, 221, 0.5);
+    font-size: 0.61rem;
+    letter-spacing: 0.04em;
+    line-height: 1.7;
+  }
+
+  .public-source__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin: 0;
+  }
+
+  .public-fact {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding-left: 0.85rem;
+    border-left: 1px solid var(--line-cream);
+  }
+
+  .public-fact:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .public-fact__value {
+    order: -1;
+    color: var(--cream);
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .public-fact dt {
+    margin-top: 0.3rem;
+    color: var(--cream-soft);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+    line-height: 1.6;
+  }
+
+  .public-fact__note {
+    margin-top: 0.05rem;
+    color: rgba(245, 237, 221, 0.55);
+    font-size: 0.68rem;
+    line-height: 1.6;
+  }
+
+  .public-source__foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.3rem;
+    padding-top: 1.05rem;
+    border-top: 1px solid var(--line-cream);
+  }
+
+  .public-source__repo {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .project-grid__label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 1.15rem;
+    color: var(--ink-faint);
+    font-size: 0.62rem;
+    letter-spacing: 0.09em;
+  }
+
+  .project-grid__label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .project-grid__note {
+    max-width: 52rem;
+    margin: -0.4rem 0 1.4rem;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    line-height: 1.75;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(1.4rem, 3.2vw, 2.6rem);
+  }
+
+  .reading-order {
+    padding-block: var(--section-y);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--paper-deep);
+  }
+
+  .reading-order__head .section-title {
+    margin-top: 0.8rem;
+  }
+
+  .reading-order__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.05rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .reading-order__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem 1.3rem 1.35rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--paper-bright);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .reading-order__item:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .reading-order__no {
+    position: absolute;
+    top: 1.3rem;
+    right: 1.3rem;
+    color: var(--ink-faint);
+    font-size: 0.66rem;
+    letter-spacing: 0.05em;
+  }
+
+  .reading-order__kicker {
+    color: var(--orange-deep);
+    font-size: 0.61rem;
+    letter-spacing: 0.09em;
+  }
+
+  .reading-order__title {
+    margin-top: 1.1rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+  }
+
+  .reading-order__detail {
+    flex: 1;
+    margin-top: 0.65rem;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.85;
+  }
+
+  .reading-order__link {
+    align-self: flex-start;
+    margin-top: 1.25rem;
+    font-size: 0.82rem;
+  }
+
+  .planned__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .planned__grid .section-title {
+    margin-top: 0.8rem;
+  }
+
+  .planned__grid .section-dek {
+    margin-top: 1.35rem;
+  }
+
+  .planned__cta {
+    margin-top: 1.55rem;
+  }
+
+  .planned__list {
+    border-top: 1px solid var(--ink);
+  }
+
+  .planned__item {
+    padding: 1.15rem 0 1.2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .planned__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.8rem;
+    color: var(--ink-faint);
+    font-size: 0.61rem;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+  }
+
+  .planned__meta > span:first-child {
+    color: var(--orange-deep);
+  }
+
+  .planned__when {
+    margin-left: auto;
+    color: var(--ink-soft);
+  }
+
+  .planned__item h3 {
+    margin-top: 0.45rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  .planned__item p {
+    margin-top: 0.35rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .planned__item .tags {
+    margin-top: 0.85rem;
+  }
+
+  .projects-foot {
+    background: var(--green-deep);
+    color: var(--cream);
+  }
+
+  .projects-foot__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem 5rem;
+    align-items: end;
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .projects-foot h2 {
+    margin-top: 0.85rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.28;
+    text-wrap: balance;
+  }
+
+  .projects-foot__side > p {
+    color: var(--cream-soft);
+    font-size: 0.93rem;
+    line-height: 1.9;
+  }
+
+  .projects-foot__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.4rem;
+  }
+
+  .projects-foot__actions .text-link {
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 1020px) {
+    .reading-order__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .public-source__body {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 1.5rem;
+    }
+
+    .public-source__facts {
+      padding-top: 1rem;
+      border-top: 1px solid var(--line-cream);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .planned__grid,
+    .projects-foot__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .project-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .reading-order__grid {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 37rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .projects-hero .page-hero__title {
+      font-size: clamp(2.55rem, 11vw, 3.3rem);
+    }
+
+    .public-source {
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--orange);
+    }
+
+    .public-source__top {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .public-source__summary {
+      font-size: 0.88rem;
+      line-height: 1.78;
+    }
+
+    .public-source__facts {
+      gap: 0.6rem;
+    }
+
+    .public-fact {
+      padding-left: 0.55rem;
+    }
+
+    .public-fact__value {
+      font-size: 1.35rem;
+    }
+
+    .public-fact dt {
+      font-size: 0.52rem;
+      letter-spacing: 0.03em;
+    }
+
+    .public-fact__note {
+      font-size: 0.6rem;
+    }
+
+    .reading-order__item {
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+  }
+</style>

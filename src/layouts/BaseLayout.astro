@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import DraftBar from '../components/DraftBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: string;
+}
+
+const {
+  title,
+  description = `${SITE.name}（${SITE.nameEn}）的个人作品集：7 年+ Java 后端经验，AI 应用 / Java 后端 / 全栈。已开源 AI Debug Assistant（MIT），记录系统设计与真实履历。`,
+  image = '/og.png',
+  type = 'website',
+  noindex = false,
+  publishedTime,
+} = Astro.props;
+
+const defaultTitle = `${SITE.name}｜${SITE.role} · Portfolio`;
+const pageTitle = title ? `${title} · ${SITE.name}` : defaultTitle;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonicalURL = new URL(Astro.url.pathname, site);
+const imageURL = new URL(image, site);
+const robots = noindex || SITE.draft || Astro.url.pathname === '/404/' ? 'noindex, nofollow' : 'index, follow';
+const socialHrefs = SITE.socials
+  .map((social) => String(social.href))
+  .filter((href) => href.length > 0 && !href.startsWith('mailto'));
+
+const personJsonLd = !SITE.draft
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: SITE.name,
+      url: site.origin,
+      jobTitle: SITE.role,
+      email: SITE.emailIsPlaceholder ? undefined : `mailto:${SITE.email}`,
+      sameAs: socialHrefs,
+    })
+  : null;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#f1ebde" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={`${SITE.name} · Portfolio`} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name} · ${SITE.role} · 个人作品集`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+
+    {personJsonLd && <script type="application/ld+json" set:html={personJsonLd} />}
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <DraftBar />
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

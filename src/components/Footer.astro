@@ -1,0 +1,241 @@
+---
+import { SITE } from '../data/site';
+
+const footerLinks = [
+  { label: '项目', href: '/projects/' },
+  { label: '开源贡献', href: '/contributions/' },
+  { label: '关于', href: '/about/' },
+  { label: '文章', href: '/writing/' },
+  { label: '简历', href: '/resume/' },
+  { label: '联系', href: '/contact/' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__main">
+      <div class="site-footer__intro">
+        <p class="eyebrow eyebrow--light">END OF INDEX <span aria-hidden="true">/</span> 下次见</p>
+        <a class="site-footer__brand" href="/" aria-label={`${SITE.name} · 首页`}>
+          {SITE.nameEn.toUpperCase()}<span aria-hidden="true">.</span>
+        </a>
+        <p class="site-footer__tagline">7 年+ Java 后端，把系统做稳，也把 AI 做成能用的工具。开放 AI 应用 / Java 后端 / 全栈岗位机会。</p>
+        <p class="site-footer__status">
+          <span class="status-dot status-dot--light status-dot--pulse" aria-hidden="true"></span>
+          {SITE.current}
+        </p>
+      </div>
+
+      <nav class="site-footer__col" aria-label="页脚导航">
+        <h2 class="site-footer__heading">INDEX / 页面</h2>
+        <ul>
+          {
+            footerLinks.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">ELSEWHERE / 找到我</h2>
+        <ul>
+          {
+            SITE.socials.map((social) => (
+              <li>
+                <a href={social.href} aria-label={`${social.label}：${social.handle}`}>
+                  <span class="site-footer__label">{social.label}</span>
+                  <span class="site-footer__handle">{social.handle}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© 2026 {SITE.name}. Built in public.</p>
+      <p class="site-footer__colophon">Astro 7 · GitHub Pages · 无统计脚本 · 无外部字体 · 无 Cookie</p>
+      <a class="site-footer__top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+  <div class="site-footer__ghost" aria-hidden="true">{SITE.nameEn.toUpperCase()}</div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    overflow: hidden;
+    background: var(--green-deep);
+    color: var(--cream);
+  }
+
+  .site-footer__inner {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(3.5rem, 7vw, 5.5rem);
+    padding-bottom: 1.5rem;
+  }
+
+  .site-footer__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.55fr) minmax(0, 0.75fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-bottom: clamp(2.4rem, 5vw, 4rem);
+  }
+
+  .site-footer__brand {
+    display: inline-block;
+    margin-top: 1.3rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 4.6vw, 4.2rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+
+  .site-footer__brand span {
+    color: var(--orange-bright);
+  }
+
+  .site-footer__tagline {
+    max-width: 27rem;
+    margin-top: 1.1rem;
+    color: var(--cream-soft);
+    font-size: 0.94rem;
+    line-height: 1.85;
+  }
+
+  .site-footer__status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.05rem;
+    color: var(--cream-soft);
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+  }
+
+  .site-footer__heading {
+    margin-bottom: 1rem;
+    color: var(--cream-soft);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+  }
+
+  .site-footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .site-footer__col a,
+  .site-footer__pending {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    color: var(--cream);
+    font-size: 0.92rem;
+    line-height: 1.6;
+    transition: color 0.2s var(--ease);
+  }
+
+  .site-footer__col a:hover {
+    color: var(--orange-bright);
+  }
+
+  .site-footer__pending {
+    color: var(--cream-soft);
+  }
+
+  .site-footer__label {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .site-footer__handle {
+    color: var(--orange-bright);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.03em;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.5rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line-cream);
+    color: var(--cream-soft);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.01em;
+    line-height: 1.7;
+  }
+
+  .site-footer__colophon {
+    color: rgba(245, 237, 221, 0.52);
+  }
+
+  .site-footer__top {
+    color: var(--cream);
+    transition: color 0.2s var(--ease);
+  }
+
+  .site-footer__top:hover {
+    color: var(--orange-bright);
+  }
+
+  .site-footer__ghost {
+    position: absolute;
+    right: -0.08em;
+    bottom: -0.22em;
+    color: transparent;
+    font-family: var(--font-serif);
+    font-size: clamp(8rem, 25vw, 24rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 0.74;
+    opacity: 0.42;
+    pointer-events: none;
+    -webkit-text-stroke: 1px rgba(245, 237, 221, 0.14);
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .site-footer__main {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer__intro {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .site-footer__main {
+      gap: 2.2rem 1.5rem;
+    }
+
+    .site-footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .site-footer__ghost {
+      opacity: 0.28;
+    }
+  }
+</style>

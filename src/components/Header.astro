@@ -1,0 +1,366 @@
+---
+import { SITE } from '../data/site';
+
+const rawPath = Astro.url.pathname;
+const current = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const isActive = (href: string) => current === href || current.startsWith(href);
+const isContact = current.startsWith('/contact/');
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label={`${SITE.name} · 首页`}>
+      <span class="brand__mark" aria-hidden="true">
+        <span class="brand__letter">{SITE.initials}</span>
+        <span class="brand__dot"></span>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">{SITE.nameEn.toUpperCase()}<span class="brand__cn"> / {SITE.name}</span></span>
+        <span class="brand__sub">PORTFOLIO · 2026—27</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      {
+        SITE.nav.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              class:list={['site-nav__link', { 'is-active': active }]}
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a class:list={['site-nav__cta', { 'is-active': isContact }]} href="/contact/">
+        联系我 <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
+    <details class="mobile-menu">
+      <summary aria-label="打开导航菜单">
+        <span>菜单</span>
+        <span class="mobile-menu__icon" aria-hidden="true"><i></i><i></i></span>
+      </summary>
+      <nav class="mobile-menu__panel" aria-label="移动端导航">
+        {
+          SITE.nav.map((item, index) => (
+            <a
+              class:list={['mobile-menu__link', { 'is-active': isActive(item.href) }]}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              <span class="mobile-menu__no mono">{String(index + 1).padStart(2, '0')}</span>
+              {item.label}
+              <span class="mobile-menu__arrow" aria-hidden="true">↗</span>
+            </a>
+          ))
+        }
+        <a class="mobile-menu__cta" href="/contact/">
+          联系我 <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.mobile-menu').forEach((menu) => {
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => (menu.open = false)));
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: rgba(241, 235, 222, 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 76px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.78rem;
+    flex: 0 0 auto;
+  }
+
+  .brand__mark {
+    position: relative;
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 11px;
+    background: var(--ink);
+    color: var(--paper-bright);
+    transition: transform 0.3s var(--ease), background-color 0.3s var(--ease);
+  }
+
+  .brand:hover .brand__mark {
+    transform: rotate(-5deg);
+    background: var(--green);
+  }
+
+  .brand__letter {
+    font-family: var(--font-serif);
+    font-size: 1.62rem;
+    font-weight: 700;
+    line-height: 1;
+    transform: translate(-1px, 1px);
+  }
+
+  .brand__dot {
+    position: absolute;
+    right: 7px;
+    bottom: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .brand__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    line-height: 1.2;
+  }
+
+  .brand__name {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .brand__cn {
+    margin-left: 0.2em;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .brand__sub {
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.95rem, 1.9vw, 1.8rem);
+  }
+
+  .site-nav__link {
+    position: relative;
+    padding-block: 0.3rem;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.2s var(--ease);
+  }
+
+  .site-nav__link::after {
+    content: "";
+    position: absolute;
+    right: 100%;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--orange);
+    transition: right 0.3s var(--ease);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link.is-active {
+    color: var(--ink);
+  }
+
+  .site-nav__link:hover::after,
+  .site-nav__link.is-active::after {
+    right: 0;
+  }
+
+  .site-nav__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.56rem 1rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper-bright);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+
+  .site-nav__cta:hover,
+  .site-nav__cta.is-active {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .mobile-menu {
+    display: none;
+    position: relative;
+  }
+
+  .mobile-menu summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.82rem;
+    font-weight: 600;
+    list-style: none;
+    user-select: none;
+  }
+
+  .mobile-menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu__icon {
+    display: flex;
+    width: 14px;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .mobile-menu__icon i {
+    display: block;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform 0.2s var(--ease);
+  }
+
+  .mobile-menu[open] .mobile-menu__icon i:first-child {
+    transform: translateY(2.25px) rotate(45deg);
+  }
+
+  .mobile-menu[open] .mobile-menu__icon i:last-child {
+    transform: translateY(-2.25px) rotate(-45deg);
+  }
+
+  .mobile-menu__panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    z-index: 70;
+    display: flex;
+    width: min(280px, calc(100vw - 2.5rem));
+    flex-direction: column;
+    padding: 0.65rem;
+    border: 1px solid var(--ink);
+    border-radius: 14px;
+    background: var(--paper-bright);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .mobile-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.72rem 0.72rem;
+    border-radius: 8px;
+    font-size: 0.96rem;
+    font-weight: 500;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .mobile-menu__link:hover,
+  .mobile-menu__link.is-active {
+    background: var(--paper);
+    color: var(--orange-deep);
+  }
+
+  .mobile-menu__no {
+    color: var(--ink-faint);
+    font-size: 0.63rem;
+    letter-spacing: 0.05em;
+  }
+
+  .mobile-menu__arrow {
+    margin-left: auto;
+    color: var(--orange-deep);
+    font-family: var(--font-mono);
+  }
+
+  .mobile-menu__cta {
+    margin-top: 0.4rem;
+    padding: 0.78rem 0.8rem;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper-bright);
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .site-nav {
+      display: none;
+    }
+
+    .mobile-menu {
+      display: block;
+    }
+
+    .site-header__inner {
+      min-height: 68px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand__sub {
+      display: none;
+    }
+
+    .brand {
+      gap: 0.6rem;
+    }
+
+    .brand__mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+    }
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import { SITE } from '../data/site';
+---
+
+{SITE.draft && (
+  <aside class="draft-bar" aria-label="草稿提示">
+    <div class="container draft-bar__inner">
+      <span class="draft-bar__tag">
+        <span class="status-dot status-dot--pulse" aria-hidden="true"></span>
+        DRAFT PREVIEW
+      </span>
+      <span class="draft-bar__text">
+        {SITE.draftNotice}。未标“已实测”的数字均为方案目标，不是实测结果。
+      </span>
+      <a class="draft-bar__link" href="/about/">看公开说明 <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+)}
+
+<style>
+  .draft-bar {
+    position: relative;
+    z-index: 60;
+    background: var(--orange);
+    color: var(--ink);
+    border-bottom: 1px solid var(--ink);
+    font-size: 0.76rem;
+    line-height: 1.6;
+  }
+
+  .draft-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.85rem;
+    min-height: 34px;
+    padding-block: 0.4rem;
+  }
+
+  .draft-bar__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .draft-bar :global(.status-dot) {
+    background: var(--ink);
+    box-shadow: 0 0 0 3px rgba(18, 38, 29, 0.14);
+  }
+
+  .draft-bar__text {
+    flex: 1 1 20rem;
+    min-width: 0;
+  }
+
+  .draft-bar__link {
+    flex: 0 0 auto;
+    padding-bottom: 1px;
+    border-bottom: 1px solid rgba(18, 38, 29, 0.5);
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 0.2s var(--ease);
+  }
+
+  .draft-bar__link:hover {
+    border-color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .draft-bar__inner {
+      display: block;
+      padding-block: 0.5rem;
+    }
+
+    .draft-bar__text {
+      display: inline;
+    }
+
+    .draft-bar__tag {
+      margin-right: 0.5rem;
+    }
+
+    .draft-bar__link {
+      display: inline-block;
+      margin-top: 0.2rem;
+    }
+  }
+</style>

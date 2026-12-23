@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AI_DEBUG_REPO } from '../data/content';
+import { SITE } from '../data/site';
+
+const links = [
+  { no: '00', label: '首页', href: '/', note: '从索引开始' },
+  { no: '01', label: '项目', href: '/projects/', note: `${AI_DEBUG_REPO.name} 已 MIT 开源 · 两个项目计划中` },
+  { no: '02', label: '开源贡献', href: '/contributions/', note: 'MIT 开源仓库与公开路线' },
+  { no: '03', label: '关于', href: '/about/', note: `${SITE.name}：${SITE.role}` },
+  { no: '04', label: '简历', href: '/resume/', note: '工作经历、技能与教育背景' },
+  { no: '05', label: '文章', href: '/writing/', note: '设计笔记与工程复盘' },
+  { no: '06', label: '联系', href: '/contact/', note: `${SITE.location} · ${SITE.availability}` },
+];
+---
+
+<BaseLayout title="页面走丢了" description={`404：这条链接不在索引里。从索引回到${SITE.name}（${SITE.nameEn}）的项目、开源贡献、简历与文章。`} noindex={true}>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="container">
+      <div class="not-found__code-wrap" aria-hidden="true">
+        <span class="not-found__code mono">4<span class="not-found__zero">0</span>4</span>
+        <span class="not-found__ghost">NOT<br />FOUND<br />{SITE.nameEn.toUpperCase()}</span>
+      </div>
+
+      <div class="not-found__main">
+        <div class="not-found__copy">
+          <p class="eyebrow">ERROR <span aria-hidden="true">/</span> 404 <span aria-hidden="true">·</span> {SITE.name} {SITE.nameEn.toUpperCase()}</p>
+          <h1 id="not-found-title">这条链接，<br /><em>不在索引里</em>。</h1>
+          <p class="not-found__dek">
+            可能是地址拼错了，也可能页面搬了家或尚未上线。没关系——下面是这个站现在的索引：
+            项目、开源贡献、关于、简历、文章与联系方式都还在。
+          </p>
+          <div class="not-found__actions">
+            <a class="btn btn--primary" href="/">回到首页 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="/projects/">看看项目 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+
+        <nav class="not-found__index" aria-label="站内索引">
+          <p class="not-found__index-title mono">INDEX / 也许你在找</p>
+          <ul>
+            {
+              links.map((link) => (
+                <li>
+                  <a href={link.href}>
+                    <span class="mono">{link.no}</span>
+                    <strong>{link.label}</strong>
+                    <span class="not-found__note">{link.note}</span>
+                    <span class="not-found__arrow" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+
+      <div class="not-found__foot">
+        <p class="not-found__brand mono">
+          <span>{SITE.name} / {SITE.nameEn.toUpperCase()}</span>
+          <span aria-hidden="true">·</span>
+          <span>{SITE.role}</span>
+          <span aria-hidden="true">·</span>
+          <span>{SITE.location} · {SITE.availability}</span>
+        </p>
+        <p class="not-found__latest">
+          <span class="mono">LATEST</span>
+          <a href="/projects/ai-debug-assistant/">{AI_DEBUG_REPO.name} · MIT 开源 <span class="arrow" aria-hidden="true">→</span></a>
+          <span>{AI_DEBUG_REPO.license} · 已公开仓库。</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: var(--section-y);
+    background:
+      radial-gradient(46rem 26rem at 88% 4%, rgba(236, 89, 40, 0.18), transparent 62%),
+      linear-gradient(140deg, var(--paper-deep), var(--paper) 64%);
+  }
+
+  .not-found::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(18, 38, 29, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18, 38, 29, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+    pointer-events: none;
+  }
+
+  .not-found > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .not-found__code-wrap {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(0.5rem, 1.5vw, 1rem);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.4rem;
+  }
+
+  .not-found__code {
+    display: block;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(7.5rem, 24vw, 20rem);
+    font-weight: 700;
+    letter-spacing: -0.085em;
+    line-height: 0.82;
+    transform: translateX(-0.03em);
+    user-select: none;
+  }
+
+  .not-found__zero {
+    display: inline-block;
+    color: var(--orange);
+    transform: rotate(-7deg) translateY(0.02em);
+  }
+
+  .not-found__ghost {
+    padding-bottom: 0.8rem;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: clamp(0.62rem, 1.1vw, 0.82rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.65;
+    opacity: 0.5;
+    text-align: right;
+  }
+
+  .not-found__main {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2.4rem, 6vw, 6rem);
+    align-items: start;
+    padding-top: clamp(1.4rem, 3.5vw, 2.8rem);
+  }
+
+  .not-found__copy .eyebrow {
+    color: var(--orange-deep);
+    font-size: 0.67rem;
+  }
+
+  .not-found__copy h1 {
+    margin-top: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .not-found__copy h1 em {
+    color: var(--orange-deep);
+    font-style: normal;
+  }
+
+  .not-found__dek {
+    max-width: 29rem;
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    line-height: 1.9;
+  }
+
+  .not-found__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .not-found__index {
+    border: 1px solid var(--ink);
+    border-radius: 14px;
+    background: var(--paper-bright);
+    box-shadow: 7px 7px 0 var(--ink);
+    overflow: hidden;
+  }
+
+  .not-found__index-title {
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-faint);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .not-found__index li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .not-found__index li:last-child {
+    border-bottom: 0;
+  }
+
+  .not-found__index a {
+    display: grid;
+    grid-template-columns: 2rem minmax(4.5rem, auto) minmax(0, 1fr) auto;
+    gap: 0.7rem;
+    align-items: baseline;
+    padding: 0.7rem 1.15rem;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+
+  .not-found__index a:hover {
+    background: var(--paper-deep);
+  }
+
+  .not-found__index a > .mono {
+    color: var(--orange-deep);
+    font-size: 0.6rem;
+    letter-spacing: 0.03em;
+  }
+
+  .not-found__index strong {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .not-found__note {
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    line-height: 1.6;
+  }
+
+  .not-found__arrow {
+    color: var(--orange-deep);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    transition: transform 0.2s var(--ease);
+  }
+
+  .not-found__index a:hover .not-found__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .not-found__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.7rem 2rem;
+    margin-top: clamp(1.8rem, 4vw, 3rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--ink);
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    line-height: 1.7;
+  }
+
+  .not-found__brand {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.65rem;
+    color: var(--ink);
+    letter-spacing: 0.07em;
+  }
+
+  .not-found__brand span[aria-hidden] {
+    color: var(--orange-deep);
+  }
+
+  .not-found__latest {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.65rem;
+  }
+
+  .not-found__latest .mono {
+    color: var(--orange-deep);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .not-found__latest a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-underline-offset: 0.25em;
+  }
+
+  .not-found__latest a:hover {
+    color: var(--orange-deep);
+  }
+
+  @media (max-width: 900px) {
+    .not-found__main {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .not-found__index {
+      max-width: 34rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .not-found__ghost {
+      display: none;
+    }
+
+    .not-found__index a {
+      grid-template-columns: 1.6rem minmax(0, 1fr) auto;
+      gap: 0.35rem 0.65rem;
+      padding: 0.68rem 0.9rem;
+    }
+
+    .not-found__note {
+      grid-column: 2 / 3;
+    }
+
+    .not-found__arrow {
+      grid-row: 1 / 3;
+      grid-column: 3 / 4;
+      align-self: center;
+    }
+
+    .not-found__code-wrap {
+      border-bottom-width: 1px;
+    }
+  }
+</style>

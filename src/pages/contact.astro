@@ -1,0 +1,791 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { PUBLIC_NOTES } from '../data/content';
+
+const mailHref = `mailto:${SITE.email}`;
+const githubHref = SITE.socials.find((social) => social.label === 'GitHub')?.href ?? 'https://github.com/mario-ai-mrl';
+---
+
+<BaseLayout
+  title="联系"
+  description={`联系${SITE.name}（${SITE.nameEn}）：AI 应用 / Java 后端 / 全栈方向，${SITE.targetCities}，${SITE.availability}。直接通过邮箱 ${SITE.email} 或 GitHub @mario-ai-mrl 联系。`}
+>
+  <header class="contact-hero">
+    <div class="container">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span>联系</span>
+      </nav>
+
+      <div class="contact-hero__grid">
+        <div class="contact-hero__main">
+          <p class="eyebrow eyebrow--light">CONTACT <span aria-hidden="true">/</span> 06</p>
+          <h1>下一段经历，<br /><em>从一句你好开始</em>。</h1>
+          <p class="contact-hero__dek">
+            我是马睿隆（Mario），方向 AI 应用 / Java 后端 / 全栈。现居深圳，一线城市均可；已离职，随时可到岗。
+            招聘或技术交流，可以直接写邮件，或来 GitHub 看代码与项目；不用先填表。
+          </p>
+          <div class="contact-hero__actions">
+            <a class="btn btn--light" href={mailHref}>写邮件给 Mario <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn contact-hero__ghost-btn" href="/resume/">先看简历 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <p class="contact-hero__rule mono">
+            <span class="status-dot status-dot--light" aria-hidden="true"></span>
+            纯静态站点 · 无表单 · 无追踪 · 无 Cookie
+          </p>
+        </div>
+
+        <aside class="channel-board" aria-label="可直接使用的联系渠道">
+          <div class="channel-board__top mono">
+            <span>CHANNELS / 联系渠道</span>
+            <span class="pill pill--light">OPEN</span>
+          </div>
+          <ul class="channel-board__list">
+            {
+              SITE.socials.map((social, index) => (
+                <li>
+                  <span class="channel-board__no mono">0{index + 1}</span>
+                  <div class="channel-board__body">
+                    <span class="channel-board__label">{social.label}</span>
+                    <a
+                      class="channel-board__value"
+                      href={social.href}
+                      target={social.href.startsWith('http') ? '_blank' : undefined}
+                      rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    >
+                      {social.handle}
+                    </a>
+                  </div>
+                  <span class="channel-board__state mono">OPEN</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="channel-board__note">
+            邮箱与 GitHub 都已可直接使用。公开渠道只有这两个入口；不放手机号、住址与证件照。
+          </p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section class="contact-hiring" aria-labelledby="hiring-title">
+    <div class="container contact-hiring__grid">
+      <div class="contact-hiring__copy">
+        <p class="eyebrow">A <span aria-hidden="true">/</span> FOR HIRING TEAMS</p>
+        <h2 class="section-title" id="hiring-title">你在招人，<br /><em>可以这样开场</em>。</h2>
+        <p class="section-dek">
+          不用客套，也不用先看完全站。直接告诉我岗位、方向，以及你是在哪个项目或经历里看到了相关经验；如果方便，带上 JD 或岗位链接。
+        </p>
+        <ul class="contact-hiring__points">
+          <li>
+            <span class="mono">01</span>
+            <p><strong>说清楚岗位。</strong>AI 应用、Java 后端、全栈，或者三者交叉。</p>
+          </li>
+          <li>
+            <span class="mono">02</span>
+            <p><strong>指出一个具体点。</strong>比如 AI Debug Assistant 的上下文与隐私设计，或你手头正在解决的 LLM 接入、权限与稳定性问题，也可以直接指出我哪里还值得推敲。</p>
+          </li>
+          <li>
+            <span class="mono">03</span>
+            <p><strong>我会先回我能做的。</strong>做不了的、还没实测的，我会直说；不把“目标”说成“结果”。</p>
+          </li>
+        </ul>
+        <p class="contact-hiring__notice">
+          渠道已可用：写邮件到 <a href={mailHref}>{SITE.email}</a>，或到 <a href={githubHref} target="_blank" rel="noopener noreferrer">GitHub @mario-ai-mrl</a> 看代码与项目。不用先填表，带上岗位和你想聊的那个点就行。
+        </p>
+      </div>
+
+      <div class="copy-box copy-box--paper">
+        <div class="copy-box__head">
+          <span class="mono">STARTING MESSAGE / 开场模板</span>
+          <button class="copy-btn" type="button" data-copy-target="hiring-message">复制</button>
+        </div>
+        <pre id="hiring-message">你好，马睿隆：
+
+我们在招【AI 应用 / Java 后端 / 全栈】方向的【岗位名称】。
+看到你在【AI Debug Assistant / 一页简历】里提到的【一个具体点】，想和你聊聊。
+
+我的联系方式：【你的邮箱】
+【公司 / 团队】</pre>
+        <p class="copy-box__hint mono">把【】里的内容换成你的信息即可。不用填写也可，直接说重点更好。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-notes" id="public-notes" aria-labelledby="public-notes-title">
+    <div class="container">
+      <div class="contact-notes__head">
+        <div>
+          <p class="eyebrow">B <span aria-hidden="true">/</span> PUBLIC NOTES</p>
+          <h2 class="section-title" id="public-notes-title">公开说明，<br /><em>三件事先讲清</em>。</h2>
+        </div>
+        <p class="contact-notes__note">
+          公开版把公司与项目名称换成行业代称，业绩数字保留简历口径；项目做到哪一步，就如实写到哪一步。三点说明如下。
+        </p>
+      </div>
+
+      <ol class="questions">
+        {
+          PUBLIC_NOTES.map((item) => (
+            <li>
+              <span class="questions__no mono">{item.no}</span>
+              <div class="questions__body">
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="contact-notes__foot">
+        <p>更完整的背景、做事方式与说明见 <a class="text-link" href="/about/#public-notes">关于页</a>；经历与技能见 <a class="text-link" href="/resume/">一页简历</a>。</p>
+        <a class="text-link" href="/about/">关于我 <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-privacy" aria-labelledby="privacy-title">
+    <div class="container">
+      <div class="contact-privacy__head">
+        <p class="eyebrow">C <span aria-hidden="true">/</span> BOUNDARIES</p>
+        <h2 class="section-title" id="privacy-title">三条<em>隐私约定</em>。</h2>
+        <p class="section-dek">做求职作品集，不意味着把全部个人信息交给互联网。只公开已确认的联系入口与经历信息，其余保持克制。</p>
+      </div>
+      <div class="privacy-grid">
+        <article class="privacy-card">
+          <span class="privacy-card__no mono">01</span>
+          <h3>不设表单</h3>
+          <p>纯静态站点没有后端，也不收集访客输入。联系只走邮件或 GitHub，不需要填任何表。</p>
+        </article>
+        <article class="privacy-card">
+          <span class="privacy-card__no mono">02</span>
+          <h3>不放手机号</h3>
+          <p>公开页只有邮箱 {SITE.email} 与 GitHub @mario-ai-mrl 两个入口；手机号、住址、证件照不出现在站点里。</p>
+        </article>
+        <article class="privacy-card">
+          <span class="privacy-card__no mono">03</span>
+          <h3>不做追踪</h3>
+          <p>无统计脚本、无外部字体、无 Cookie。页面样式、字体与图标都随站点本地提供。</p>
+        </article>
+      </div>
+      <div class="contact-cta">
+        <p>
+          <span class="mono">OPEN TO TALK</span>
+          渠道可用。有 AI 应用 / Java 后端 / 全栈方向的合适岗位，欢迎直接来信。
+        </p>
+        <a class="btn btn--primary" href={mailHref}>写邮件给 Mario <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <p class="sr-only" id="copy-status" aria-live="polite"></p>
+</BaseLayout>
+
+<script>
+  const copyButtons = document.querySelectorAll<HTMLButtonElement>('[data-copy-target]');
+  const liveRegion = document.getElementById('copy-status');
+
+  const copyText = async (text: string): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      area.remove();
+      return copied;
+    }
+  };
+
+  copyButtons.forEach((button) => {
+    button.addEventListener('click', async () => {
+      const targetId = button.dataset.copyTarget;
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (!target) return;
+      const original = button.textContent ?? '复制';
+      const ok = await copyText(target.textContent ?? '');
+      if (ok) {
+        button.textContent = '已复制 ✓';
+        if (liveRegion) liveRegion.textContent = '已复制到剪贴板';
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1800);
+      } else {
+        button.textContent = '复制失败，请手动选择';
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 2200);
+      }
+    });
+  });
+</script>
+
+<style>
+  .contact-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(2.2rem, 4.8vw, 3.8rem);
+    padding-bottom: clamp(3rem, 5.8vw, 4.8rem);
+    background:
+      radial-gradient(48rem 30rem at 87% 8%, rgba(236, 89, 40, 0.22), transparent 62%),
+      linear-gradient(120deg, #0b231b 0%, var(--green-deep) 58%, #102f25 100%);
+    color: var(--cream);
+  }
+
+  .contact-hero::before {
+    content: "HELLO";
+    position: absolute;
+    right: -0.08em;
+    bottom: -0.32em;
+    color: transparent;
+    font-family: var(--font-serif);
+    font-size: clamp(11rem, 27vw, 27rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 0.75;
+    -webkit-text-stroke: 1px rgba(245, 237, 221, 0.08);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .contact-hero .page-hero__crumb {
+    color: var(--cream-soft);
+  }
+
+  .contact-hero .page-hero__crumb a:hover {
+    color: var(--orange-bright);
+  }
+
+  .contact-hero__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.78fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .contact-hero .eyebrow {
+    color: var(--orange-bright);
+    font-size: 0.68rem;
+  }
+
+  .contact-hero h1 {
+    margin-top: 0.95rem;
+    max-width: 11em;
+    font-family: var(--font-serif);
+    font-size: clamp(2.6rem, 6.3vw, 5.25rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .contact-hero h1 em {
+    color: var(--orange-bright);
+    font-style: normal;
+  }
+
+  .contact-hero__dek {
+    max-width: 37rem;
+    margin-top: 1.2rem;
+    color: var(--cream-soft);
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .contact-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 0.8rem;
+    margin-top: 1.5rem;
+  }
+
+  .contact-hero__ghost-btn {
+    border-color: var(--line-cream);
+    background: transparent;
+    color: var(--cream);
+  }
+
+  .contact-hero__ghost-btn:hover {
+    background: var(--cream);
+    color: var(--ink);
+    border-color: var(--cream);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+  }
+
+  .contact-hero__rule {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+    color: var(--cream-soft);
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+  }
+
+  .channel-board {
+    position: relative;
+    padding: 1.15rem 1.2rem 1rem;
+    border: 1px solid var(--line-cream);
+    border-radius: 14px;
+    background: rgba(7, 25, 19, 0.44);
+    box-shadow: 0 20px 45px -32px rgba(0, 0, 0, 0.7);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .channel-board__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    color: var(--cream-soft);
+    font-size: 0.59rem;
+    letter-spacing: 0.08em;
+  }
+
+  .channel-board__top .pill {
+    padding: 0.16rem 0.55rem;
+    border-color: var(--orange-bright);
+    color: var(--orange-bright);
+    font-size: 0.56rem;
+  }
+
+  .channel-board__list {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--line-cream);
+  }
+
+  .channel-board__list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.68rem 0;
+    border-bottom: 1px solid var(--line-cream);
+  }
+
+  .channel-board__no {
+    color: var(--orange-bright);
+    font-size: 0.57rem;
+    letter-spacing: 0.03em;
+  }
+
+  .channel-board__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.05rem;
+    min-width: 0;
+  }
+
+  .channel-board__label {
+    color: var(--cream-soft);
+    font-size: 0.67rem;
+    line-height: 1.5;
+  }
+
+  .channel-board__value {
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  a.channel-board__value {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .channel-board__state {
+    flex: 0 0 auto;
+    color: var(--cream-soft);
+    font-size: 0.55rem;
+    letter-spacing: 0.04em;
+  }
+
+  .channel-board__note {
+    margin-top: 0.8rem;
+    color: var(--cream-soft);
+    font-size: 0.72rem;
+    line-height: 1.8;
+  }
+
+  .contact-hiring {
+    padding-block: var(--section-y);
+  }
+
+  .contact-hiring__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+
+  .contact-hiring__copy .section-title {
+    margin-top: 0.8rem;
+  }
+
+  .contact-hiring__copy .section-dek {
+    margin-top: 1.1rem;
+  }
+
+  .contact-hiring__points {
+    margin-top: 1.6rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .contact-hiring__points li {
+    display: grid;
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-hiring__points .mono {
+    color: var(--orange-deep);
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-hiring__points p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .contact-hiring__points strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .contact-hiring__notice {
+    margin-top: 1.3rem;
+    padding: 0.8rem 1rem;
+    border-left: 3px solid var(--orange);
+    background: var(--paper-bright);
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+
+  .contact-hiring__notice a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .contact-hiring__notice a:hover {
+    color: var(--orange-deep);
+  }
+
+  .copy-box {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .copy-box--paper {
+    border: 1px solid var(--line-strong);
+    background: var(--paper-bright);
+    box-shadow: 7px 7px 0 var(--line);
+  }
+
+  .copy-box__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+  }
+
+  .copy-box__head {
+    padding: 0.8rem 0.95rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(230, 221, 203, 0.5);
+  }
+
+  .copy-box__head > .mono {
+    color: var(--ink-soft);
+    font-size: 0.59rem;
+    letter-spacing: 0.07em;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 0.36rem 0.8rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper-bright);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+
+  .copy-btn:hover {
+    background: var(--ink);
+    color: var(--paper-bright);
+    transform: translateY(-1px);
+  }
+
+  .copy-box pre {
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: var(--font-mono);
+  }
+
+  .copy-box pre {
+    padding: 1.1rem 1.05rem 0.95rem;
+    color: var(--ink);
+    font-size: 0.82rem;
+    line-height: 1.85;
+  }
+
+  .copy-box__hint {
+    padding: 0.65rem 1.05rem 0.8rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-faint);
+    font-size: 0.58rem;
+    letter-spacing: 0.01em;
+    line-height: 1.7;
+  }
+
+  .contact-notes {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--section-y);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(46rem 28rem at 8% 0%, rgba(236, 89, 40, 0.12), transparent 63%),
+      var(--paper-deep);
+  }
+
+  .contact-notes__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+    gap: 1.5rem 4rem;
+    align-items: end;
+    margin-bottom: clamp(1.6rem, 4vw, 2.4rem);
+  }
+
+  .contact-notes__head .eyebrow {
+    color: var(--orange-deep);
+    font-size: 0.67rem;
+  }
+
+  .contact-notes__head .section-title {
+    margin-top: 0.8rem;
+  }
+
+  .contact-notes__note {
+    max-width: 34rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.9;
+  }
+
+  .questions {
+    border-top: 1px solid var(--ink);
+  }
+
+  .questions li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .questions__no {
+    color: var(--orange-deep);
+    font-size: 0.68rem;
+    line-height: 2.1;
+  }
+
+  .questions__body {
+    display: grid;
+    grid-template-columns: minmax(11rem, 0.38fr) minmax(0, 1fr);
+    gap: 0.4rem 1.8rem;
+    align-items: baseline;
+  }
+
+  .questions__body h3 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.6;
+  }
+
+  .questions__body p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .contact-notes__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.7rem 2rem;
+    margin-top: 1.4rem;
+  }
+
+  .contact-notes__foot p {
+    max-width: 43rem;
+    color: var(--ink-faint);
+    font-size: 0.77rem;
+    line-height: 1.85;
+  }
+
+  .contact-notes__foot .text-link {
+    font-size: 0.8rem;
+  }
+
+  .contact-privacy {
+    padding-block: var(--section-y);
+  }
+
+  .contact-privacy__head {
+    max-width: 44rem;
+    margin-bottom: clamp(1.6rem, 4vw, 2.6rem);
+  }
+
+  .contact-privacy__head .eyebrow {
+    color: var(--orange-deep);
+    font-size: 0.67rem;
+  }
+
+  .contact-privacy__head .section-title {
+    margin-top: 0.8rem;
+  }
+
+  .contact-privacy__head .section-dek {
+    margin-top: 0.95rem;
+  }
+
+  .privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .privacy-card {
+    padding: 1.3rem 1.3rem 1.35rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    background: var(--paper-bright);
+  }
+
+  .privacy-card__no {
+    color: var(--orange-deep);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+
+  .privacy-card h3 {
+    margin-top: 0.65rem;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .privacy-card p {
+    margin-top: 0.45rem;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.88;
+  }
+
+  .contact-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
+    margin-top: 1.8rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact-cta p {
+    max-width: 38rem;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    line-height: 1.85;
+  }
+
+  .contact-cta .mono {
+    color: var(--orange-deep);
+    font-size: 0.61rem;
+    letter-spacing: 0.06em;
+    margin-right: 0.55rem;
+  }
+
+  .contact-cta p .mono {
+    color: var(--ink);
+    font-size: 0.76rem;
+  }
+
+  @media (max-width: 980px) {
+    .contact-hero__grid,
+    .contact-hiring__grid,
+    .contact-notes__head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-notes__head {
+      align-items: start;
+    }
+
+    .channel-board {
+      max-width: 32rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .privacy-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .questions__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .questions li {
+      grid-template-columns: 1.7rem minmax(0, 1fr);
+      gap: 0.45rem;
+    }
+  }
+</style>

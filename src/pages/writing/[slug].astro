@@ -1,0 +1,513 @@
+---
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props as Props;
+const { Content, headings } = await render(post);
+const allPosts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const index = allPosts.findIndex((item) => item.id === post.id);
+const newer = index > 0 ? allPosts[index - 1] : undefined;
+const older = index < allPosts.length - 1 ? allPosts[index + 1] : undefined;
+const relatedProject = post.data.relatedProject
+  ? await getEntry('projects', post.data.relatedProject)
+  : undefined;
+const toc = headings.filter((heading) => heading.depth === 2);
+const noteNumber = String(index + 1).padStart(2, '0');
+const formatDate = (date: Date) =>
+  `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}`;
+---
+
+<BaseLayout title={post.data.title} description={post.data.seoDescription ?? post.data.description} type="article">
+  <article class="note">
+    <header class="note-hero">
+      <div class="container">
+        <nav class="note-hero__crumb mono" aria-label="面包屑">
+          <a href="/">首页</a>
+          <span aria-hidden="true">/</span>
+          <a href="/writing/">写作</a>
+          <span aria-hidden="true">/</span>
+          <span>NOTE {noteNumber}</span>
+        </nav>
+        <div class="note-hero__top">
+          <p class="eyebrow">{post.data.series}</p>
+          <span class="note-hero__index mono">NOTE {noteNumber} / {String(allPosts.length).padStart(2, '0')}</span>
+        </div>
+        <h1 class="note-hero__title">{post.data.title}</h1>
+        <div class="note-hero__bottom">
+          <p class="note-hero__desc">{post.data.description}</p>
+          <dl class="note-meta">
+            <div>
+              <dt>发布</dt>
+              <dd>
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                {post.data.updated && <span class="note-meta__updated">（更新于 {formatDate(post.data.updated)}）</span>}
+              </dd>
+            </div>
+            <div>
+              <dt>阅读</dt>
+              <dd>{post.data.readingTime ?? '约 6 分钟'}</dd>
+            </div>
+            {relatedProject && (
+              <div>
+                <dt>来自项目</dt>
+                <dd><a class="text-link" href={`/projects/${relatedProject.id}/`}>{relatedProject.data.cardTitle ?? relatedProject.data.title} <span class="arrow" aria-hidden="true">→</span></a></dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="note-body">
+      <div class="container note-layout">
+        <aside class="note-side">
+          {toc.length > 0 && (
+            <nav class="note-toc" aria-labelledby="note-toc-label">
+              <p class="note-toc__label mono" id="note-toc-label">IN THIS NOTE / 本页目录</p>
+              <ol>
+                {toc.map((heading) => (
+                  <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <a class="note-side__back" href="/writing/">
+            <span class="mono">←</span> 全部笔记
+          </a>
+        </aside>
+
+        <div class="note-content">
+          <div class="prose">
+            <Content />
+          </div>
+
+          <footer class="note-end">
+            {relatedProject && (
+              <section class="note-project" aria-labelledby="note-project-title">
+                <p class="eyebrow">THE PROJECT BEHIND THIS NOTE</p>
+                <a class="note-project__card" href={`/projects/${relatedProject.id}/`}>
+                  <div class="note-project__main">
+                    <p class="note-project__kicker mono">
+                      <span>{relatedProject.data.eyebrow}</span>
+                      <span>{relatedProject.data.statusLabel}</span>
+                    </p>
+                    <h2 id="note-project-title">{relatedProject.data.title}</h2>
+                    <p>{relatedProject.data.subtitle}</p>
+                  </div>
+                  <span class="note-project__cta">
+                    看完整项目 <span class="arrow" aria-hidden="true">→</span>
+                  </span>
+                </a>
+              </section>
+            )}
+
+            <nav class="note-more" aria-label="前后笔记">
+              {newer ? (
+                <a class="note-more__link" href={`/writing/${newer.id}/`}>
+                  <span class="mono">← NEWER NOTE</span>
+                  <strong>{newer.data.title}</strong>
+                </a>
+              ) : (
+                <span />
+              )}
+              {older ? (
+                <a class="note-more__link note-more__link--right" href={`/writing/${older.id}/`}>
+                  <span class="mono">OLDER NOTE →</span>
+                  <strong>{older.data.title}</strong>
+                </a>
+              ) : (
+                <a class="note-more__link note-more__link--right" href="/writing/">
+                  <span class="mono">ALL NOTES →</span>
+                  <strong>回到全部笔记</strong>
+                </a>
+              )}
+            </nav>
+
+            <div class="note-cta">
+              <p>如果这篇里有一个判断值得聊，欢迎就它来问我。</p>
+              <a class="btn btn--primary btn--small" href="/contact/">联系方式 <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .note-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(2.4rem, 5vw, 4rem);
+    padding-bottom: clamp(2.5rem, 5.5vw, 4.5rem);
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(55rem 28rem at 96% -25%, rgba(236, 89, 40, 0.17), transparent 65%),
+      var(--paper);
+  }
+
+  .note-hero__crumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    color: var(--ink-soft);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .note-hero__crumb a:hover {
+    color: var(--orange-deep);
+  }
+
+  .note-hero__crumb span[aria-hidden] {
+    color: var(--orange);
+  }
+
+  .note-hero__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    margin-top: clamp(2.2rem, 5vw, 4rem);
+  }
+
+  .note-hero__top .eyebrow {
+    color: var(--orange-deep);
+    font-size: 0.68rem;
+  }
+
+  .note-hero__index {
+    color: var(--ink-faint);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+  }
+
+  .note-hero__title {
+    max-width: 19ch;
+    margin-top: 1.2rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.35rem, 5.5vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .note-hero__bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(14rem, 0.94fr);
+    gap: clamp(1.8rem, 5vw, 5rem);
+    align-items: end;
+    margin-top: clamp(1.8rem, 4vw, 3rem);
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .note-hero__desc {
+    max-width: 38rem;
+    color: var(--ink-soft);
+    font-size: clamp(0.99rem, 1.5vw, 1.09rem);
+    line-height: 1.92;
+  }
+
+  .note-meta {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .note-meta > div {
+    display: grid;
+    grid-template-columns: 4.3rem minmax(0, 1fr);
+    gap: 0.7rem;
+    align-items: baseline;
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+
+  .note-meta dt {
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    letter-spacing: 0.05em;
+  }
+
+  .note-meta dd {
+    font-weight: 500;
+  }
+
+  .note-meta__updated {
+    color: var(--ink-faint);
+    font-size: 0.72rem;
+    font-weight: 400;
+  }
+
+  .note-meta .text-link {
+    font-size: 0.82rem;
+  }
+
+  .note-body {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .note-layout {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+
+  .note-side {
+    position: sticky;
+    top: 6.8rem;
+  }
+
+  .note-toc__label {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--ink);
+    color: var(--ink-faint);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .note-toc ol {
+    margin-top: 0.35rem;
+  }
+
+  .note-toc li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .note-toc a {
+    display: block;
+    padding: 0.51rem 0;
+    color: var(--ink-soft);
+    font-size: 0.77rem;
+    line-height: 1.65;
+    transition: color 0.2s var(--ease), padding-left 0.2s var(--ease);
+  }
+
+  .note-toc a:hover {
+    padding-left: 0.38rem;
+    color: var(--orange-deep);
+  }
+
+  .note-side__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 2rem;
+    padding-bottom: 0.1rem;
+    border-bottom: 1px solid currentColor;
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  .note-side__back:hover {
+    color: var(--orange-deep);
+  }
+
+  .note-content {
+    max-width: 47rem;
+    min-width: 0;
+  }
+
+  .note-end {
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: 2.1rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .note-project {
+    margin-bottom: 2.8rem;
+  }
+
+  .note-project__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 0.9rem;
+    padding: 1.5rem 1.6rem;
+    border-radius: 14px;
+    background: var(--green-deep);
+    color: var(--cream);
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .note-project__card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--orange);
+  }
+
+  .note-project__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    color: var(--orange-bright);
+    font-size: 0.6rem;
+    letter-spacing: 0.07em;
+  }
+
+  .note-project__kicker > span:last-child {
+    color: var(--cream-soft);
+  }
+
+  .note-project__main h2 {
+    margin-top: 0.65rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  .note-project__main p:last-child {
+    margin-top: 0.45rem;
+    color: var(--cream-soft);
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .note-project__cta {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-bottom: 0.12rem;
+    border-bottom: 1px solid currentColor;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .note-project__card:hover .note-project__cta .arrow {
+    transform: translateX(3px);
+  }
+
+  .note-project__cta .arrow {
+    display: inline-block;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .note-more {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .note-more__link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 47%;
+  }
+
+  .note-more__link .mono {
+    color: var(--ink-faint);
+    font-size: 0.61rem;
+    letter-spacing: 0.08em;
+  }
+
+  .note-more__link strong {
+    font-family: var(--font-serif);
+    font-size: clamp(0.98rem, 1.7vw, 1.15rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.55;
+    transition: color 0.2s var(--ease);
+  }
+
+  .note-more__link:hover strong {
+    color: var(--orange-deep);
+  }
+
+  .note-more__link--right {
+    text-align: right;
+    margin-left: auto;
+  }
+
+  .note-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 2.8rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper-bright);
+  }
+
+  .note-cta p {
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 980px) {
+    .note-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .note-side {
+      display: none;
+    }
+
+    .note-content {
+      max-width: 49rem;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .note-hero__bottom {
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .note-hero__title {
+      font-size: clamp(2.1rem, 9vw, 3.25rem);
+      letter-spacing: -0.045em;
+    }
+
+    .note-project__card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .note-more {
+      flex-direction: column;
+    }
+
+    .note-more__link,
+    .note-more__link--right {
+      max-width: 100%;
+      margin-left: 0;
+      text-align: left;
+    }
+
+    .note-cta {
+      align-items: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,351 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectMotif from './ProjectMotif.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, cardTitle, subtitle, eyebrow, summary, order, kind, theme, status, statusLabel, metrics, stack } = project.data;
+const displayTitle = cardTitle ?? title;
+const href = `/projects/${project.id}/`;
+const no = String(order).padStart(2, '0');
+---
+
+<article class:list={['work-card', `work-card--${theme}`]}>
+  <div class="work-card__top">
+    <span class="work-card__index">
+      <span class="work-card__no">{no}</span>
+      <span class="work-card__eyebrow">{eyebrow}</span>
+    </span>
+    <span class="work-card__status">
+      <span class:list={['status-dot', { 'status-dot--pulse': status === 'building', 'status-dot--light': theme === 'dark' }]} aria-hidden="true"></span>
+      {statusLabel}
+    </span>
+  </div>
+
+  <h3 class="work-card__title">
+    <a href={href} aria-label={`阅读 ${title} 案例`}>
+      {displayTitle}
+      <span class="work-card__title-arrow" aria-hidden="true">↗</span>
+    </a>
+  </h3>
+  <p class="work-card__subtitle">{subtitle}</p>
+
+  <ProjectMotif kind={kind === 'recommendation' ? 'recommendation' : 'llm'} />
+
+  <p class="work-card__summary">{summary}</p>
+
+  {
+    metrics.length > 0 && (
+      <dl class="work-card__metrics">
+        {metrics.map((metric) => (
+          <div class="metric">
+            <dt class="metric__label">{metric.label}</dt>
+            <dd class="metric__value">{metric.value}</dd>
+            {metric.note && <dd class="metric__note">{metric.note}</dd>}
+          </div>
+        ))}
+      </dl>
+    )
+  }
+
+  <div class="work-card__foot">
+    <span class="work-card__cta">阅读案例 <span class="arrow" aria-hidden="true">→</span></span>
+    {
+      stack.length > 0 && (
+        <span class="work-card__stack mono" aria-label="技术栈">
+          {stack.slice(0, 3).join(' · ')}
+        </span>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .work-card {
+    --card-bg: var(--paper-bright);
+    --card-fg: var(--ink);
+    --card-muted: var(--ink-soft);
+    --card-line: var(--line);
+    --card-accent: var(--orange-deep);
+    --card-shadow: var(--ink);
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    padding: clamp(1.35rem, 2.7vw, 2rem);
+    border: 1.5px solid var(--ink);
+    border-radius: 23px;
+    background: var(--card-bg);
+    color: var(--card-fg);
+    box-shadow: 7px 7px 0 var(--card-shadow);
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  }
+
+  .work-card--dark {
+    --card-bg: var(--green);
+    --card-fg: var(--cream);
+    --card-muted: var(--cream-soft);
+    --card-line: var(--line-cream);
+    --card-accent: var(--orange-bright);
+    --card-shadow: var(--orange);
+  }
+
+  .work-card--peach {
+    --card-bg: #eed8bb;
+    --card-fg: var(--ink);
+    --card-muted: #4e5244;
+    --card-line: rgba(18, 38, 29, 0.22);
+    --card-accent: var(--orange-deep);
+  }
+
+  .work-card__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .work-card__index {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    color: var(--card-muted);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .work-card__no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 27px;
+    height: 24px;
+    padding-inline: 0.35rem;
+    border: 1px solid var(--card-accent);
+    border-radius: 4px;
+    color: var(--card-accent);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .work-card__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    color: var(--card-muted);
+    font-family: var(--font-mono);
+    font-size: 0.61rem;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  .work-card__title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.75rem, 5.1vw, 4.4rem);
+    font-weight: 700;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .work-card--peach .work-card__title {
+    letter-spacing: -0.04em;
+  }
+
+  .work-card__title a {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.16em;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .work-card__title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+  }
+
+  .work-card__title a:focus-visible {
+    outline: none;
+  }
+
+  .work-card:has(.work-card__title a:focus-visible) {
+    outline: 2px solid var(--orange-bright);
+    outline-offset: 4px;
+  }
+
+  .work-card__title-arrow {
+    display: inline-block;
+    margin-top: 0.18em;
+    color: var(--card-accent);
+    font-family: var(--font-mono);
+    font-size: 0.34em;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .work-card__subtitle {
+    max-width: 28rem;
+    margin-top: 0.65rem;
+    color: var(--card-fg);
+    font-family: var(--font-sans);
+    font-size: clamp(0.96rem, 1.25vw, 1.06rem);
+    font-weight: 500;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .work-card__summary {
+    margin-top: 1rem;
+    color: var(--card-muted);
+    font-size: 0.88rem;
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .work-card__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1.2rem;
+  }
+
+  .metric {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding-left: 0.8rem;
+    border-left: 1px solid var(--card-line);
+  }
+
+  .metric:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .metric__value {
+    order: -1;
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.42rem, 2.3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .metric__label {
+    margin-top: 0.25rem;
+    color: var(--card-fg);
+    font-size: 0.69rem;
+    line-height: 1.55;
+    opacity: 0.88;
+  }
+
+  .metric__note {
+    margin: 0.12rem 0 0;
+    color: var(--card-muted);
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+
+  .work-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 1rem;
+    margin-top: 1.05rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--card-line);
+  }
+
+  .work-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .work-card__cta .arrow {
+    color: var(--card-accent);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .work-card__stack {
+    color: var(--card-muted);
+    font-size: 0.58rem;
+    letter-spacing: 0.01em;
+    line-height: 1.6;
+  }
+
+  @media (hover: hover) {
+    .work-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 11px 11px 0 var(--card-shadow);
+    }
+
+    .work-card:hover .work-card__title-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    .work-card:hover .work-card__cta .arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .work-card {
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 var(--card-shadow);
+    }
+
+    .work-card__metrics {
+      gap: 0.45rem;
+    }
+
+    .metric {
+      padding-left: 0.55rem;
+    }
+
+    .metric__value {
+      font-size: clamp(1.18rem, 5.7vw, 1.5rem);
+    }
+
+    .metric__label {
+      font-size: 0.62rem;
+    }
+
+    .metric__note {
+      font-size: 0.45rem;
+      white-space: normal;
+    }
+
+    .work-card__stack {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# internal drafts (kept locally, not committed)
+content-drafts/
+.resume-tmp/
+# pre-build planning notes kept local until explicitly approved for publication
+PLAN.md
+
+# local QA output
+.qa/
+
+# environment
+.env
+.env.*
+!.env.example
