@@ -76,7 +76,7 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 | `npm run qa -- --url http://127.0.0.1:4321` | 通过：preview 模式下 `/404.html` 的预期 HTTP 404 也被正确识别 |
 | `npm run qa -- --url https://mario-ai-mrl.github.io --strict` | **通过：0 errors、0 warnings**，检查对象是线上 GitHub Pages 站点（同一组 15 页 / 510 链接 / 17 资源 / sitemap 14 条） |
 | `npm run qa -- --url https://mario-ai-mrl.github.io --external` | 6 个外部链接全部检查；0 errors、1 warning（一次 `robots.txt` 的 Node fetch 瞬态失败，随后不带 `--external` 的 strict 重跑为 0/0） |
-| Actions 部署 | `Deploy to GitHub Pages` workflow **成功**（`2cf8275`，run 51304958699）；GH Pages Source 已设为 **GitHub Actions**，`github-pages` environment 部署成功。后续 `d62630d`（部署验证文档）与 `ccd385f`（商城项目主线更新）也部署成功，最新 run 为 51307757562 |
+| Actions 部署 | `Deploy to GitHub Pages` workflow **成功**（`2cf8275`，run 51304958699）；GH Pages Source 已设为 **GitHub Actions**，`github-pages` environment 部署成功。后续 `d62630d`（部署验证文档）与 `ccd385f`（商城项目主线更新）也部署成功，其中商城主线更新 run 为 51307757562 |
 | 简历打印 | Chromium print-to-PDF：**1 页 A4**（595.92×842.88 pt，2835 字符），渲染为 `docs/screenshots/resume-print.png`；无截断 |
 | 移动端 | 375×812 无横向溢出；1440×900 下已逐页目检关键页面 |
 | 内容扫描 | `src/` 无旧姓名 / 上海 / 占位邮箱 / 手机号 / 年龄 / `#needed` / `#fill` / 旧草稿用词；`DraftBar` 组件仍在但 `SITE.draft = false` 时不渲染 |
