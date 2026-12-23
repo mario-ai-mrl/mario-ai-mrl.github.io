@@ -21,11 +21,11 @@
 
 - **3 个项目案例**：AI Debug Assistant 的源码级复盘，以及 VideoRec、AI 问数的方案拆解与边界。
 - **4 篇文章**：`confirm-send-and-apply`（AI Debug Assistant 的边界设计复盘）、`evidence-over-demo`、`latency-budget`、`semantic-layer-first`。
-- **完整个人材料**：关于页（3 段工作经历、6 个项目、技能与教育）、一页 A4 可打印简历、公开邮箱与 GitHub 联系页。
+- **完整个人材料**：关于页（3 段工作经历、5 个项目、技能与教育）、一页 A4 可打印简历、公开邮箱与 GitHub 联系页。
 - **开源路线页**：MIT 已发生的事、许可证允许 / 不允许什么、发布标准、上游计划（`#roadmap` / `#license` / `#standards` / `#upstream`）。
 - **工程细节**：响应式排版、移动菜单、复制按钮、自定义 404、robots、sitemap、OG / favicon / touch icon、GitHub Actions 自动部署、headless 浏览器 QA。
 
-> **脱敏说明**：公司名与项目名以“某体育游戏平台 / 某宠物电商小程序 / 某酒水零售微商城 / 某研学旅游小程序 / 某音乐教育 App”等代称展示；三个工作经历的雇主分别写作“某游戏平台公司 / 某企业软件服务公司 / 某音乐教育科技公司”。业绩数字保留简历原始口径。若需要进一步模糊数字，请改 `src/data/resume.ts` 并同步页面。
+> **脱敏说明**：商城类项目以“某宠物电商小程序 / 某酒水零售微商城 / 某研学旅游小程序”等代称展示；最近一段工作经历按要求仅保留通用描述（“某互联网平台公司”，积分中控 / 多渠道接入），不展示具体业务与项目名称。其余两位雇主写作“某企业软件服务公司 / 某音乐教育科技公司”。业绩数字保留简历原始口径。若需要进一步模糊数字，请改 `src/data/resume.ts` 并同步页面。
 
 ## 预览截图
 
@@ -116,7 +116,7 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 | 路径 | 作用 |
 |---|---|
 | `src/data/site.ts` | 身份、联系方式、导航、`SITE.draft`、城市 / 到岗状态、`PAGE_INDEX` |
-| `src/data/resume.ts` | 结构化简历：3 段脱敏工作经历、6 个项目、技能、教育 |
+| `src/data/resume.ts` | 结构化简历：3 段脱敏工作经历、5 个项目、技能、教育 |
 | `src/data/content.ts` | 原则、证据链、`BUILD_LOG`、技术栈、`UPSTREAM_TARGETS`、`CONTRIBUTION_LADDER`、`AI_DEBUG_REPO`、`PUBLIC_NOTES` |
 | `src/content/projects/*.md` | 项目案例（3 篇） |
 | `src/content/posts/*.md` | 文章（4 篇） |

@@ -2,8 +2,10 @@
  * Facts transcribed from 马睿隆's Java resume (received 2026-12-23), plus the
  * public AI Debug Assistant repository. Nothing here is invented: unclear or
  * private details (phone, age, photo, exact test-team size) are left out.
- * Company and project names are anonymized at the owner's request; result
- * figures and dates keep the resume's wording.
+ * Company and project names are anonymized at the owner's request; one prior
+ * project is omitted and the recent role is described generically in terms
+ * of points and channel integration. Result figures and dates keep the
+ * resume's wording.
  */
 export interface ResumeWork {
   company: string;
@@ -35,7 +37,7 @@ export const RESUME = {
   email: '774328384@qq.com',
   github: 'https://github.com/mario-ai-mrl',
   summary:
-    '7 年+ Java 后端经验，做过游戏积分中控、电商交易与权限系统；带过 3 人后端团队，习惯把需求、方案、上线和复盘连成一条线。已开源 AI Debug Assistant（MIT）；VideoRec 与 AI 问数还在计划中。',
+    '7 年+ Java 后端经验，做过酒水零售、宠物电商与研学旅游商城，以及会员积分、支付分账和权限系统；带过 3 人后端团队，习惯把需求、方案、上线和复盘连成一条线。已开源 AI Debug Assistant（MIT）；VideoRec 与 AI 问数还在计划中。',
   highlights: [
     { value: '7 年+', label: 'Java 后端经验' },
     { value: '3 人', label: '带过后端团队' },
@@ -96,15 +98,15 @@ export const RESUME = {
   ],
   work: [
     {
-      company: '某游戏平台公司',
+      company: '某互联网平台公司',
       role: 'Java',
       period: '2024.09–2026.09',
-      summary: '游戏积分中控 · 多厂商接入 · 数据安全 · 团队带教',
+      summary: '积分中控 · 多渠道接入 · 数据安全 · 团队带教',
       points: [
-        '主导游戏平台积分中控核心链路（查询、发放、扣减、回调）；设计多厂商统一接入层与适配器，把新游戏接入周期从 7 天缩短到 3 天。',
+        '主导积分中控核心链路（查询、发放、扣减、回调）；设计多渠道统一接入层与适配器，把新渠道接入周期从 7 天缩短到 3 天。',
         '以 RocketMQ 异步化、幂等与失败补偿，配合定时对账和差错补偿；接入签名验签、防重放、限流与告警，沉淀接入文档和 SDK。',
         '自研基于 MCP（Model Context Protocol）的智能排障工具：自动检索 ELK 日志、查询数据库记录、按堆栈定位代码片段，汇总上下文交由大模型分析并给出疑似故障点与排查建议。',
-        '参与代码评审，指导初级工程师独立完成新游戏接入。',
+        '参与代码评审，指导初级工程师独立完成新渠道接入。',
       ],
     },
     {
@@ -146,21 +148,6 @@ export const RESUME = {
       stack: ['Kotlin', 'IntelliJ Platform', 'Gradle', 'LLM APIs', 'Loki'],
       href: '/projects/ai-debug-assistant/',
       external: 'https://github.com/mario-ai-mrl/ai-debug-assistant',
-    },
-    {
-      id: 'sports-game-platform',
-      name: '某体育游戏平台',
-      role: 'Java 高级开发工程师',
-      period: '2024.09–2026.09',
-      summary:
-        '面向体育娱乐的 B2C 平台。负责积分中控、数据安全组件、风控业务与三方游戏对接；后端团队 12 人，项目含 OMS、用户中心、游戏、直播、活动、风控与数据同步等微服务。',
-      points: [
-        '负责中控平台核心链路；设计多厂商统一接入层（协议适配、签名验签、字段映射），实现积分发放 / 扣减 / 回调的幂等与失败补偿。',
-        '基于 Nacos + OpenFeign + Sentinel 完成服务治理与熔断降级；自研 MyBatis 拦截器实现敏感字段 AES-GCM 加密 + HMAC 盲索引。',
-        '接入 SkyWalking + Kafka + ELK 做全链路追踪与日志检索；指导初级工程师完成新游戏接入。',
-        '接入多家合作厂商；新游戏平均接入周期由 7 天缩短至 3 天；积分错发 / 漏发月度发生率控制在 5 起以内；线上问题最快 30 分钟内定位处理。',
-      ],
-      stack: ['Java', 'Spring Cloud Alibaba', 'Nacos', 'OpenFeign', 'Sentinel', 'RocketMQ', 'Kafka', 'ELK', 'SkyWalking'],
     },
     {
       id: 'pet-commerce',
