@@ -66,7 +66,7 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 - `npm run preview` 需要先 `npm run build`。`npm run qa` 默认在 `dist/` 上起临时静态服务器；`npm run qa -- --url http://localhost:4321` 可检查已运行的 preview。
 - `dist/`、`.astro/`、`node_modules/`、`content-drafts/`、`.resume-tmp/`、`.qa/`、`.env*` 已在 `.gitignore` 中。
 
-### 上线前本地验证（2026-12-23）
+### 验证（本地 + 线上，2026-12-23）
 
 | 检查 | 结果 |
 |---|---|
@@ -74,11 +74,16 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 | `npm run build` | 成功；**15 page(s) built**（14 条内容路由 + `404.html`），另生成 `robots.txt`、`sitemap.xml` |
 | `npm run qa -- --strict` | **通过：0 errors、0 warnings**（15 页；510 条内部链接；17 个同源资源 / URL；sitemap 14 条均匹配） |
 | `npm run qa -- --url http://127.0.0.1:4321` | 通过：preview 模式下 `/404.html` 的预期 HTTP 404 也被正确识别 |
+| `npm run qa -- --url https://mario-ai-mrl.github.io --strict` | **通过：0 errors、0 warnings**，检查对象是线上 GitHub Pages 站点（同一组 15 页 / 510 链接 / 17 资源 / sitemap 14 条） |
+| `npm run qa -- --url https://mario-ai-mrl.github.io --external` | 6 个外部链接全部检查；0 errors、1 warning（一次 `robots.txt` 的 Node fetch 瞬态失败，随后不带 `--external` 的 strict 重跑为 0/0） |
+| Actions 部署 | `Deploy to GitHub Pages` workflow **成功**（`2cf8275`，run 51304958699）；GH Pages Source 已设为 **GitHub Actions**，`github-pages` environment 部署成功 |
 | 简历打印 | Chromium print-to-PDF：**1 页 A4**（595.92×842.88 pt，3122 字符），渲染为 `docs/screenshots/resume-print.png`；无截断 |
 | 移动端 | 375×812 无横向溢出；1440×900 下已逐页目检关键页面 |
 | 内容扫描 | `src/` 无旧姓名 / 上海 / 占位邮箱 / 手机号 / 年龄 / `#needed` / `#fill` / 旧草稿用词；`DraftBar` 组件仍在但 `SITE.draft = false` 时不渲染 |
 
-**验证边界**：本地 QA 使用无头 Edge / Chromium 检查桌面与 375px 视口；未覆盖 Safari / Firefox、真实微信内置浏览器与人工可访问性审查。6 个外部链接中，3 个项目 / 许可证链接已通过 GitHub 实际访问与 API 核对；在此环境中 `--external` 的自动抓取会因外网连接超时只给 warning，未当作死链。
+**线上抽查**：`https://mario-ai-mrl.github.io/`、`/projects/ai-debug-assistant/`、`/resume/`、`/robots.txt`、`/sitemap.xml` 均返回 200；未知路径 `/no-such-page/` 返回 HTTP 404 且内容为自定义 404（含 `noindex`）；`http://mario-ai-mrl.github.io/` 301 跳转到 HTTPS；`robots.txt` 为 `Allow: /` 并指向 `https://mario-ai-mrl.github.io/sitemap.xml`，sitemap 14 条 `<loc>`。
+
+**验证边界**：本地 QA 使用无头 Edge / Chromium 检查桌面与 375px 视口；未覆盖 Safari / Firefox、真实微信内置浏览器与人工可访问性审查。站点真机 HTTPS 已验证，但未在真实手机上做视觉走查。外部 6 个链接已由 `--external` 检查通过；一次 `robots.txt` fetch 因本机瞬态网络失败给过 1 条 warning，重跑 strict 为 0/0。
 
 ## 站点结构
 
@@ -169,11 +174,13 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 
 已上线：<https://mario-ai-mrl.github.io/>；公开仓库 <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io>（`main` 分支）。
 
+**部署记录**：首次推送 `2cf8275` 后，`Deploy to GitHub Pages` workflow 成功，run <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51304958699>，Pages 站点已生效（自定义 404、HTTPS、robots 与 sitemap 均已线上核对）。仓库 Settings → Pages 的 Source 现为 **GitHub Actions**。首次启用时 GitHub 曾按默认 “Deploy from a branch (main /)” 自动跑过一次 `pages-build-deployment`（Jekyll）并失败；那是一次性历史记录，Source 改为 GitHub Actions 后不再走该路径。若 Actions 列表仍显示它失败，不是站点构建失败。
+
 - **触发**：向 `main` 推送，或 Actions 页面手动 `workflow_dispatch`。`.github/workflows/pages.yml` 依次执行 `actions/configure-pages@v5`（带 `enablement: true`）→ Node 24 + `npm ci` → `npm run build`（`SITE_URL` 取 `base_url`）→ `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4`。
 - **权限**：`contents: read`、`pages: write`、`id-token: write`；无手写密钥；`concurrency: pages`。
 - **更新**：改内容后运行 `npm run check && npm run build && npm run qa -- --strict`，然后 `git add` → `git commit` → `git push`。推送后到 Actions 看 `build` / `deploy` 是否变绿。
 - **域名**：当前为 GitHub Pages 用户站根域名 `https://mario-ai-mrl.github.io/`，无需付费域名；HTTPS 由 GitHub Pages 自动提供。若使用自定义域名，在仓库 Settings → Pages 配置 DNS；`configure-pages` 的 `base_url` 会随环境更新。当前代码按根路径设计，不直接支持 `/<repo>/` 子路径。
-- **仓库首次配置**：创建 public 仓库 `mario-ai-mrl.github.io`（不勾选 README / .gitignore / license）→ 推送 `main` → 确认 Settings → Pages → Source 为 GitHub Actions。若 Actions 首次运行没有权限自动建 Pages，可在 Settings → Pages 手动选 GitHub Actions 后重跑 workflow。
+- **仓库首次配置**：创建 public 仓库 `mario-ai-mrl.github.io`（不勾选 README / .gitignore / license）→ 推送 `main` → 在 Settings → Pages → Source 选择 **GitHub Actions**。`configure-pages@v5` 的 `enablement: true` 会尝试启用 Pages，但还需确认 Source 不是 “Deploy from a branch”；后者会用 Jekyll 直接处理仓库根目录并失败（仓库里没有 Jekyll 站点，也不该让它构建）。若 Source 已是 GitHub Actions，之后只需正常 push 或手动 `workflow_dispatch`。
 
 ### 0 元费用与边界
 
