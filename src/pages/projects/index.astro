@@ -2,18 +2,18 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import { AI_DEBUG_REPO, EVIDENCE_CHAIN } from '../../data/content';
+import { AI_DEBUG_REPO, EVIDENCE_CHAIN, OPEN_SOURCE_REPOS } from '../../data/content';
 import { SITE } from '../../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const postsCount = (await getCollection('posts')).length;
 const aiDebugPage = projects.find((project) => project.id === AI_DEBUG_REPO.projectId);
-const flagshipProjects = projects.filter((project) => project.id !== AI_DEBUG_REPO.projectId);
-const planned = EVIDENCE_CHAIN.filter((item) => item.kind !== '上游贡献');
-
-// AI_DEBUG_REPO is always shown, even while its case-study markdown is still being written.
-const publicSourceCount = 1;
-const flagshipCount = flagshipProjects.length;
-const totalCount = publicSourceCount + flagshipCount;
+// AI Debug Assistant is the spotlight above; the grid holds the other open-source projects.
+const otherProjects = projects.filter((project) => project.id !== AI_DEBUG_REPO.projectId);
+const futureWork = EVIDENCE_CHAIN;
+const openSourceCount = OPEN_SOURCE_REPOS.length;
+const otherCount = otherProjects.length;
+const totalCount = openSourceCount;
 const asOf = SITE.updatedAt.replaceAll('-', '.');
 const numerals = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十'];
 const cn = (value: number) => numerals[value] ?? String(value);
@@ -21,54 +21,48 @@ const cn = (value: number) => numerals[value] ?? String(value);
 const aiDebugHref = aiDebugPage ? AI_DEBUG_REPO.href : AI_DEBUG_REPO.repo;
 const aiDebugExternal = !aiDebugPage;
 const aiDebugStack = aiDebugPage?.data.stack ?? ['Kotlin', 'IntelliJ Platform', 'Gradle', 'LLM APIs', 'Loki'];
-const flagshipNames = flagshipProjects.map((project) => project.data.cardTitle ?? project.data.title).join('、');
 const licenseHref = `${AI_DEBUG_REPO.repo}/blob/main/LICENSE.md`;
-
-const plannedStatus: Record<string, string> = {
-  queued: '排队中 · 未开始',
-  planned: '计划中 · 未开始',
-  building: '进行中',
-};
+const otherRepos = OPEN_SOURCE_REPOS.filter((repo) => repo.projectId !== AI_DEBUG_REPO.projectId);
 
 const readingOrder = [
   {
     no: '01',
     title: '先看 AI Debug Assistant',
-    detail: '先看已经发生的：一个以 MIT License 开源的 IntelliJ IDEA 排障插件，怎样收集 4 类上下文、让补丁先过 diff 确认。它没有自动化测试或量化评测数据。',
+    detail: '一个 MIT 开源的 IntelliJ IDEA 排障插件：怎样收集 4 类上下文、让补丁先过 diff 确认。仓库有真实代码与许可证，但自动化测试是 0，也没有量化评测数据。',
     href: aiDebugHref,
     external: aiDebugExternal,
-    cta: 'MIT 开源 · 已公开仓库',
+    cta: 'MIT 开源 · 0 测试 · 已公开仓库',
   },
   {
     no: '02',
     title: '再看 VideoRec',
-    detail: '看一个尚未开始的推荐在线服务设计：怎样用 150ms 预算把召回、排序、超时与兜底安排清楚。目前只有设计目标，没有仓库或实测。',
+    detail: '看一个可运行的推荐 v0.1：4 路召回并行、热门兜底与 H2 持久化，51 个测试；两轮 1000 QPS × 30s 本机实测 P99 12.65 / 6.40 ms、0 错误。没有 Redis、向量召回或学习排序。',
     href: '/projects/video-rec/',
     external: false,
-    cta: '计划中 · 尚未开始',
+    cta: 'v0.1 已开源 · 51 个测试',
   },
   {
     no: '03',
     title: '再看 AI 问数',
-    detail: '看尚未开始的 NL2SQL 设计方案：22 张 ERP 表上，语义层、SQL 守卫与 50 题验收线怎样配合。',
+    detail: '看一个离线、可审计的 NL2SQL v0.1：22 张 ERP 表、22 个指标，覆盖 40/50 题（覆盖内 40/40），其余 10 题如实返回 UNSUPPORTED。没有 LLM，也没有登录鉴权。',
     href: '/projects/ai-ask-data/',
     external: false,
-    cta: '计划中 · 尚未开始',
+    cta: 'v0.1 已开源 · 覆盖 40/50',
   },
   {
     no: '04',
     title: '最后看判断',
-    detail: '延迟预算、NL2SQL 防线，以及为什么“能复核”比 demo 重要——设计判断都收在这里。',
+    detail: '三个仓库都有口径：目标、验收线与实测分开，没实现的边界不藏。为什么“能复核”比 demo 重要——设计判断都收在这里。',
     href: '/writing/',
     external: false,
-    cta: '设计笔记',
+    cta: `${postsCount} 篇设计笔记`,
   },
 ];
 ---
 
 <BaseLayout
   title="项目"
-  description={`${totalCount} 个项目：AI Debug Assistant 已以 MIT License 开源；${flagshipNames} 尚未开始，只有设计目标与验收线。已开源的写清实现与缺口，计划中的不冒充实测。`}
+  description={`${totalCount} 个已 MIT 开源的项目：AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1。都有公开仓库；VideoRec 与 AI 问数还有可运行的 v0.1。测试数 0 / 51 / 43，未实现的范围与实测口径各自写清。`}
 >
   <header class="page-hero projects-hero">
     <div class="container page-hero__inner">
@@ -78,14 +72,14 @@ const readingOrder = [
         <span>项目</span>
       </nav>
       <p class="eyebrow">SELECTED WORK <span aria-hidden="true">/</span> 01</p>
-      <h1 class="page-hero__title">{cn(publicSourceCount)}个已 MIT 开源，<br /><em>{cn(flagshipCount)}个仍在计划</em>。</h1>
+      <h1 class="page-hero__title">{cn(openSourceCount)}个都已开源，<br /><em>两个已有可运行的 v0.1</em>。</h1>
       <p class="page-hero__dek">
-        先看已经以 MIT License 开源的 AI Debug Assistant，再看尚未开始的 VideoRec 与 AI 问数——它们目前只有设计目标。每个数字都标清口径：设计目标、验收线、实测结果，互不冒充。
+        AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1 都已以 MIT License 开源，都有公开仓库；VideoRec 与 AI 问数还有可运行的 v0.1。每个数字都标清口径：目标、验收线、实测结果，互不冒充；未实现的范围同样写在页面上。
       </p>
       <div class="page-hero__meta">
-        <span class="pill pill--orange">{totalCount} 个项目 · {publicSourceCount} 个已开源</span>
-        <span class="pill">{flagshipCount} 个计划中 · 尚未开始</span>
-        <span class="pill">AI Debug Assistant · MIT License（OSI 开源）</span>
+        <span class="pill pill--orange">{totalCount} 个项目 · 全部 MIT 开源</span>
+        <span class="pill">自动化测试 0 / 51 / 43</span>
+        <span class="pill">0 个上游 PR · 下一步：组件与公开复现</span>
         <span class="pill">状态截至 {asOf}</span>
       </div>
     </div>
@@ -94,13 +88,13 @@ const readingOrder = [
   <section class="section projects-list" aria-labelledby="work-title">
     <div class="container">
       <div class="projects-list__head">
-        <h2 id="work-title" class="mono">THE WORK / {totalCount} 个项目</h2>
-        <p>一个以 MIT License 开源的 IDE 排障插件，两个尚未开始的项目。已开源的给仓库与案例，计划中的只写设计目标。</p>
+        <h2 id="work-title" class="mono">THE WORK / {totalCount} 个 MIT 开源项目</h2>
+        <p>AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1：三个都能点开仓库与案例。每个都写清实测、口径与未实现的范围。</p>
       </div>
 
       <article class="public-source" aria-labelledby="public-source-title">
         <div class="public-source__top mono">
-          <span class="public-source__tag">OPEN SOURCE / MIT 开源</span>
+          <span class="public-source__tag">OPEN SOURCE / 01 OF 03 · MIT 开源</span>
           <span class="public-source__badge">{AI_DEBUG_REPO.license}</span>
         </div>
         <div class="public-source__body">
@@ -116,6 +110,7 @@ const readingOrder = [
               </a>
             </h3>
             <p class="public-source__summary">{AI_DEBUG_REPO.summary}</p>
+            <p class="public-source__limits mono">缺口也写在明面上：0 自动化测试 · 0 量化评测 · 0 release</p>
             <p class="public-source__stack mono">{aiDebugStack.slice(0, 5).join(' · ')}</p>
           </div>
           <dl class="public-source__facts" aria-label="AI Debug Assistant 项目事实">
@@ -149,13 +144,24 @@ const readingOrder = [
       </article>
 
       {
-        flagshipProjects.length > 0 && (
+        otherProjects.length > 0 && (
           <>
-            <p class="project-grid__label mono">PLANNED PROJECTS / {flagshipCount} 个计划中项目 · 尚未开始</p>
-            <p class="project-grid__note">VideoRec 与 AI 问数都还没有开始：目前只有设计目标与验收线，没有代码、仓库或实测结果。下面的数字全部是待验证目标。</p>
+            <p class="project-grid__label mono">ALSO OPEN SOURCE / {otherCount} 个 MIT 项目 · 都有可运行的 v0.1</p>
+            <p class="project-grid__note">VideoRec 与 AI 问数都已以 MIT License 开源：前者有 51 个自动化测试与两轮 1000 QPS 压测，后者覆盖 40/50 题、有 43 个测试。没有实现的范围也写在各自案例页与 README 里。</p>
             <div class="project-grid">
-              {flagshipProjects.map((project) => <ProjectCard project={project} />)}
+              {otherProjects.map((project) => <ProjectCard project={project} />)}
             </div>
+            <ul class="project-grid__repos" aria-label="项目 GitHub 仓库">
+              {
+                otherRepos.map((repo) => (
+                  <li>
+                    <a class="text-link" href={repo.repo} target="_blank" rel="noopener noreferrer">
+                      {repo.name} GitHub 仓库 <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
           </>
         )
       }
@@ -194,21 +200,21 @@ const readingOrder = [
   <section class="section planned" aria-labelledby="planned-title">
     <div class="container planned__grid">
       <div>
-        <p class="eyebrow">WHAT COMES NEXT <span aria-hidden="true">/</span> 下一步计划</p>
-        <h2 class="section-title" id="planned-title">开源只是第一步，<br /><em>把可复用的部分拆出来</em>。</h2>
+        <p class="eyebrow">WHAT COMES NEXT <span aria-hidden="true">/</span> 下一步</p>
+        <h2 class="section-title" id="planned-title">三个项目都已开源，<br /><em>接下来拆可复用的部分</em>。</h2>
         <p class="section-dek">
-          “足量的开源项目”不是多写几个 demo，而是把项目里最难复用的能力拆成独立组件、公开复现与上游小 PR。这些还都是计划，尚未开始，没有仓库或实测。
+          下一步只有三件事：把两个 v0.1 里已经用到的 SQL 守卫与评测脚本拆成独立组件，补公开复现与长稳，再向 Spring AI、LangChain4j、RecBole 提交小而完整的 PR。当前上游 PR 仍为 0，这些事项都待排期，不提前写成已完成。
         </p>
         <a class="btn btn--ghost btn--small planned__cta" href="/contributions/#roadmap">看完整公开路线 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ul class="planned__list">
         {
-          planned.map((item) => (
+          futureWork.map((item) => (
             <li class="planned__item">
               <div class="planned__meta mono">
                 <span>{item.id}</span>
                 <span>{item.kind}</span>
-                <span class="planned__when">{item.when} · {plannedStatus[item.status] ?? '未开始'}</span>
+                <span class="planned__when">{item.when} · 未开始</span>
               </div>
               <h3>{item.name}</h3>
               <p>{item.description}</p>
@@ -226,11 +232,11 @@ const readingOrder = [
     <div class="container projects-foot__inner">
       <div>
         <p class="eyebrow eyebrow--light">EVIDENCE FIRST</p>
-        <h2>MIT 已开源，<br />其余仍是计划。</h2>
+        <h2>三个仓库都可查，<br />每个数字都有口径。</h2>
       </div>
       <div class="projects-foot__side">
         <p>
-          截至 {asOf}：AI Debug Assistant 已以 MIT License 开源（OSI 开源），仓库有真实代码与许可证，但没有自动化测试或量化评测数据。VideoRec 与 AI 问数尚未开始：目前只有设计目标与验收线，没有代码、仓库或实测结果。各项目的状态与证据各自写清，不用计划冒充成绩。
+          截至 {asOf}：AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1 都已以 MIT License 开源，仓库、README 与许可证都能直接打开。自动化测试分别是 0 / 51 / 43；VideoRec 的压测与 AI 问数的 40/50 覆盖都注明了环境与口径。下一步只有拆组件、补公开复现与上游 PR——当前 0 个上游 PR。
         </p>
         <div class="projects-foot__actions">
           <a class="btn btn--light btn--small" href="/contributions/#license">看 MIT 许可证 <span class="arrow" aria-hidden="true">→</span></a>
@@ -394,6 +400,14 @@ const readingOrder = [
     line-height: 1.7;
   }
 
+  .public-source__limits {
+    margin-top: 0.6rem;
+    color: var(--orange-bright);
+    font-size: 0.68rem;
+    letter-spacing: 0.02em;
+    line-height: 1.7;
+  }
+
   .public-source__facts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -487,6 +501,14 @@ const readingOrder = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
     gap: clamp(1.4rem, 3.2vw, 2.6rem);
+  }
+
+  .project-grid__repos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.8rem;
+    margin-top: 1.1rem;
+    font-size: 0.82rem;
   }
 
   .reading-order {

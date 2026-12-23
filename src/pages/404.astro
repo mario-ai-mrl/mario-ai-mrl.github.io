@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AI_DEBUG_REPO } from '../data/content';
+import { AI_DEBUG_REPO, AI_ASK_REPO, VIDEOREC_REPO } from '../data/content';
 import { SITE } from '../data/site';
 
 const links = [
   { no: '00', label: '首页', href: '/', note: '从索引开始' },
-  { no: '01', label: '项目', href: '/projects/', note: `${AI_DEBUG_REPO.name} 已 MIT 开源 · 两个项目计划中` },
-  { no: '02', label: '开源贡献', href: '/contributions/', note: 'MIT 开源仓库与公开路线' },
+  { no: '01', label: '项目', href: '/projects/', note: '三个项目均 MIT 开源 · 两个已有可运行的 v0.1' },
+  { no: '02', label: '开源贡献', href: '/contributions/', note: '三个 MIT 项目 · 0 个上游 PR · 公开路线' },
   { no: '03', label: '关于', href: '/about/', note: `${SITE.name}：${SITE.role}` },
   { no: '04', label: '简历', href: '/resume/', note: '工作经历、技能与教育背景' },
   { no: '05', label: '文章', href: '/writing/', note: '设计笔记与工程复盘' },
@@ -27,8 +27,8 @@ const links = [
           <p class="eyebrow">ERROR <span aria-hidden="true">/</span> 404 <span aria-hidden="true">·</span> {SITE.name} {SITE.nameEn.toUpperCase()}</p>
           <h1 id="not-found-title">这条链接，<br /><em>不在索引里</em>。</h1>
           <p class="not-found__dek">
-            可能是地址拼错了，也可能页面搬了家或尚未上线。没关系——下面是这个站现在的索引：
-            项目、开源贡献、关于、简历、文章与联系方式都还在。
+            可能是地址拼错了，也可能是页面搬了家。没关系——这个站现在的索引还在：
+            三个 MIT 开源项目、开源贡献、关于、简历、文章与联系方式。
           </p>
           <div class="not-found__actions">
             <a class="btn btn--primary" href="/">回到首页 <span class="arrow" aria-hidden="true">→</span></a>
@@ -65,8 +65,12 @@ const links = [
         </p>
         <p class="not-found__latest">
           <span class="mono">LATEST</span>
-          <a href="/projects/ai-debug-assistant/">{AI_DEBUG_REPO.name} · MIT 开源 <span class="arrow" aria-hidden="true">→</span></a>
-          <span>{AI_DEBUG_REPO.license} · 已公开仓库。</span>
+          <a href={AI_DEBUG_REPO.href}>{AI_DEBUG_REPO.name}</a>
+          <span aria-hidden="true">·</span>
+          <a href={VIDEOREC_REPO.href}>{VIDEOREC_REPO.name} v0.1</a>
+          <span aria-hidden="true">·</span>
+          <a href={AI_ASK_REPO.href}>{AI_ASK_REPO.name} v0.1</a>
+          <span>均 MIT 开源。</span>
         </p>
       </div>
     </div>

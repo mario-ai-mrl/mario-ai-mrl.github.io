@@ -1,11 +1,11 @@
 /**
  * Facts transcribed from 马睿隆's Java resume (received 2026-12-23), plus the
- * public AI Debug Assistant repository. Nothing here is invented: unclear or
- * private details (phone, age, photo, exact test-team size) are left out.
- * Company and project names are anonymized at the owner's request; one prior
- * project is omitted and the recent role is described generically in terms
- * of points and channel integration. Result figures and dates keep the
- * resume's wording.
+ * three public MIT repositories (AI Debug Assistant, VideoRec v0.1, AI 问数
+ * v0.1). Nothing here is invented: unclear or private details (phone, age,
+ * photo, exact test-team size) are left out. Company and project names from
+ * the work history are anonymized at the owner's request; one prior project is
+ * omitted and the recent role is described generically in terms of points and
+ * channel integration. Result figures and dates keep the resume's wording.
  */
 export interface ResumeWork {
   company: string;
@@ -37,28 +37,26 @@ export const RESUME = {
   email: '774328384@qq.com',
   github: 'https://github.com/mario-ai-mrl',
   summary:
-    '7 年+ Java 后端经验，做过酒水零售、宠物电商与研学旅游商城，以及会员积分、支付分账和权限系统；带过 3 人后端团队，习惯把需求、方案、上线和复盘连成一条线。已开源 AI Debug Assistant（MIT）；VideoRec 与 AI 问数还在计划中。',
+    '7 年+ Java 后端经验，带过 3 人后端团队；做过酒水零售、宠物电商与研学旅游商城，以及积分、支付分账和权限系统。已开源 3 个 MIT 项目：AI Debug Assistant、VideoRec 与 AI 问数（后两个 v0.1）。',
   highlights: [
     { value: '7 年+', label: 'Java 后端经验' },
     { value: '3 人', label: '带过后端团队' },
-    { value: '1 个', label: 'MIT 开源 AI 项目' },
+    { value: '3 个', label: 'MIT 开源项目' },
   ],
   skills: [
     {
       label: '后端与中间件',
       items: [
-        'Java 8 / 11',
+        'Java 8 / 11 / 17 / 21',
         'Spring Boot',
         'Spring Cloud Alibaba',
         'Nacos',
         'OpenFeign',
         'Sentinel',
         'Spring Security OAuth2',
-        'MyBatis-Plus',
-        'JPA',
-        'JOOQ',
-        'MySQL',
-        'PostgreSQL',
+        'MyBatis-Plus / JPA / JOOQ',
+        'MySQL / PostgreSQL',
+        'H2',
         'Redis / Redisson',
         'RocketMQ',
         'Kafka',
@@ -76,13 +74,16 @@ export const RESUME = {
         'Ollama',
         'Loki / LogQL',
         'Context Engineering',
-        'Unified Diff',
-        'RAG / NL2SQL（计划）',
+        'NL2SQL / 语义层',
+        '4 路召回 / 规则排序',
+        '只读 SQL 网关',
       ],
     },
     {
       label: '工程与交付',
       items: [
+        'Maven',
+        'JUnit 5',
         'Docker',
         'Linux',
         'Nginx',
@@ -105,7 +106,7 @@ export const RESUME = {
       points: [
         '主导积分中控核心链路（查询、发放、扣减、回调）；设计多渠道统一接入层与适配器，把新渠道接入周期从 7 天缩短到 3 天。',
         '以 RocketMQ 异步化、幂等与失败补偿，配合定时对账和差错补偿；接入签名验签、防重放、限流与告警，沉淀接入文档和 SDK。',
-        '自研基于 MCP（Model Context Protocol）的智能排障工具：自动检索 ELK 日志、查询数据库记录、按堆栈定位代码片段，汇总上下文交由大模型分析并给出疑似故障点与排查建议。',
+        '自研基于 MCP 的智能排障工具：自动检索 ELK 日志与数据库记录，按堆栈定位代码片段，交由大模型分析并给出疑似故障点与排查建议。',
         '参与代码评审，指导初级工程师独立完成新渠道接入。',
       ],
     },
@@ -150,6 +151,38 @@ export const RESUME = {
       external: 'https://github.com/mario-ai-mrl/ai-debug-assistant',
     },
     {
+      id: 'video-rec',
+      name: 'VideoRec',
+      role: '个人项目 · 作者',
+      period: '2026.12 v0.1 · MIT 开源',
+      summary:
+        '单机可运行的短视频推荐 v0.1：4 路召回并行 → 配额融合 → 规则排序 → 过滤重排 → 热门兜底；MovieLens 1M 公开数据 + 合成回放，不含公司或客户数据。',
+      points: [
+        '4 路召回并行，单路 20ms 超时、整体 120ms 兜底；200 用户回放 0 fallback。',
+        '51 个测试；两轮 1000 QPS × 30s 本机压测 0 错误，P99 12.65 / 6.40 ms；32 并发闭环 2603.2 QPS。短时单实例，非生产 SLA。',
+        'H2 持久化；无 Redis / MySQL / 向量召回 / LTR / A/B；仅 GET /recommend 路径，时间线为合成回放。',
+      ],
+      stack: ['Java 17', 'Spring Boot', 'H2', 'Maven', 'JUnit 5', 'MockMvc'],
+      href: '/projects/video-rec/',
+      external: 'https://github.com/mario-ai-mrl/videorec',
+    },
+    {
+      id: 'ai-ask-data',
+      name: 'AI 问数',
+      role: '个人项目 · 作者',
+      period: '2026.12 v0.1 · MIT 开源',
+      summary:
+        '语义层上的离线 ERP 问数 v0.1：中文问题 → 确定性规则规划 → 参数化只读 SQL → H2 执行；不调用 LLM，合成演示数据，不含真实客户数据。',
+      points: [
+        '22 表 / 9,736 行、22 实体 / 22 指标 / 13 个分组查询；50 题覆盖 40/50，覆盖内 40/40 通过，10 题按预期 UNSUPPORTED。',
+        '43 个测试通过，28/28 ANSWERED 经独立 seed SQL 复核；没有 LLM、登录鉴权与多轮，权限由请求自报。',
+        '只读 SQL 网关用 JSQLParser 白名单、参数绑定、200 行上限与 3s 超时；未达到 ≥45/50 目标，不硬答。',
+      ],
+      stack: ['Java 21', 'Spring Boot', 'H2', 'JSQLParser', 'Maven', 'JUnit 5'],
+      href: '/projects/ai-ask-data/',
+      external: 'https://github.com/mario-ai-mrl/ai-ask-data',
+    },
+    {
       id: 'pet-commerce',
       name: '某宠物电商小程序',
       role: '后端负责人',
@@ -157,7 +190,7 @@ export const RESUME = {
       summary: 'B2C2C 宠物商城，支持个人卖家入驻、拼团、拍卖、直播带货与服务商分账。',
       points: [
         '负责后端架构与技术选型；对接微信支付 V3 完成支付、退款与服务商分账，接入腾讯云直播；设计拍卖与拼团的并发一致性及防超卖方案。',
-        '带领 3 人后端团队拆分任务、评审代码；支撑 40+ 入驻卖家、约 1 万注册用户，支付与分账链路稳定运行 12 个月、零资损零分账差错；拍卖单场并发峰值 80 QPS，未出现超卖。',
+        '带领 3 人后端团队；支撑 40+ 入驻卖家、约 1 万注册用户，支付与分账链路稳定运行 12 个月、零资损零分账差错；拍卖峰值 80 QPS，未出现超卖。',
       ],
       stack: ['Java', 'Spring Boot', 'MySQL', 'Redis', 'WeChat Pay V3', 'Tencent Cloud Live'],
     },
@@ -169,7 +202,7 @@ export const RESUME = {
       summary: '面向酒水零售的 B2C 微商城，覆盖 H5 / 微信小程序 / App 三端，支持商品、订单、营销活动与首页可视化配置，并对接多套 CRM / ERP。',
       points: [
         '作为项目负责人统筹需求与交付节奏，负责架构、商品 / 订单 / 营销活动（砍价、拼团、抽奖）/ 首页配置及多套 CRM / ERP 对接与数据同步。',
-        '支撑 5 万注册用户、日均 500+ 单、大促峰值 3000+ 单；营销活动峰值 300 QPS，核心接口 P99 < 200ms；新营销玩法上线周期由 5 天缩短至 2 天；每日约 10 万条数据同步成功率 99.9%。',
+        '支撑 5 万注册用户、日均 500+ 单、大促峰值 3000+ 单；营销峰值 300 QPS、P99 < 200ms；新玩法上线 5→2 天，10 万条/日同步成功率 99.9%。',
       ],
       stack: ['Java', 'Spring Boot', 'MySQL', 'Redis', 'CRM / ERP 集成'],
     },
@@ -192,7 +225,7 @@ export const RESUME = {
       period: '2018.08–2020.09',
       summary: '推广与普及流行唱法的音乐教育学习平台，后端采用模块化架构，支撑 App 课程学习与后台教学管理。',
       points: [
-        '基于 Spring Boot 完成主站、教务管理、老师后台等模块开发；使用 JOOQ 做 ORM，配合 Flyway 管理数据库版本；参与 SonarQube 规范检查与 Jenkins + Git 自动部署。',
+        '基于 Spring Boot 开发主站、教务管理、老师后台；JOOQ ORM + Flyway；参与 SonarQube 规范检查与 Jenkins + Git 自动部署。',
         '在 Linux 环境下开发调试，参与代码互审与线上问题修复；线上 bug 平均 1 小时内定位修复。',
       ],
       stack: ['Java', 'Spring Boot', 'JOOQ', 'Flyway', 'Jenkins', 'SonarQube'],

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { AI_DEBUG_REPO } from '../data/content';
+import { OPEN_SOURCE_REPOS } from '../data/content';
 import { RESUME } from '../data/resume';
 import { SITE } from '../data/site';
 
@@ -14,6 +14,8 @@ const WORK_POINTS: number[][] = [
 
 const PROJECT_POINTS: Record<string, number[]> = {
   'ai-debug-assistant': [1, 3],
+  'video-rec': [0, 1],
+  'ai-ask-data': [0, 1],
   'pet-commerce': [1],
   'liquor-retail': [1],
   'study-tour': [1],
@@ -25,7 +27,7 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
 
 <BaseLayout
   title="简历"
-  description="马睿隆（Mario）的一页式简历：AI 应用工程师 · Java 后端，7 年+ 经验，深圳，已离职随时可到岗。包含 3 段工作经历、5 个项目、技能摘要与教育背景。"
+  description={`马睿隆（Mario）的一页式简历：AI 应用工程师 · Java 后端，7 年+ 经验，深圳，已离职随时可到岗。包含 ${RESUME.work.length} 段工作经历、${RESUME.projects.length} 个项目、技能摘要与教育背景。`}
 >
   <header class="resume-hero">
     <div class="container">
@@ -39,14 +41,14 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
           <p class="eyebrow">RESUME <span aria-hidden="true">/</span> 05</p>
           <h1>让经历，<br /><em>经得起追问</em>。</h1>
           <p class="resume-hero__dek">
-            7 年+ Java 后端经验，做过酒水零售、宠物电商与研学旅游商城，以及会员积分、支付分账和权限系统；带过 3 人后端团队。已开源 AI Debug Assistant（MIT）；VideoRec 与 AI 问数还在计划中。
+            7 年+ Java 后端经验，做过酒水零售、宠物电商与研学旅游商城，以及会员积分、支付分账和权限系统；带过 3 人后端团队。已开源 3 个 MIT 项目：AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1。
           </p>
         </div>
         <div class="resume-hero__aside">
           <div class="resume-stamp" aria-hidden="true">
             <span class="mono">STATUS</span>
             <strong>PUBLIC</strong>
-            <span class="mono">v1.0 / 2026.12.23</span>
+            <span class="mono">v1.1 / 2026.12.23</span>
           </div>
           <div class="resume-hero__actions">
             <button class="btn btn--primary" id="print-resume" type="button">
@@ -65,9 +67,9 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
       <div class="resume-toolbar">
         <p>
           <span class="mono">HOW TO READ</span>
-          这是一页可打印为 A4 的公开版简历。公司名与项目名使用行业代称，业绩数字保留简历口径；未列手机号、年龄、性别与照片。详见 <a class="text-link" href="/about/#public-notes">公开说明</a>。
+          这是一页可打印为 A4 的公开版简历。工作经历中的公司名与项目名使用行业代称，开源项目名照实保留；业绩数字保留简历口径；未列手机号、年龄、性别与照片。详见 <a class="text-link" href="/about/#public-notes">公开说明</a>。
         </p>
-        <span class="pill pill--orange">PUBLIC v1.0 · 2026.12.23</span>
+        <span class="pill pill--orange">PUBLIC v1.1 · 2026.12.23</span>
       </div>
 
       <article class="resume-sheet" aria-label="马睿隆的简历（公开版）">
@@ -148,9 +150,9 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
                   </p>
                 </header>
                 <p class="rs-project__sum">{project.summary}</p>
-                {project.id === 'ai-debug-assistant' && (
-                  <ul class="rs-facts" aria-label="AI Debug Assistant 关键事实">
-                    {AI_DEBUG_REPO.facts.map((fact) => (
+                {OPEN_SOURCE_REPOS.filter((repo) => repo.projectId === project.id).map((repo) => (
+                  <ul class="rs-facts" aria-label={`${repo.name} 关键事实`}>
+                    {repo.facts.map((fact) => (
                       <li>
                         <strong>{fact.value}</strong>
                         <span>{fact.label}</span>
@@ -158,7 +160,7 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
                       </li>
                     ))}
                   </ul>
-                )}
+                ))}
                 <ul class="rs-bullets">
                   {(PROJECT_POINTS[project.id] ?? project.points.map((_, index) => index)).map((index) => (
                     <li>{project.points[index]}</li>
@@ -223,7 +225,7 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
             <span aria-hidden="true">·</span>
             <a href="/contact/">联系</a>
           </p>
-          <p class="mono">PUBLIC v1.0 · 2026.12.23 · 公司 / 项目名为行业代称；业绩数字保留简历口径</p>
+          <p class="mono">PUBLIC v1.1 · 2026.12.23 · 工作经历公司 / 项目为行业代称；业绩数字保留简历口径</p>
         </footer>
       </article>
 
@@ -231,7 +233,7 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
         <div>
           <p class="eyebrow">NEXT <span aria-hidden="true">/</span> 继续了解</p>
           <h2>经历讲完了，取舍还在 About 里。</h2>
-          <p>About 里有做事方式与 <a class="text-link" href="/about/#public-notes">公开说明</a>：公司名与项目名怎么脱敏、项目进度如何标注、城市与到岗时间。想聊岗位或项目，欢迎直接发邮件。</p>
+          <p>About 里有做事方式与 <a class="text-link" href="/about/#public-notes">公开说明</a>：工作经历里的公司名、项目名怎么脱敏，三个开源项目做到哪一步，城市与到岗时间。想聊岗位或项目，欢迎直接发邮件。</p>
         </div>
         <a class="btn btn--primary" href="/contact/">聊聊岗位 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -932,7 +934,7 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
     }
 
     .rs-section {
-      padding-top: 0.26rem;
+      padding-top: 0.16rem;
     }
 
     .rs-section__head {
@@ -951,7 +953,8 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
 
     .rs-summary {
       font-size: 8.8pt;
-      line-height: 1.5;
+      line-height: 1.35;
+      word-break: keep-all;
     }
 
     .rs-target {
@@ -965,20 +968,20 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
     }
 
     .rs-work {
-      padding: 0.2rem 0 0.18rem;
+      padding: 0.12rem 0 0.1rem;
     }
 
     .rs-work:first-of-type {
-      padding-top: 0.12rem;
+      padding-top: 0.08rem;
     }
 
     .rs-work:last-of-type {
-      padding-bottom: 0.02rem;
+      padding-bottom: 0.01rem;
     }
 
     .rs-work__head h4,
     .rs-project__head h4 {
-      font-size: 9.4pt;
+      font-size: 9pt;
     }
 
     .rs-work__meta,
@@ -1003,32 +1006,32 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
     }
 
     .rs-project {
-      padding: 0.18rem 0 0.16rem;
+      padding: 0.08rem 0 0.06rem;
       break-inside: avoid;
     }
 
     .rs-project:first-of-type {
-      padding-top: 0.04rem;
+      padding-top: 0.02rem;
     }
 
     .rs-project:last-of-type {
-      padding-bottom: 0.02rem;
+      padding-bottom: 0.01rem;
     }
 
     .rs-bullets {
-      gap: 0.05rem;
-      margin-top: 0.12rem;
+      gap: 0.02rem;
+      margin-top: 0.08rem;
       padding-left: 0.8rem;
     }
 
     .rs-bullets li {
       font-size: 8pt;
-      line-height: 1.38;
+      line-height: 1.3;
     }
 
     .rs-facts {
       gap: 0.1rem 0.75rem;
-      margin-top: 0.12rem;
+      margin-top: 0.08rem;
       font-size: 6.9pt;
       line-height: 1.4;
     }
@@ -1043,7 +1046,7 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
 
     .rs-project__foot {
       gap: 0.1rem 0.6rem;
-      margin-top: 0.12rem;
+      margin-top: 0.08rem;
       font-size: 6.6pt;
       line-height: 1.4;
     }
@@ -1058,7 +1061,7 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
 
     .rs-skills > div {
       font-size: 7.7pt;
-      line-height: 1.42;
+      line-height: 1.34;
     }
 
     .rs-skill-note {
@@ -1081,8 +1084,8 @@ const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$
 
     .rs-foot {
       gap: 0.15rem 1rem;
-      margin-top: 0.22rem;
-      padding-top: 0.2rem;
+      margin-top: 0.12rem;
+      padding-top: 0.12rem;
       font-size: 6.6pt;
       line-height: 1.45;
     }

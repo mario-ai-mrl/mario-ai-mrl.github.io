@@ -178,7 +178,7 @@ cd ai-debug-assistant
 
 `buildPlugin` 的可安装 ZIP 在 `build/distributions/`；`runIde` 用于在隔离 IDE 中验证。签名需要把证书与私钥通过环境变量 `SIGNING_CERTIFICATE_FILE`、`SIGNING_PRIVATE_KEY_FILE`、`PRIVATE_KEY_PASSWORD` 传入，不要提交到仓库。**这些命令是 README 的复现路径；本次没有执行，不能替它背书构建或安装一定成功。**
 
-### 下一步（尚未开始）
+### 下一步（待做）
 
 1. 补自动化测试：堆栈解析、trace ID 提取、截断边界、补丁围栏清理、拒绝非 diff 输入、`git apply --check` 失败时不改文件；目前仓库没有测试目录或测试用例。
 2. 改进定位精度：从“文件名 + 第一个匹配”升级为更可靠的类 / 模块匹配，并评估多模块同名文件与其他语言栈帧格式的支持。

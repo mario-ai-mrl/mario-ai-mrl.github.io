@@ -11,7 +11,7 @@ const latest = posts[0]?.data.date;
 
 <BaseLayout
   title="写作"
-  description="关于 MIT 开源插件 AI Debug Assistant 的实现与边界、VideoRec 与 AI 问数的设计笔记，以及为什么作品集应该先放可复核的证据。工程复盘与设计笔记。"
+  description="关于三个 MIT 开源项目——AI Debug Assistant、VideoRec 与 AI 问数——的实现复盘与口径，以及为什么作品集应该先放可复核的证据。工程复盘与设计笔记。"
 >
   <header class="page-hero writing-hero">
     <div class="container page-hero__inner">
@@ -22,10 +22,10 @@ const latest = posts[0]?.data.date;
       </nav>
       <p class="eyebrow">NOTES <span aria-hidden="true">/</span> 02</p>
       <div class="writing-hero__grid">
-        <h1 class="page-hero__title">把设计写清楚，<br /><em>再动手</em>。</h1>
+        <h1 class="page-hero__title">把东西做出来，<br /><em>再把数字说清楚</em>。</h1>
         <div class="writing-hero__aside">
           <p class="page-hero__dek">
-            比“我觉得这个架构不错”更有用的，是每个选择背后的约束、被放弃的替代方案，以及下一步怎么证明它——无论是尚未开始的设计方案，还是已经写进仓库的代码。
+            比“我觉得这个架构不错”更有用的，是每个选择背后的约束、被放弃的替代方案，以及能被别人复核的数字与口径——无论结果是漂亮，还是离目标还差五题。
           </p>
           <div class="page-hero__meta">
             <span class="pill pill--orange">{posts.length} 篇笔记</span>
@@ -42,7 +42,7 @@ const latest = posts[0]?.data.date;
       <div class="container">
         <div class="notes__head">
           <h2 class="mono" id="notes-title">ALL NOTES / 全部笔记</h2>
-          <p>从新到旧。既有 MIT 开源插件的工程复盘，也有两个尚未开始的项目设计方案，以及这个作品集自己的构建日志。</p>
+          <p>从新到旧。三个 MIT 开源项目的实现复盘、这个作品集自己的构建日志，以及还没做好的部分。</p>
         </div>
 
         <a class="note-lead" href={`/writing/${lead.id}/`}>

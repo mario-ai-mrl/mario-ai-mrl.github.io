@@ -1,49 +1,73 @@
 # 马睿隆（Mario）· 个人作品集
 
-面向 **AI 应用 / Java 后端 / 全栈** 岗位的中文个人作品集。Astro 7 静态站，内容由 Markdown 与 TypeScript 数据驱动；构建产物 `dist/` 是纯静态文件。网站部署在 **GitHub Pages**，0 服务器、0 数据库、0 API Key、0 统计脚本、0 外部字体，也不设表单或 Cookie。
+面向 **AI 应用 / Java 后端 / 全栈** 岗位的中文个人作品集。Astro 7 静态站，内容由 Markdown 与 TypeScript 数据驱动；构建产物 `dist/` 是纯静态文件。网站部署在 **GitHub Pages**：0 服务器、0 数据库、0 API Key、0 统计脚本、0 外部字体，不设表单或 Cookie。
 
 **线上地址：** <https://mario-ai-mrl.github.io/>  
 **公开仓库：** <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io>
 
-**当前状态（2026-12-23）：** 公开版 **v1.0**，`SITE.draft = false`，已上线。工作经历中的公司名和项目名按用户要求使用行业代称；业绩数字保留原简历口径，但不再与可识别的公司或客户名称关联。手机号、年龄、性别、证件照不公开。
+**当前状态（2026-12-23）：** 公开版 **v1.1**，`SITE.draft = false`。**三个 AI 项目均已以 MIT License 开源**：AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1；自动化测试 **0 / 51 / 43**（按此顺序），上游 PR **0** 个。站点已上线；**本文编写时线上最新成功部署是 v1.0 的 `04e8bbe`（run 51308733646）**，本版 v1.1 已在本地通过 check / build / QA，发布记录见「部署记录」。
+
+## v1.1 更新（2026-12-23）
+
+- **三项目状态翻新**：VideoRec v0.1 与 AI 问数 v0.1 已开源（MIT）；AI Debug Assistant 于 2026.12 改用 MIT（`02d7f55`）。首页、项目、开源贡献、关于、简历、联系、404 与文章中的状态、数字和措辞同步为真实进度。
+- **数字统一**：VideoRec **51/51** 测试、两轮 1000 QPS × 30s 实测；AI 问数 **43/43** 测试、50 题覆盖 **40/50**（**未达 ≥45/50** 验收线）；AI Debug Assistant **0** 自动化测试、**0** 量化评测；**0** 上游 PR。
+- **脱敏与真实渠道**：工作经历保留 3 段，公司名 / 项目名用行业代称、业绩数字保留简历口径；联系页改为真实 GitHub（`mario-ai-mrl`）与邮箱（`774328384@qq.com`），不显示手机号；原 P0 待确认清单改为 3 条公开说明。
+- **交付面**：`robots.txt` 在 `SITE.draft = false` 时 `Allow: /` 并声明 Sitemap；7 张必选截图全部重拍（另新增 2 张项目首屏），README 同步。
+- **历史**：v1.0（2026-12-23 18:04 首次上线）是上一个公开版本，已被本版取代；其线上部署记录仍保留在「部署记录」中。
 
 ## 这个站现在有什么
 
-| 项目 | 当前真实状态 | 能核验什么 |
-|---|---|---|
-| **AI Debug Assistant** | **MIT 开源**。2026.09 公开源码，2026.12 改用 MIT License（`02d7f55`） | [仓库](https://github.com/mario-ai-mrl/ai-debug-assistant)、[LICENSE](https://github.com/mario-ai-mrl/ai-debug-assistant/blob/main/LICENSE.md)、案例页；暂无自动化测试、量化评测、正式 release 或 Marketplace 上架 |
-| **VideoRec** | **规划中 · 尚未开始**，只有设计方案 | 目标与验收线：150ms 延迟预算、1000 QPS、>95% Redis 命中率；没有代码、仓库或实测数据 |
-| **AI 问数** | **规划中 · 尚未开始**，只有设计方案 | 22 张模拟表、语义层、只读守卫与 50 道题的设计；≥45/50、零越权等均为目标；没有建表 / 造数脚本或实测 |
-
-“足量的开源 AI 项目支撑”目前是 **1 个已开源的 AI 工具 + 一条明确的建设路线**：2 个计划中的旗舰、2 个计划中的可复用组件（SafeSQL Guard、RecEval）、1 个公开复现与 2–3 个上游 PR。上游贡献目前为 0，没有把计划写成已完成。
-
-站内共有：
-
-- **3 个项目案例**：AI Debug Assistant 的源码级复盘，以及 VideoRec、AI 问数的方案拆解与边界。
-- **4 篇文章**：`confirm-send-and-apply`（AI Debug Assistant 的边界设计复盘）、`evidence-over-demo`、`latency-budget`、`semantic-layer-first`。
-- **完整个人材料**：关于页（3 段工作经历、5 个项目、技能与教育）、一页 A4 可打印简历、公开邮箱与 GitHub 联系页。
-- **开源路线页**：MIT 已发生的事、许可证允许 / 不允许什么、发布标准、上游计划（`#roadmap` / `#license` / `#standards` / `#upstream`）。
+- **3 个项目案例**：AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1；每页都分开写目标、验收线、实测与未实现范围。
+- **4 篇文章**：
+  - `/writing/confirm-send-and-apply/` —《先确认发送，再确认应用：AI Debug Assistant 的边界设计》
+  - `/writing/evidence-over-demo/` —《作品集里最贵的不是项目，是能复核的证据》
+  - `/writing/latency-budget/` —《150ms 的预算，最后跑出了什么？》
+  - `/writing/semantic-layer-first/` —《NL2SQL 的第一道防线，不是 prompt》
+- **完整个人材料**：关于页（3 段工作经历、7 个项目、技能与教育、3 条公开说明）、一页 A4 可打印简历、真实邮箱与 GitHub 联系页。
+- **开源贡献页**：3 个 MIT 仓库的已发生事实、许可证边界、发布标准、上游目标与贡献阶梯（`#roadmap` / `#license` / `#standards` / `#upstream`）。
 - **工程细节**：响应式排版、移动菜单、复制按钮、自定义 404、robots、sitemap、OG / favicon / touch icon、GitHub Actions 自动部署、headless 浏览器 QA。
 
-> **脱敏说明**：商城类项目以“某宠物电商小程序 / 某酒水零售微商城 / 某研学旅游小程序”等代称展示；最近一段工作经历按要求仅保留通用描述（“某互联网平台公司”，积分中控 / 多渠道接入），不展示具体业务与项目名称。其余两位雇主写作“某企业软件服务公司 / 某音乐教育科技公司”。业绩数字保留简历原始口径。若需要进一步模糊数字，请改 `src/data/resume.ts` 并同步页面。
+> **脱敏说明**：工作经历为 3 段行业代称（某互联网平台公司、某企业软件服务公司、某音乐教育科技公司），项目经历保留 3 个开源项目和 4 个脱敏项目（某宠物电商小程序、某酒水零售微商城、某研学旅游小程序、某音乐教育 App）。业绩数字保留简历原始口径，不再与可识别主体关联；不放客户截图。手机号、年龄、性别、证件照不公开。
+
+## 三个开源项目与真实边界
+
+| 项目 | 当前真实状态 | 能核验什么 |
+|---|---|---|
+| **AI Debug Assistant** | **MIT 开源**。2026.09 公开源码，2026.12 改用 MIT License（`02d7f55`）；构建版本 `0.1.0`，但无 tag / release、无自动化测试、无量化评测，也未上架 Marketplace | [仓库](https://github.com/mario-ai-mrl/ai-debug-assistant)、[LICENSE](https://github.com/mario-ai-mrl/ai-debug-assistant/blob/main/LICENSE.md)、[案例页](https://mario-ai-mrl.github.io/projects/ai-debug-assistant/)；`4 类`上下文、`4 家`模型后端、`0` 自建服务端 |
+| **VideoRec** | **v0.1 已开源 · MIT**（2026.12） | [仓库](https://github.com/mario-ai-mrl/videorec)、[案例页](https://mario-ai-mrl.github.io/projects/video-rec/)；4 路召回并行 + 配额融合 + 规则排序 + 过滤重排 + 热门兜底；**51/51** 测试（31 单元 + 20 MockMvc 集成）；两轮 **1000 QPS × 30s** 本机压测 0 错误，P99 12.65 / 6.40 ms，32 并发闭环 2603.2 QPS；无 Redis / MySQL 服务 / 向量召回 / 学习排序 / A/B / 离线评测，**本机单实例短时实测，不是生产 SLA** |
+| **AI 问数** | **v0.1 已开源 · MIT**（2026.12） | [仓库](https://github.com/mario-ai-mrl/ai-ask-data)、[案例页](https://mario-ai-mrl.github.io/projects/ai-ask-data/)；语义层 + 确定性规则规划 + 参数化只读 SQL + H2；22 表 / 9,736 行 / 22 指标 / 13 分组查询；50 题覆盖 **40/50**（覆盖内 40/40，10 题 UNSUPPORTED，28 题给出数据答案）；**43/43** 测试 + 28/28 seed oracle；**未达 ≥45/50 验收线**；不调用 LLM，无登录鉴权 / 多轮 |
+
+**成熟度并不相同**：VideoRec 与 AI 问数明确是 v0.1；AI Debug Assistant 的构建版本是 `0.1.0`，但当前没有 release / tag、没有自动化测试与量化评测，仓库 README 也没有称它为 v0.1。页面已按这个口径写：三个项目都已 MIT 开源，其中两个（VideoRec、AI 问数）已有可运行的 v0.1；本文按仓库事实区分，不把它写成与另两项同等成熟度的发布版。
+
+**开源进度**：当前 **0 个上游 PR**。下一步（`EVIDENCE_CHAIN` 全部 `planned`、`BUILD_LOG` 标为「待排期」，均未开始，不写成已完成）：
+
+- 从两个 v0.1 拆 `SafeSQL Guard`（SQL AST 校验、组织隔离与越权测试集）与 `RecEval`（Recall@K / NDCG@K、活跃度分桶、bootstrap 置信区间）；
+- 把 VideoRec 的固定 seed MovieLens 1M 复现补成跨机器、长稳、混合读写的 public benchmark 2.0；
+- 围绕真实问题向 Spring AI、LangChain4j、RecBole 提交 2–3 个有测试的小 PR。
 
 ## 预览截图
 
-截图来自 2026-12-23 最终构建（`SITE.draft = false`，不含草稿提示条）。文件在 `docs/screenshots/`，不参与构建。
+截图来自 2026-12-23 的 v1.1 构建（`SITE.draft = false`，不含草稿提示条）。文件在 `docs/screenshots/`，不参与构建。
 
 | 首页首屏 · 桌面（1440×900） | 首页首屏 · 手机（375×812） |
 |:---:|:---:|
-| [![首页桌面首屏：MARIO / 马睿隆、AI Debug Assistant MIT 开源卡与简历导览](docs/screenshots/home-desktop.png)](docs/screenshots/home-desktop.png) | [![首页手机首屏：姓名、主标题、已离职随时到岗与 AI Debug Assistant MIT 卡](docs/screenshots/home-mobile.png)](docs/screenshots/home-mobile.png) |
+| [![首页桌面首屏：马睿隆 / Mario，标题“三个 AI 项目，都已 MIT 开源”，右侧 AI Debug Assistant 的 4 类上下文卡与 GitHub / License 链接](docs/screenshots/home-desktop.png)](docs/screenshots/home-desktop.png) | [![首页手机首屏：三个 AI 项目都已 MIT 开源、7 年+ Java 后端简介与三个 CTA](docs/screenshots/home-mobile.png)](docs/screenshots/home-mobile.png) |
 
-| 项目列表 · 桌面整页（1440×4525） | AI Debug Assistant 案例 · 首屏（1440×900） |
+| 项目列表 · 桌面整页（1440×4901） | AI Debug Assistant 案例 · 首屏（1440×900） |
 |:---:|:---:|
-| [![项目列表：1 个 MIT 开源 AI 项目、2 个计划中旗舰与开源路线](docs/screenshots/projects-desktop.png)](docs/screenshots/projects-desktop.png) | [![AI Debug Assistant 案例：MIT 开源、来源可核验与项目档案](docs/screenshots/project-ai-debug.png)](docs/screenshots/project-ai-debug.png) |
+| [![项目列表整页：AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1 三张项目卡与下一步路线](docs/screenshots/projects-desktop.png)](docs/screenshots/projects-desktop.png) | [![AI Debug Assistant 案例首屏：MIT 开源徽标、排障上下文标题与项目档案](docs/screenshots/project-ai-debug.png)](docs/screenshots/project-ai-debug.png) |
 
-| 一页简历 · A4 打印预览（1242×1756） | 联系页 · 桌面整页（1440×3524） |
+| VideoRec 案例 · 首屏（1440×900） | AI 问数案例 · 首屏（1440×900） |
 |:---:|:---:|
-| [![简历 A4 单页打印预览：脱敏后的工作经历、项目、技能与教育](docs/screenshots/resume-print.png)](docs/screenshots/resume-print.png) | [![联系页：真实邮箱与 GitHub、招聘开场模板与公开说明](docs/screenshots/contact-desktop.png)](docs/screenshots/contact-desktop.png) |
+| [![VideoRec v0.1 案例首屏：4 路召回、两轮 1000 QPS 实测与 51/51 测试](docs/screenshots/project-video-rec.png)](docs/screenshots/project-video-rec.png) | [![AI 问数 v0.1 案例首屏：40/50 题覆盖、43/43 测试、22 表 9,736 行](docs/screenshots/project-ai-ask-data.png)](docs/screenshots/project-ai-ask-data.png) |
 
-另有[关于页首屏](docs/screenshots/about-desktop.png)与[首页 OG 分享图（1200×630）](public/og.png)。
+| 关于页 · 首屏（1440×900） | 联系页 · 桌面整页（1440×3581） |
+|:---:|:---:|
+| [![关于页首屏：把系统落地，把数字说清；PROFILE CARD 与当前状态](docs/screenshots/about-desktop.png)](docs/screenshots/about-desktop.png) | [![联系页整页：GitHub 与邮箱两个真实渠道、招聘开场模板、公开说明与三条隐私约定](docs/screenshots/contact-desktop.png)](docs/screenshots/contact-desktop.png) |
+
+| 一页简历 · A4 打印预览（1240×1754） | 首页 OG 分享图（1200×630） |
+|:---:|:---:|
+| [![简历 A4 单页打印预览：三个开源项目、三段脱敏工作经历、技能与教育](docs/screenshots/resume-print.png)](docs/screenshots/resume-print.png) | [![首页 OG 分享图：马睿隆 · 三个 AI 项目都已 MIT 开源](public/og.png)](public/og.png) |
 
 ## 本地运行
 
@@ -64,26 +88,25 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 - Node 需满足 `engines.node >= 22.19.0`；`.nvmrc` 与 CI 使用 Node 24。
 - 依赖：`astro ^7.5.3`；开发依赖 `@astrojs/check`、`playwright-core`、`typescript`。没有 UI 框架。
 - `npm run preview` 需要先 `npm run build`。`npm run qa` 默认在 `dist/` 上起临时静态服务器；`npm run qa -- --url http://localhost:4321` 可检查已运行的 preview。
-- `dist/`、`.astro/`、`node_modules/`、`content-drafts/`、`.resume-tmp/`、`.qa/`、`.env*` 已在 `.gitignore` 中。
+- `dist/`、`.astro/`、`node_modules/`、`content-drafts/`、`.resume-tmp/`、`.qa/`、`PLAN.md`、`.env*` 已在 `.gitignore` 中。
 
-### 验证（本地 + 线上，2026-12-23）
+### 验证（2026-12-23，v1.1 工作树）
 
 | 检查 | 结果 |
 |---|---|
-| `npm run check` | **0 errors、0 warnings、4 hints**（3 个 Zod `.url()` 弃用提示、1 个 `document.execCommand` 弃用提示；无类型错误） |
-| `npm run build` | 成功；**15 page(s) built**（14 条内容路由 + `404.html`），另生成 `robots.txt`、`sitemap.xml` |
-| `npm run qa -- --strict` | **通过：0 errors、0 warnings**（15 页；510 条内部链接；17 个同源资源 / URL；sitemap 14 条均匹配） |
-| `npm run qa -- --url http://127.0.0.1:4321` | 通过：preview 模式下 `/404.html` 的预期 HTTP 404 也被正确识别 |
-| `npm run qa -- --url https://mario-ai-mrl.github.io --strict` | **通过：0 errors、0 warnings**，检查对象是线上 GitHub Pages 站点（同一组 15 页 / 510 链接 / 17 资源 / sitemap 14 条） |
-| `npm run qa -- --url https://mario-ai-mrl.github.io --external` | 6 个外部链接全部检查；0 errors、1 warning（一次 `robots.txt` 的 Node fetch 瞬态失败，随后不带 `--external` 的 strict 重跑为 0/0） |
-| Actions 部署 | `Deploy to GitHub Pages` workflow **成功**（`2cf8275`，run 51304958699）；GH Pages Source 已设为 **GitHub Actions**，`github-pages` environment 部署成功。后续 `d62630d`（部署验证文档）与 `ccd385f`（商城项目主线更新）也部署成功，其中商城主线更新 run 为 51307757562 |
-| 简历打印 | Chromium print-to-PDF：**1 页 A4**（595.92×842.88 pt，2835 字符），渲染为 `docs/screenshots/resume-print.png`；无截断 |
-| 移动端 | 375×812 无横向溢出；1440×900 下已逐页目检关键页面 |
-| 内容扫描 | `src/` 无旧姓名 / 上海 / 占位邮箱 / 手机号 / 年龄 / `#needed` / `#fill` / 旧草稿用词；`DraftBar` 组件仍在但 `SITE.draft = false` 时不渲染 |
+| `npm run check` | **0 errors、0 warnings、4 hints**：3 个 Zod `.url()` 弃用提示（`src/content.config.ts:32–34`）与 1 个 `document.execCommand` 弃用提示（`src/pages/contact.astro:206`）；无类型错误 |
+| `npm run build` | 成功；**15 page(s) built in 1.55s**（14 条内容路由 + `404.html`），另生成 `robots.txt`、`sitemap.xml` |
+| `npm run qa -- --strict` | **通过：0 errors、0 warnings**（15 页；期望路由 14 个 + `/404.html`；520 条内部链接；17 个同源资源 / URL；8 个外链未请求；sitemap 14 条全部匹配） |
+| `npm run qa -- --external` | 通过：0 errors；warnings 全部是 Node fetch 访问 GitHub 的网络超时 / fetch failed（两次运行分别为 3 条、8 条），不是死链。另用直接 HTTP HEAD 复核 8/8 个外链均 200（三仓、个人主页、AI Debug LICENSE、Spring AI、LangChain4j、RecBole） |
+| 简历打印 | Chromium print-to-PDF：**1 页 A4**（594.96×841.92 pt，3611 字符）→ 150dpi 渲染为 `docs/screenshots/resume-print.png`（1240×1754）；无截断 |
+| 截图表 | 7 张必选图全部重拍；`home-desktop` / `home-mobile` 已换为三项目新版；新增 `project-video-rec.png`、`project-ai-ask-data.png` 两张可选首屏；`projects-desktop` 1440×4901、`contact-desktop` 1440×3581 |
+| 仓库 / 外链 | 三个项目仓库、GitHub 个人主页、AI Debug LICENSE 与三个 upstream 仓库均 200；三仓当前均无 tag、无 release |
+| 移动端 | QA 的 375×812 横向溢出检查通过；新 `home-mobile` 375×812 人工目检通过 |
+| Actions | `Deploy to GitHub Pages` 已成功部署 5 次；最新一次为 `04e8bbe` / run [51308733646](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51308733646)（v1.0 线上） |
 
-**线上抽查**：`https://mario-ai-mrl.github.io/`、`/projects/ai-debug-assistant/`、`/resume/`、`/robots.txt`、`/sitemap.xml` 均返回 200；未知路径 `/no-such-page/` 返回 HTTP 404 且内容为自定义 404（含 `noindex`）；`http://mario-ai-mrl.github.io/` 301 跳转到 HTTPS；`robots.txt` 为 `Allow: /` 并指向 `https://mario-ai-mrl.github.io/sitemap.xml`，sitemap 14 条 `<loc>`。
+**内容扫描**：旧姓名、旧邮箱、占位邮箱、手机号、旧许可措辞与旧计划状态均已清除；`#needed`、`#fill`、`OPEN_CONFIRMATIONS` 无残留。仅两类有意保留的历史语境：`UPSTREAM_TARGETS` 的 3 个目标标为“尚未开始”（上游贡献确实尚未开始），以及文章里对比旧方案时列的“5 路召回”一行。`DraftBar` 组件保留，但 `SITE.draft = false` 时不渲染。
 
-**验证边界**：本地 QA 使用无头 Edge / Chromium 检查桌面与 375px 视口；未覆盖 Safari / Firefox、真实微信内置浏览器与人工可访问性审查。站点真机 HTTPS 已验证，但未在真实手机上做视觉走查。外部 6 个链接已由 `--external` 检查通过；一次 `robots.txt` fetch 因本机瞬态网络失败给过 1 条 warning，重跑 strict 为 0/0。
+**验证边界**：本地 QA 使用无头 Edge 检查 `dist/`，视口 1440×900 与 375×812；未覆盖 Safari / Firefox、真实微信内置浏览器与人工可访问性审查。**本文编写时没有做 v1.1 的线上复核**；线上抽查到的仍是 v1.0。v1.1 推送并部署后，建议用 `npm run qa -- --url https://mario-ai-mrl.github.io --strict` 复核。`--external` 的 GitHub 超时属网络瞬态 / 限流，以手工 HEAD 200 为人工复核依据。
 
 ## 站点结构
 
@@ -94,61 +117,66 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 | 地址 | 来源 | 说明 |
 |---|---|---|
 | `/` | `src/pages/index.astro` | 首页：三项目、工作方式、构建日志、简介、文章与联系 |
-| `/projects/` | `src/pages/projects/index.astro` | 项目总览：1 个 MIT 开源 + 2 个计划中 |
-| `/projects/ai-debug-assistant/` | `src/content/projects/ai-debug-assistant.md` | AI Debug Assistant 案例 |
-| `/projects/video-rec/` | `src/content/projects/video-rec.md` | VideoRec 方案（planned） |
-| `/projects/ai-ask-data/` | `src/content/projects/ai-ask-data.md` | AI 问数方案（planned） |
+| `/projects/` | `src/pages/projects/index.astro` | 项目总览：三个 MIT 开源项目与下一步 |
+| `/projects/ai-debug-assistant/` | `src/content/projects/ai-debug-assistant.md` | AI Debug Assistant 案例（MIT；构建版本 0.1.0；无 release、0 测试） |
+| `/projects/video-rec/` | `src/content/projects/video-rec.md` | VideoRec v0.1 案例（MIT；51/51；1000 QPS 实测） |
+| `/projects/ai-ask-data/` | `src/content/projects/ai-ask-data.md` | AI 问数 v0.1 案例（MIT；40/50 覆盖；43/43） |
 | `/writing/` | `src/pages/writing/index.astro` | 文章列表（按日期动态排序，4 篇） |
 | `/writing/confirm-send-and-apply/` | `src/content/posts/confirm-send-and-apply.md` | AI Debug Assistant 的边界设计复盘 |
-| `/writing/evidence-over-demo/` | `src/content/posts/evidence-over-demo.md` | 证据优先：作品集里最贵的是什么 |
-| `/writing/latency-budget/` | `src/content/posts/latency-budget.md` | VideoRec 的 150ms 预算怎么分 |
+| `/writing/evidence-over-demo/` | `src/content/posts/evidence-over-demo.md` | 作品集里最贵的是能复核的证据 |
+| `/writing/latency-budget/` | `src/content/posts/latency-budget.md` | VideoRec 的 150ms 预算与实测 |
 | `/writing/semantic-layer-first/` | `src/content/posts/semantic-layer-first.md` | NL2SQL 的语义层与只读边界 |
-| `/contributions/` | `src/pages/contributions.astro` | 开源路线：`#roadmap`、`#license`、`#standards`、`#upstream` |
-| `/about/` | `src/pages/about.astro` | 关于：`#intro`、`#how-i-work`、`#experience`、`#public-notes` |
+| `/contributions/` | `src/pages/contributions.astro` | 开源贡献：三个 MIT 仓库、许可证、发布标准与上游目标（`#roadmap` / `#license` / `#standards` / `#upstream`） |
+| `/about/` | `src/pages/about.astro` | 关于：`#intro`、`#how-i-work`、`#stack`、`#experience`、`#public-notes` |
 | `/resume/` | `src/pages/resume.astro` | 一页 A4 可打印简历（`#print-resume`） |
-| `/contact/` | `src/pages/contact.astro` | 邮箱、GitHub、开场模板、公开说明（`#public-notes`）与隐私约定 |
+| `/contact/` | `src/pages/contact.astro` | 真实邮箱与 GitHub、招聘开场模板、公开说明（`#public-notes`）与三条隐私约定 |
 | `/404.html` | `src/pages/404.astro` | 自定义 404，始终 `noindex` |
 
-另有 `/robots.txt`（`src/pages/robots.txt.ts`）与 `/sitemap.xml`（`src/pages/sitemap.xml.ts`）。`SITE.draft = false` 时 robots 为 `Allow: /` 并声明 Sitemap；sitemap 由同一组路由与 collections 生成 14 条 `<loc>`。
+另有 `/robots.txt`（`src/pages/robots.txt.ts`）与 `/sitemap.xml`（`src/pages/sitemap.xml.ts`）。`SITE.draft = false` 时 robots 为 `Allow: /` 并声明 Sitemap；sitemap 由同一组静态路由与 collections 生成 14 条 `<loc>`。全部站内链接使用根绝对路径，适配 `mario-ai-mrl.github.io` 用户站根域。
 
 ### 目录
 
 | 路径 | 作用 |
 |---|---|
-| `src/data/site.ts` | 身份、联系方式、导航、`SITE.draft`、城市 / 到岗状态、`PAGE_INDEX` |
-| `src/data/resume.ts` | 结构化简历：3 段脱敏工作经历、5 个项目、技能、教育 |
-| `src/data/content.ts` | 原则、证据链、`BUILD_LOG`、技术栈、`UPSTREAM_TARGETS`、`CONTRIBUTION_LADDER`、`AI_DEBUG_REPO`、`PUBLIC_NOTES` |
+| `src/data/site.ts` | 身份、真实邮箱 / GitHub、导航、`SITE.draft`、城市 / 到岗状态、`PAGE_INDEX`、`draftNotice` |
+| `src/data/resume.ts` | 结构化简历：3 段脱敏工作经历、**7 个项目**（3 个开源 + 4 个脱敏项目）、技能、教育 |
+| `src/data/content.ts` | `PRINCIPLES`、`EVIDENCE_CHAIN`（4 项，均 `planned` / 待排期）、`BUILD_LOG`（3 条已完成 + 2 条待排期）、`STACK_GROUPS`、`UPSTREAM_TARGETS`（3 个，尚未开始）、`CONTRIBUTION_LADDER`、`OPEN_SOURCE_REPOS`、`PUBLIC_NOTES`、`ABOUT_FACTS` |
 | `src/content/projects/*.md` | 项目案例（3 篇） |
 | `src/content/posts/*.md` | 文章（4 篇） |
-| `src/layouts/BaseLayout.astro` | title / description / canonical / OG / robots / JSON-LD |
-| `src/components/` | Header、Footer、DraftBar、ProjectCard、ProjectMotif |
-| `src/styles/global.css` | 设计 token 与响应式样式（纸色 / 墨绿 / 橙、系统字体） |
+| `src/content.config.ts` | 两个 content collection 的 schema（Zod） |
+| `src/pages/` | 首页、项目、文章、贡献、关于、简历、联系、404、robots 与 sitemap 端点 |
+| `src/layouts/BaseLayout.astro` | title / description / canonical / OG / robots / JSON-LD / 导航与页脚 |
+| `src/components/` | `Header`、`Footer`、`DraftBar`、`ProjectCard`、`ProjectMotif` |
+| `src/styles/global.css` | 设计 token 与响应式样式（纸色 / 墨绿 / 橙；系统字体） |
 | `scripts/qa.mjs` | headless QA：路由、链接 / 锚点、资源、sitemap、robots、draft、移动端溢出、占位词 |
 | `scripts/make-assets.mjs`、`scripts/assets/` | 用 Edge / Chrome 渲染 `public/og.png`（1200×630）与 `public/apple-touch-icon.png`（180×180） |
 | `public/` | `favicon.svg`、`apple-touch-icon.png`、`og.png`、`noise.svg` |
-| `docs/screenshots/` | README 预览截图；不参与构建 |
+| `docs/screenshots/` | README 预览截图（9 张）；不参与构建 |
 | `.github/workflows/pages.yml` | GitHub Actions → GitHub Pages 自动构建部署 |
+| `.nvmrc` | Node 24 |
 
-本地资料（不进公开仓库）：`PLAN.md`（建站前完整计划，已加入 `.gitignore`，留作后续执行与投递参考）、`content-drafts/`、`.resume-tmp/`。
+本地资料（不进公开仓库）：`PLAN.md`（建站前计划）、`content-drafts/`、`.resume-tmp/`（含原始简历、截图 / 打印脚本与中间产物）；`.gitignore` 已忽略它们，`.resume-tmp` 下的脚本和 PDF 均不入库。
 
 ## 如何改内容
 
-- **身份 / 联系 / 导航**：`src/data/site.ts`。`socials`、`nav`、`focus`、`targetRoles`、`targetCities`、`availabilityDetail` 都从这里读；Header、Footer、BaseLayout、首页与联系页会跟随。`draft` 只在需要重新评审时改回 `true`；它会恢复草稿提示条、`noindex` 与 `robots Disallow`。
-- **简历**：`src/data/resume.ts` 的 `RESUME` 同时驱动 `/resume/` 与 `/about/`。改完请重跑打印检查（见下）。
-- **首页 / 贡献 / 简介文案**：`src/data/content.ts`。`BUILD_LOG` 当前 5 条（1 条已开源 + 4 条计划）；`UPSTREAM_TARGETS` 状态为“尚未开始”；`EVIDENCE_CHAIN` 中 VideoRec 与 AI 问数为 `planned`。
-- **项目**：在 `src/content/projects/` 新增 `<slug>.md` 即生成 `/projects/<slug>/`。schema（`src/content.config.ts`）支持 `title`、`cardTitle`、`subtitle`、`eyebrow`、`summary`、`heroMark`、`order`、`kind`（`recommendation` / `llm` / `component`）、`theme`（`dark` / `peach` / `paper`）、`status`（`building` / `shipped` / `planned`）、`statusLabel`、`featured`、`draftNote`、`role`、`period`、`readingTime`、`stack`、`metrics[{value,label,note?}]`、`repo` / `demo` / `video`、`highlights`、`seoDescription`。没有链接就留空，不填占位链接。
-- **文章**：在 `src/content/posts/` 新增 `<slug>.md`；必填 `title`、`description`、`date`；可选 `updated`、`series`、`readingTime`、`order`、`relatedProject`、`seoDescription`。写作页会按日期动态生成。
-- **静态资源**：改 `scripts/assets/og-card.html` 或 `icon.html` 后运行 `npm run assets`；`public/favicon.svg` 为手写 SVG。`docs/screenshots/` 需手动更新。
-- **链接与锚点**：站内链接使用根绝对路径（适配 `mario-ai-mrl.github.io` 用户站）。目前跨页锚点有 `/about/#experience`、`/about/#how-i-work`、`/about/#public-notes`、`/contact/#public-notes`、`/contributions/#license`、`/contributions/#roadmap`、`/contributions/#standards`、`/contributions/#upstream`。改路由或锚点时同步改 `src/data/site.ts` 的 `nav`、Footer、sitemap 的静态路径与 QA 的 `REQUIRED_ANCHORS`。
+- **身份 / 联系 / 导航 / 状态**：`src/data/site.ts`。`socials`、`nav`、`focus`、`targetRoles`、`targetCities`、`availabilityDetail`、`draft`、`draftNotice` 都从这里读；Header、Footer、BaseLayout、首页与联系页会跟随。`draft = true` 会恢复草稿提示条、`noindex` 与 robots Disallow，只在重新评审时使用。
+- **简历**：`src/data/resume.ts` 的 `RESUME` 驱动 `/resume/` 与 `/about/`；改完请重跑打印与 QA，必要时更新 `docs/screenshots/resume-print.png`。
+- **首页 / 贡献 / 简介 / 项目状态**：`src/data/content.ts`。当前 `BUILD_LOG` 为 3 条已完成（AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1）+ 2 条待排期；`EVIDENCE_CHAIN` 全部是待排期；`UPSTREAM_TARGETS` 的 3 个目标状态是“尚未开始”；`PUBLIC_NOTES` 是 3 条公开说明。
+- **项目**：在 `src/content/projects/` 新增 `<slug>.md` 即生成 `/projects/<slug>/`。字段以 `src/content.config.ts` 的 schema 为准（含 `title`、`summary`、`order`、`kind`、`theme`、`status`、`statusLabel`、`featured`、`role`、`period`、`readingTime`、`stack`、`metrics`、`repo` / `demo`、`highlights` 等）；没有链接就留空，不填占位链接。
+- **文章**：在 `src/content/posts/` 新增 `<slug>.md`；必填 `title`、`description`、`date`，可选 `updated`、`series`、`readingTime`、`order`、`relatedProject`、`seoDescription`。写作页按日期动态排序；当前 4 篇。
+- **静态资源**：改 `scripts/assets/og-card.html` 或 `icon.html` 后运行 `npm run assets`；`public/favicon.svg` 为手写 SVG。`docs/screenshots/` 需手动重拍：桌面 1440×900、手机 375×812；整页图用 fullPage；A4 简历用 Chromium print-to-PDF（确认 1 页）后按 150dpi 渲染（当前 1240×1754），**不要用 1440px 长截图充当打印预览**。
+- **链接与锚点**：改路由或锚点时同步改 `src/data/site.ts` 的 `nav`、Footer、sitemap 的静态路径与 `scripts/qa.mjs` 的 `REQUIRED_ANCHORS`。当前跨页锚点有 `/about/#how-i-work`、`/about/#experience`、`/about/#public-notes`、`/contact/#public-notes`、`/contributions/#license`、`/contributions/#roadmap`、`/contributions/#standards`、`/contributions/#upstream`。
+- **构建地址**：`astro.config.mjs` 的 `site` 读取 `SITE_URL`，未设置时回退 `https://mario-ai-mrl.github.io`；Actions 中 `SITE_URL` 来自 `actions/configure-pages` 的 `base_url`（见下）。本地模拟线上构建：`$env:SITE_URL = 'https://mario-ai-mrl.github.io'; npm run build`。
 
 ### 内容口径（不要改掉的边界）
 
-- **目标不是实测**：VideoRec 的 `<150ms`、1000 QPS、>95% Redis 命中率，以及 AI 问数的 `≥45/50`、0 越权、22 表等，全部是设计目标 / 验收线。写实测前必须有环境、数据、口径、命令与日期。
-- **已开源是已完成的事实，不是夸大**：AI Debug Assistant 于 2026.09 公开源码、2026.12 改为 MIT（commit `02d7f55`）；仓库现在仍是 0 个正式 release、没有自动化测试、没有量化评测、没有上架 JetBrains Marketplace。别把“已改用 MIT”写成“2026.09 起就是 MIT”。
-- **计划中就是计划中**：VideoRec 与 AI 问数尚未开始，没有代码、建表 / 造数脚本、仓库或实测；那两个项目的任何页面都不应出现“已有 / 当前已”之类的进度暗示。
-- **公司 / 项目名已脱敏**：公开内容不出现原雇主名、客户名、品牌名或真实项目名；使用“某…”与行业代称。业绩数字保留原口径；不要再把数字与真实主体绑定。`resume.ts` 的 `note` 和页面页脚说明了这一点。
-- **隐私**：不发布手机号、年龄、性别、证件照、住址、身份证或薪资期望；不添加微信、手机号或表单。联系只走公开邮箱与 GitHub。没有统计、Cookie、外部字体或第三方嵌入。
-- **原简历与站点一致性**：`/resume/` 以 2026-12-23 提供的 PDF 简历为事实来源重排；电话号码、年龄、性别、照片及原公司/项目名称已移除。修改任何经历 / 数字时请同步 `src/data/resume.ts`、`resume.astro`、`about.astro` 与相关案例。
+- **目标、验收线、实测分开写**。VideoRec 的 150ms 是设计预算；v0.1 的两轮 1000 QPS × 30s、0 错误、P99 12.65 / 6.40 ms 是本机单实例、短时、非独占实测，不是生产 SLA。AI 问数的 ≥45/50 是验收线，v0.1 全量覆盖 40/50 **未达线**；覆盖内 40/40 不能写成全量 40/40。28 道 ANSWERED 有独立 seed SQL 复核（28/28），但 10 题 UNSUPPORTED；6 道 REJECTED 也不能写成“零越权已达成”（v0.1 没有登录鉴权，`orgIds` 与 `permissions` 由请求自报）。
+- **AI Debug Assistant 的已完成事实**：2026.09 公开源码、2026.12 改用 MIT（`02d7f55`）；仓库有源码、README、LICENSE 与 Gradle 构建（版本 `0.1.0`），但 **0 自动化测试、0 量化评测、无 release / tag、未上架 Marketplace**。别把“已改用 MIT”写成“2026.09 起就是 MIT”，也别把它写成与另两项同等的 v0.1 发布版。
+- **VideoRec v0.1 的边界**：有 4 路召回、51/51 测试（31 单元 + 20 MockMvc 集成）、两轮 1000 QPS × 30s 本机实测、MovieLens 1M 固定 seed 复现与 200 用户回放；**没有** Redis / MySQL 服务 / 向量召回 / 学习排序 / A/B / 离线 Recall·NDCG·CTR 评测。150ms 预算的内部分配是设计目标，不当作实测结果。
+- **AI 问数 v0.1 的边界**：有 22 表 / 9,736 行 / 22 指标 / 13 分组查询、43/43 测试（6 个测试类）、28/28 seed oracle、50 题覆盖 40/50；**没有** LLM、登录鉴权、多轮、审计落表或生产存储；只在 H2 内存库的 MySQL 模式下验证。
+- **上游贡献 0**：`UPSTREAM_TARGETS` 的 3 个目标状态都是“尚未开始”；`EVIDENCE_CHAIN` 中的 SafeSQL Guard、RecEval、Public benchmark 2.0、Upstream contributions 都是 `planned` / 待排期，不能写成已完成。`BUILD_LOG` 中“待排期”的两条也不能写成已发生。
+- **脱敏与隐私**：公开内容不出现原雇主名、客户名、品牌名或真实项目名；使用“某…”与行业代称。不发布手机号、年龄、性别、证件照、住址、身份证、薪资期望；联系只走公开邮箱与 GitHub。没有统计、Cookie、外部字体或第三方嵌入。
+- **与简历一致**：`/resume/` 以 2026-12-23 用户确认的简历为事实来源；公司 / 项目名已脱敏，数字保留原口径。修改任何经历或数字时，请同步 `src/data/resume.ts`、`resume.astro`、`about.astro` 与相关案例、截图与 README。
 
 ## 本地 QA 脚本
 
@@ -168,19 +196,29 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 | `npm run qa -- --external` | 额外检查外链 |
 | `npm run qa -- --strict` | 警告也当失败 |
 
-退出码：0 通过；1 有错误（或 `--strict` 下有警告）；2 环境 / 脚本错误（如找不到浏览器）。`QA_BROWSER` / `CHROME_PATH` 可指定浏览器。
+退出码：0 通过；1 有错误（或 `--strict` 下有警告）；2 环境 / 脚本错误（如找不到浏览器）。`QA_BROWSER` / `CHROME_PATH` 可指定浏览器。最后一步检查的是本地 `dist/` 与静态服务器；不验证 GitHub Actions 远端运行、HTTPS、真实手机 / 微信与人工可访问性。
 
 ## 部署到 GitHub Pages
 
-已上线：<https://mario-ai-mrl.github.io/>；公开仓库 <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io>（`main` 分支）。
+站点已上线：<https://mario-ai-mrl.github.io/>；公开仓库 <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io>（`main` 分支）。Pages 的 Source 是 **GitHub Actions**（不是 Deploy from a branch）。
 
-**部署记录**：首次推送 `2cf8275` 后，`Deploy to GitHub Pages` workflow 成功，run <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51304958699>，Pages 站点已生效（自定义 404、HTTPS、robots 与 sitemap 均已线上核对）。仓库 Settings → Pages 的 Source 现为 **GitHub Actions**。首次启用时 GitHub 曾按默认 “Deploy from a branch (main /)” 自动跑过一次 `pages-build-deployment`（Jekyll）并失败；那是一次性历史记录，Source 改为 GitHub Actions 后不再走该路径。若 Actions 列表仍显示它失败，不是站点构建失败。
+**最新部署记录（截至本 README）**：5 次 `Deploy to GitHub Pages` workflow 运行全部成功：
 
-- **触发**：向 `main` 推送，或 Actions 页面手动 `workflow_dispatch`。`.github/workflows/pages.yml` 依次执行 `actions/configure-pages@v5`（带 `enablement: true`）→ Node 24 + `npm ci` → `npm run build`（`SITE_URL` 取 `base_url`）→ `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4`。
-- **权限**：`contents: read`、`pages: write`、`id-token: write`；无手写密钥；`concurrency: pages`。
-- **更新**：改内容后运行 `npm run check && npm run build && npm run qa -- --strict`，然后 `git add` → `git commit` → `git push`。推送后到 Actions 看 `build` / `deploy` 是否变绿。
-- **域名**：当前为 GitHub Pages 用户站根域名 `https://mario-ai-mrl.github.io/`，无需付费域名；HTTPS 由 GitHub Pages 自动提供。若使用自定义域名，在仓库 Settings → Pages 配置 DNS；`configure-pages` 的 `base_url` 会随环境更新。当前代码按根路径设计，不直接支持 `/<repo>/` 子路径。
-- **仓库首次配置**：创建 public 仓库 `mario-ai-mrl.github.io`（不勾选 README / .gitignore / license）→ 推送 `main` → 在 Settings → Pages → Source 选择 **GitHub Actions**。`configure-pages@v5` 的 `enablement: true` 会尝试启用 Pages，但还需确认 Source 不是 “Deploy from a branch”；后者会用 Jekyll 直接处理仓库根目录并失败（仓库里没有 Jekyll 站点，也不该让它构建）。若 Source 已是 GitHub Actions，之后只需正常 push 或手动 `workflow_dispatch`。
+| # | commit | run | 结果 |
+|---|---|---|---|
+| 1 | `2cf8275` Launch v1.0 | [51304958699](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51304958699) | success |
+| 2 | `d62630d` Document live deployment and verification | [51305823839](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51305823839) | success |
+| 3 | `ccd385f` Refresh experience narrative | [51307757562](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51307757562) | success |
+| 4 | `20aeb24` Record updated deployment and resume print details | [51308450022](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51308450022) | success |
+| 5 | `04e8bbe` Clarify deployment record wording（**最新成功，v1.0 线上**） | [51308733646](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51308733646) | success |
+
+- **部署状态（截至本文编写，2026-12-23）**：`https://mario-ai-mrl.github.io/` 线上内容为 v1.0；`04e8bbe` 成功部署于 2026-12-23 18:24 CST（run created 10:24:10Z，updated 10:24:56Z），线上首页 200、sitemap 14 条。**本文编写时 v1.1 尚未推送，因此 v1.1 尚无线上运行记录**；推送到 `main` 后同一 workflow 会自动构建发布。发布后请以 Actions 最新一次 `Deploy to GitHub Pages` 记录为准，补记新 run，并用 `npm run qa -- --url https://mario-ai-mrl.github.io --strict` 复核。
+- **旧失败记录**：首次推送时，GitHub 曾按默认 “Deploy from a branch（main /）” 自动跑过一次 `pages-build-deployment`（run 51304946492，Jekyll）并失败。那是一次性记录；Source 改为 GitHub Actions 后不再走该路径，不是站点构建失败，也不是 v1.1 的部署结果。
+- **触发**：向 `main` 推送，或 Actions 页面手动 `workflow_dispatch`。`.github/workflows/pages.yml` 依次执行 `actions/checkout@v4` → `actions/setup-node@v4`（Node 24 + npm 缓存）→ `actions/configure-pages@v5`（`enablement: true`）→ `npm ci` → `npm run build`（`SITE_URL` 取 `steps.pages.outputs.base_url`）→ `actions/upload-pages-artifact@v3`（`dist`）→ `actions/deploy-pages@v4`。
+- **权限**：`contents: read`、`pages: write`、`id-token: write`；无手写密钥；`concurrency: pages`、`cancel-in-progress: false`；`github-pages` environment 指向部署 URL。
+- **日常更新**：改内容 → `npm run check` → `npm run build` → `npm run qa -- --strict`（必要时 `--external`）→ 重拍截图并更新 README / 记录 → `git add` → `git commit` → `git push`。推送后到 Actions 看 `Build with Astro` 与 `Deploy to GitHub Pages` 是否变绿。
+- **仓库首次配置（已完成）**：创建 public 仓库 `mario-ai-mrl.github.io`；首次推送后 GitHub Pages Source 设为 **GitHub Actions**；`github-pages` environment 由 workflow 建立。若重建仓库：先推送 `main`，再到 Settings → Pages → Source 选择 GitHub Actions；`configure-pages@v5` 的 `enablement: true` 会尝试启用 Pages，但仍需确认 Source 不是 “Deploy from a branch”。
+- **域名**：当前使用 GitHub Pages 用户站根域名 `https://mario-ai-mrl.github.io/`，无需付费域名；HTTPS 由 GitHub Pages 自动提供。`SITE_URL` 由 `configure-pages` 的 `base_url` 注入；若使用自定义域名，在 Settings → Pages 配置 DNS，`site` 会跟随 `SITE_URL`。当前代码按根路径设计，不直接支持 `/<repo>/` 子路径。
 
 ### 0 元费用与边界
 
@@ -198,18 +236,21 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 
 ## 隐私与脱敏
 
-- 公开仓库只包含：姓名、公开邮箱、GitHub、目标岗位 / 城市 / 到岗状态、脱敏后的工作与项目经历、公开项目链接，以及站点源码。
-- **公司名、项目名已脱敏**：见上文的代称映射；业绩数字保留简历口径，但不再与可识别的雇主 / 客户名称同时出现。若要进一步模糊数字，改 `src/data/resume.ts` 后重新构建并更新截图。
-- **不公开**：手机号、年龄、性别、证件照、住址、身份证、薪资期望；联系页不放微信、手机号或表单。`src/` 已做旧身份 / 占位 / 手机号扫描。
-- **不进仓库**：`PLAN.md`（前期选题与投递计划，含个人策略，仅在本地）、`content-drafts/`、`.resume-tmp/`（含简历原始 PDF / 解析 / 临时验证）、`dist/`、`node_modules/`、`.astro/`、`.qa/`、`.env*` 均在 `.gitignore`。公开仓库 `.gitignore` 也会阻止它们被误提交。
-- 没有统计、Cookie、外部字体或嵌入内容；联系仅通过 `mailto:` 与 GitHub 链接。以后如果加统计或表单，请同步更新联系页与隐私说明。
-- 公开仓库里不要出现公司内部代码 / 截图 / 表结构 / 客户数据或密钥；业务成果只写已确认可公开且已脱敏的口径。
+- 公开仓库只包含：姓名、公开邮箱（`774328384@qq.com`）、GitHub（`mario-ai-mrl`）、目标岗位 / 城市 / 到岗状态、脱敏后的工作与项目经历、公开项目链接，以及站点源码。
+- **公司名、项目名已脱敏**：3 段工作经历与 4 个商城 / App 项目使用行业代称；业绩数字保留简历口径，但不再与可识别雇主 / 客户同时出现。详情见上文「脱敏说明」与 `/about/#public-notes`。
+- **不公开**：手机号、年龄、性别、证件照、住址、身份证、薪资期望；联系页不放微信、手机号或表单。联系只通过公开邮箱与 GitHub。
+- **不进仓库**：`PLAN.md`（前期选题与投递计划，含个人策略，仅本地）、`content-drafts/`、`.resume-tmp/`（含原始简历、PDF、脚本与临时验证）、`dist/`、`node_modules/`、`.astro/`、`.qa/`、`.env*` 均在 `.gitignore` 中。
+- **无追踪**：没有统计、Cookie、外部字体或第三方嵌入；联系仅通过 `mailto:`（`774328384@qq.com`）与 GitHub 链接。以后如果加统计或表单，请同步更新联系页与隐私说明。
+- 公开仓库里不出现公司内部代码 / 截图 / 表结构 / 客户数据或密钥；业务成果只写已确认可公开且已脱敏的口径。
 
 ## 相关文档
 
-- 线上站点：<https://mario-ai-mrl.github.io/>（首页 / 项目 / 开源贡献 / 关于 / 文章 / 简历 / 联系）。
-- AI Debug Assistant：<https://github.com/mario-ai-mrl/ai-debug-assistant>（MIT，2026.12 起）。
-- `docs/screenshots/`：README 使用的最终截图。
-- `PLAN.md`：建站前的完整计划（**本地文件，已加入 `.gitignore`，不随公开仓库发布**），保留为后续建设与投递的参考；其中早期“3–5 年 / 推荐工程优先 / Freeware / 两个旗舰都还未公开”等假设已经被真实履历与当前状态取代，以本 README 和线上页面为准。
+- 线上站点：<https://mario-ai-mrl.github.io/>（首页 / 项目 / 开源贡献 / 关于 / 文章 / 简历 / 联系）
+- AI Debug Assistant：<https://github.com/mario-ai-mrl/ai-debug-assistant>（MIT，2026.12 起）
+- VideoRec：<https://github.com/mario-ai-mrl/videorec>（v0.1，MIT）
+- AI 问数：<https://github.com/mario-ai-mrl/ai-ask-data>（v0.1，MIT）
+- `docs/screenshots/`：README 使用的最终截图（9 张）
+- `.github/workflows/pages.yml`：GitHub Pages 自动部署
+- `PLAN.md`：建站前的完整计划（**本地文件，已加入 `.gitignore`，不随公开仓库发布**），其中 v1.0 之前的早期假设已被真实简历与 v1.1 状态取代，以本 README 和线上页面为准。
 
-最后更新：2026-12-23（公开版 v1.0，已上线）。
+最后更新：2026-12-23（公开版 v1.1；三个 AI 项目已开源）。

@@ -10,38 +10,37 @@ const { kind } = Astro.props;
   kind === 'recommendation' ? (
     <div class="motif motif--rec" aria-hidden="true">
       <div class="motif__top">
-        <span>5-WAY RECALL</span>
+        <span>4-WAY RECALL</span>
         <span class="motif__top-right">
           <span class="motif__dot" /> 并行 · 单路 20ms 超时
         </span>
       </div>
 
       <div class="motif__channels">
-        <span class="channel channel--hot">热门</span>
-        <span class="channel">ItemCF</span>
-        <span class="channel">标签</span>
-        <span class="channel">新内容</span>
-        <span class="channel channel--vector">向量 <i>+</i></span>
+        <span class="channel channel--hot">热门 <i>30%</i></span>
+        <span class="channel">ItemCF <i>40%</i></span>
+        <span class="channel">标签 <i>20%</i></span>
+        <span class="channel">新内容 <i>10%</i></span>
       </div>
       <div class="motif__bus" />
 
       <div class="motif__stages">
         <div class="stage">
-          <span class="stage__kicker">01 / COARSE</span>
-          <strong>粗排</strong>
-          <span class="stage__meta">5 路 → 200</span>
+          <span class="stage__kicker">01 / FUSE</span>
+          <strong>配额融合</strong>
+          <span class="stage__meta">4 路 → 200 条</span>
         </div>
         <span class="motif__arrow">→</span>
         <div class="stage">
           <span class="stage__kicker">02 / RERANK</span>
-          <strong>重排</strong>
-          <span class="stage__meta">规则 · LR · 打散</span>
+          <strong>规则排序</strong>
+          <span class="stage__meta">过滤重排 · 打散</span>
         </div>
         <span class="motif__arrow">→</span>
         <div class="stage stage--result">
-          <span class="stage__kicker">03 / SERVE</span>
-          <strong>Top K</strong>
-          <span class="stage__meta">Top 20 · 兜底</span>
+          <span class="stage__kicker">03 / FALLBACK</span>
+          <strong>热门兜底</strong>
+          <span class="stage__meta">Top 200 · 回退</span>
         </div>
       </div>
     </div>
@@ -122,7 +121,7 @@ const { kind } = Astro.props;
 
   .motif__channels {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.4rem;
     margin-top: 0.9rem;
   }
@@ -161,14 +160,15 @@ const { kind } = Astro.props;
     background: var(--orange);
   }
 
-  .channel--vector {
-    border-style: dashed;
-  }
-
-  .channel--vector i {
+  .channel i {
+    margin-left: 0.1rem;
     color: var(--card-accent);
     font-style: normal;
     font-weight: 700;
+  }
+
+  .channel--hot i {
+    color: var(--ink);
   }
 
   .motif__bus {
@@ -349,6 +349,49 @@ const { kind } = Astro.props;
 
     .question p {
       font-size: 0.79rem;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .motif__channels {
+      gap: 0.25rem;
+    }
+
+    .channel {
+      padding-inline: 0.05rem;
+      font-size: 0.54rem;
+    }
+
+    .channel i {
+      margin-left: 0;
+    }
+
+    .motif__stages,
+    .motif__pipeline {
+      gap: 0.16rem;
+    }
+
+    .stage,
+    .pnode {
+      padding: 0.48rem 0.22rem 0.42rem;
+    }
+
+    .stage strong,
+    .pnode strong {
+      font-size: 0.8rem;
+      white-space: normal;
+    }
+
+    .stage__meta,
+    .pnode small {
+      font-size: 0.5rem;
+      white-space: normal;
+    }
+
+    .stage__kicker,
+    .pnode__no {
+      font-size: 0.4rem;
+      letter-spacing: 0;
     }
   }
 </style>

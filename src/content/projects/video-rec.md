@@ -1,160 +1,223 @@
 ---
-title: "VideoRec：一条尚未开始的推荐链路，先把 150ms 预算拆清楚"
+title: "VideoRec v0.1：4 路召回、两级超时，以及两轮 1000 QPS 实测"
 cardTitle: "VideoRec"
-subtitle: "一条尚未开始的推荐链路：5 路召回、渐进排序、过滤重排与 150ms 延迟预算。"
-eyebrow: "FLAGSHIP 01 · RECOMMENDATION"
-summary: "尚未开始的推荐在线服务设计：面向视频播放器平台，5 路召回并行、渐进排序、过滤重排，并用单路超时与 Redis 热门榜兜底守住 150ms 延迟预算。所有指标均为待实测目标，没有代码、仓库或实测结果。"
+subtitle: "从 MovieLens 1M 到可运行推荐 API：4 路召回、配额融合、规则排序与热门兜底，带 51 个测试和可复现压测。"
+eyebrow: "FLAGSHIP 01 · RECOMMENDATION SYSTEM"
+summary: "一个从零实现、单机可运行的短视频推荐 MVP：4 路召回并行、单路 20ms 超时、整体 120ms 截止，失败回退热门 Top200。两轮本机 1000 QPS × 30s 压测 0 错误，P99 12.65 / 6.40 ms——本机单实例短时实测，不是生产 SLA。"
+heroMark: "1000 QPS"
 order: 1
 kind: "recommendation"
 theme: "dark"
-status: "planned"
-statusLabel: "规划中 · 尚未开始"
+status: "shipped"
+statusLabel: "v0.1 已开源 · MIT"
 featured: true
-draftNote: "这是尚未开始的设计方案，不是压测报告。150ms、1000 QPS、>95% 等数字全部是目标（待实测）；目前没有代码、仓库、可运行应用或实测结果。"
-role: "独立负责方案设计；如启动，再负责实现"
-period: "尚未开始 · 计划 4 周"
-readingTime: "约 8 分钟"
-stack: ["Java 17", "Spring Boot 3", "MySQL 8", "Redis 7", "Elasticsearch 8", "Python", "JMeter"]
+draftNote: "v0.1 已开源，代码采用 MIT License。页面数字来自 2026-12-23 的 README 与 docs/RESULTS.md：51 个测试、两轮 1000 QPS × 30s、闭环容量补测与 200 用户回放。均为本机、单实例、非独占环境的短时实测；没有 Redis、MySQL 服务、向量召回、学习排序或 A/B 实验，也不是生产 SLA。"
+role: "独立设计与实现：后端、数据、评测与压测"
+period: "2026.12 · v0.1 已开源"
+readingTime: "约 10 分钟"
+stack: ["Java 17", "Spring Boot 3.3", "H2", "Maven", "JUnit 5", "Python"]
 metrics:
-  - value: "<150ms"
-    label: "P99 延迟"
-    note: "目标（待实测）· 单机 1000 QPS"
-  - value: "1000"
-    label: "单机 QPS"
-    note: "目标（待实测）· 待压测"
-  - value: ">95%"
-    label: "Redis 命中率"
-    note: "目标（待实测）· 待验证"
+  - value: "1000 QPS"
+    label: "两轮 × 30s 实测"
+    note: "0 错误 · P99 12.65 / 6.40 ms · 本机单实例"
+  - value: "51/51"
+    label: "自动化测试"
+    note: "31 单元 + 20 MockMvc 集成"
+  - value: "4 路"
+    label: "召回"
+    note: "hot / itemcf / tag / new · 配额 30/40/20/10"
+repo: "https://github.com/mario-ai-mrl/videorec"
 highlights:
-  - "方案：5 路召回（4 路核心 + 向量加分）"
-  - "方案：单路 20ms 超时，整体 120ms 兜底"
-  - "方案：Java 在线 + Python 离线"
+  - "4 路召回并行：单路 20ms 超时，整体 120ms 截止"
+  - "两轮 1000 QPS × 30s：999.9 / 1000.0 QPS，P99 12.65 / 6.40 ms"
+  - "H2 + 进程内只读视图；51 个测试；200 用户回放"
+seoDescription: "VideoRec v0.1 是一个已开源的短视频推荐服务：4 路召回并行、20ms/120ms 两级超时、热门 Top200 兜底；51 个测试，两轮本机 1000 QPS × 30s 压测 P99 12.65 / 6.40 ms。"
 ---
 
 ## 01 / 一句话
 
-VideoRec 是面向视频播放器平台的推荐在线服务设计：在单机、10 万用户、5 万视频的演示级假设下，把 5 路召回、排序、过滤重排与结果组装做成一条请求链路，并准备 Redis 热门榜兜底。
+VideoRec v0.1 是一个从零实现、单机可运行的短视频推荐服务：MovieLens 1M 离线准备 → H2 持久化 → 4 路召回并行 → 配额融合 → 规则排序 → 过滤/打散 → 热门兜底 → 行为上报与请求日志。它不是一张架构图：代码、51 个测试、两轮 1000 QPS × 30s 压测和 200 用户回放，都在同一个 MIT 仓库里。
 
-**项目尚未开始：目前只有设计方案，没有代码、仓库、可运行应用或实测结果。** 150ms、1000 QPS、>95% 这些数字是设计目标，不是实测结果。
+**可运行、可测试、可复现；仅后端 API，没有前端页面。** 代码与文档见 [mario-ai-mrl/videorec](https://github.com/mario-ai-mrl/videorec)。
 
-## 02 / 背景与约束
+## 02 / 背景与目标
 
-我不是要把推荐系统做成一个大而全的平台，而是用一个小到能讲清楚、又完整到能压测的版本，回答在线推荐工程里的几个问题：延迟预算怎么拆、召回如何并发与截断、超时之后返回什么、离线指标如何和在线实验对上。
+推荐系统最容易停在架构图：画出召回、粗排、精排、重排，却没有回答超时之后返回什么、新用户怎么办、P99 到底怎么测。v0.1 挑了一条能完整跑通的最短链路，先让这些边界有可以观测、可以复现的答案。
 
-- **演示规模**：10 万用户、5 万视频、单机约 1000 QPS；是演示假设，不是线上规模。
-- **数据**：MovieLens 1M 公开行为数据 + 合成的视频元数据（类目、标签、时长、作者、热度）。
-- **性能目标（待实测）**：P99 < 150ms、Redis 命中率 > 95%。
-- **150ms 预算**：召回 40ms + 排序 50ms + 组装 20ms + 缓冲 40ms。
-- **时间盒（若启动）**：3–4 周、每天 2–3 小时，只做能讲清楚的最简版本。
+立项时给的验收线是单机 1000 QPS、P99 < 150ms，不是生产容量承诺。最终在这台开发机上跑了两轮 30 秒的固定速率压测：**999.9 / 1000.0 QPS，P99 12.65 / 6.40 ms，0 错误**。质量证据则只到“行为合理性”这一层：没有离线排序指标、CTR 或 A/B，缺口留在 09 节。
 
-## 03 / 我的角色与开源边界
+数据来自 MovieLens 1M，加上确定性合成的视频元数据与回放时间线。原始数据集不随仓库分发，`.local/` 输出被忽略；测试用的是独立自造的小夹具。
 
-我独立负责方案设计；如果项目启动，再负责在线实现：召回编排、超时与降级、排序、过滤重排、A/B 分桶和压测，以及离线 ItemCF、排序模型与在线链路的衔接。**目前没有开始实现。**
+## 03 / 我的角色与边界
 
-开源在这里扮演两种不同角色，我不想把它们混在一起：
+个人项目。我负责数据准备脚本、H2 导入与进程内只读视图、4 路召回与超时编排、配额融合、规则排序、过滤重排、兜底、API、测试、压测与文档。
 
-| 角色 | 内容 | 状态 |
+| 范围 | 内容 | 口径 |
 |---|---|---|
-| 计划使用的开源组件 | Java 17、Spring Boot 3、MySQL 8、Redis 7、Elasticsearch 8、Python、pandas、implicit、scikit-learn、JMeter | 计划使用，尚未接入 |
-| 可选加分依赖 | Kafka / Flink、Faiss 或 Milvus 向量检索 | 仅列为可选，不在 v1 范围 |
-| 我负责的部分 | 在线链路编排、超时降级、排序与重排、A/B、压测与评测 | 仅方案设计，尚未开始 |
+| 我实现 | 4 路召回、并行与超时、配额融合、规则排序、过滤重排、兜底、API、日志、测试与压测 | 推荐链路本体；没有使用推荐框架 |
+| 开源依赖 | Spring Boot 3.3.5、H2 2.2.224、JUnit 5 + MockMvc、Maven；Python 的 numpy / scipy 只用于数据准备 | 框架与库不算自研 |
+| 数据 | MovieLens 1M（GroupLens）＋ 确定性合成的元数据 / 时间线 | 数据按原 Usage License，不随仓库分发；代码才是 MIT |
+| 未实现 | Redis、MySQL 服务、向量召回、学习排序、A/B、鉴权、前端、Docker | 不在 v0.1 的范围内，也不计入验收 |
 
-**用开源组件不等于它们是“我的作品”。** 页面会把开源依赖（Built with）与我的自研范围分开写；如果启动，具体许可证和数据来源会逐项核对。
+**MovieLens 数据不是 MIT。** 仓库不包含原始或衍生的 MovieLens 数据文件；测试夹具是自造的小数据，与 University of Minnesota / GroupLens 无关联，也未获得其背书。
 
-## 04 / 架构：一条请求怎么走完
-
-设计上，在线请求只走一条主链路：A/B 分桶 → 5 路召回并行 → 排序 → 过滤 / 重排 → 组装。离线 Python 只负责产出 ItemCF 相似度、热门榜、标签索引与模型文件，不参与在线请求。
+## 04 / 架构：一次请求的完整路径
 
 ```text
-客户端 / 模拟器
-  │  GET /api/v1/recommend?userId=…&scene=home&count=20
-  ▼
-Spring Boot 推荐服务 ── A/B 分桶：hash(userId + experimentName) % 100
-  │
-  ├─ 5 路并行召回（单路 20ms 超时）
-  │    热门 ZSet · ItemCF · 标签 / 类目（ES）· 新内容 · 向量（加分）
-  │    核心四路配额：热门 30% / CF 40% / 标签 20% / 新内容 10%
-  ├─ 排序：v1 规则 → v2 LR → v3 GBDT（加分）
-  ├─ 过滤 → 同作者 / 同系列限流 → 类目打散 → 运营位
-  └─ 组装 → items + recallChannel + reason + requestId
-  │
-  └─ 整体 120ms 未完成 → Redis 热门榜 Top200（fallback = true）
-
-客户端 ── POST /api/v1/action/report ──> MySQL 行为明细 · Redis 实时热度
-
-离线 Python：ItemCF 相似度 / 热门榜 / 标签索引 / 排序模型
-  → Redis 7 · Elasticsearch 8 · 模型文件
-
-数据：MySQL 8（视频库 / 行为明细 / 推荐日志 / A/B 实验）
+离线（一次性）                                在线（每个请求）
+MovieLens 1M + 合成视频元数据                GET /api/v1/recommend
+        │ scripts/prepare_data.py                    │
+        ▼                                            ▼
+ .local/*.csv + manifest.json            RecommendController → RecommendService
+        │ DataBootstrap                             ├─ 用户历史 / 近 7 天已看（查 H2）
+        ▼                                            ├─ RecallOrchestrator
+ H2 file（MySQL 模式，8 张表）                    │    hot 30% · itemcf 40% · tag 20% · new 10%
+ + InMemoryStore（启动时加载）                    │    单路 20ms · 整体 120ms · 线程池 32/2000
+        ▲                                            ├─ QuotaFuser → RankingService
+        │ POST /api/v1/action/report                 ├─ RerankService → FallbackService
+        └─ ActionService 同步写 user_action           └─ rec_log 落 H2 → JSON + channelTrace
 ```
 
-两个超时是两条不同的防线：**单路召回 20ms 超时**只丢弃这一路，其它召回继续；**整体 120ms 未完成**就放弃整条链路，退回 Redis 热门榜 Top200 并标 `fallback=true`。离线训练与在线请求不共享进程，训练依赖不会进请求路径。
+离线只做一次：`prepare_data.py` 产出用户、视频、行为、相似度、热榜等 CSV 与 `manifest.json`；启动时 `DataBootstrap` 导入 H2（`meta`、`category`、`app_user`、`video`、`user_action`、`rec_log`、`item_similarity`、`hot_video` 共 8 张表），`InMemoryStore` 再把视频元数据、ItemCF 相似度与热榜加载成只读视图。请求路径不查这些表，只在需要时查用户历史和已看。
+
+行为上报同步写 `user_action`，下一次推荐立即读到；每次成功推荐写一条 `rec_log`，带 `requestId`、请求参数、返回 item 与 `channelTrace`。`requestId` 因此能把“上报的行为”和“哪次推荐带来的曝光”对上。
 
 ## 05 / 三个关键决策
 
-### 在线 Java，离线 Python，不选“全 Python 在线”
+### 用 H2 + 进程内只读视图，而不是先搭 Redis / MySQL
 
-目标岗位是 Java 推荐工程：在线服务、压测与降级更贴近生产形态。在线用 Java 17 + Spring Boot 3；ItemCF 与 LR 用 Python 训练，导出模型文件给 Java 打分。
+v0.1 只需要单机可复现：H2 file 负责 8 张表与上报、日志持久化，`InMemoryStore` 在启动时加载视频、ItemCF 相似度、热榜；没有 Redis、MySQL 服务或 Docker。代价也写清楚：只能单实例；`InMemoryStore` 启动后不刷新 ItemCF / 热榜；H2 的 MySQL 模式没在 MySQL 上验证；首次导入 1,000,209 条行为约 13.3 秒。我没有为了让架构图更“生产”先加中间件——先证明离线数据、四路召回、超时与日志能形成闭环；Redis / 分布式缓存留给需要多实例共享的时候。
 
-### 20ms 单路超时 + 120ms 整体兜底，不选重试
+### 单路 20ms 超时、整体 120ms 截止，超时后兜底而不是重试
 
-150ms 预算经不起尾部放大。超时的召回直接丢弃；整体来不及就返回 Redis 热门榜 Top200，`fallback=true`。热门榜至少保证有结果，兜底次数还能进日志，成为可观测信号。
+4 路召回一次提交到有界线程池（32 线程 / 队列 2000）。单路 20ms 到点只把自己标记为 `timeout`，不拖住其他路；整体 120ms 从提交起算，到点取消剩余任务，进入热门 Top200 兜底并记录 `fallbackReason=overall_timeout`。没有自动重试：尾延迟会放大，用户已经等过一次；v0.1 选择把失败变成可解释的降级结果。`fallback=true` 表示“结果来自兜底”，不是错误；随机抽到没有正反馈历史的用户时会出现。两轮压测中分别是 30 / 30,000 与 7 / 30,000。
 
-### 5 路召回 + 配额，不选单路或等权
+### 4 路召回 + 配额与手工权重，不先上向量召回或学习排序
 
-热门保底、ItemCF 延续兴趣、标签覆盖冷启动、新内容给曝光、向量作为加分路。核心四路按 **热门 30% / CF 40% / 标签 20% / 新内容 10%** 配置配额；向量路只作为加分，不占核心配额。配额是为了防止强通道淹没长尾，不是为了凑齐五个名字。
+召回只做 hot、itemcf、tag、new 四路，配额 30% / 40% / 20% / 10%，目标池 200 条按最大余数分成 60 / 80 / 40 / 20。融合时跨路按 `videoId` 去重、分数取最高、主来源取最高分，并保留全部来源。排序是可解释的线性公式：`0.60×召回分 + 0.25×热度 + 0.15×新鲜度`。不先做向量召回或 LTR，是因为在合成数据、没有离线评测集的条件下，先把一条能测、能追责的基线跑稳；代价是权重来自设计推导和回放检查，不是学出来的，也没有 CTR。200 用户回放只用来检查渠道占比与多样性是否合理，不当作效果证明。
 
-## 06 / 实现细节：如果启动，v1 先做哪些
+## 06 / 实现细节
 
-这一节写的是**准备如何实现**，不代表已经完成。目前没有代码、配置或压测脚本。
+### 四路召回
 
-1. **召回**：用 `CompletableFuture` 并行调用；合并去重时同一 item 取最高分并保留召回渠道，再按配额截断 Top200 进入排序。
-2. **排序**：v1 用多路分数加权 + 热度 + 新鲜度；v2 用 LR（用户、视频、交叉与上下文特征）；v3 作为加分项，考虑 GBDT + 双塔。
-3. **过滤与重排**：过滤最近 7 天已看、下架、版权 / 地域不匹配与安全黑名单；再做同作者 / 同系列限流、类目打散和运营位。
-4. **实验与上报**：A/B 用 `hash(userId + experimentName) % 100`，A = 0–49、B = 50–99，召回 / 排序 / 重排三层互斥；`requestId` 贯穿上报与 `rec_log`。
-5. **缓存与降级**：热门榜作为最后一道兜底；Redis 故障时用本地缓存 / 静态兜底是待验证的后续项，不在 v1 的承诺里。
+| 通道 | 配额（目标池 200） | 信号 |
+|---|---:|---|
+| `hot` | 30% → 60 | 近 7 天行为加权热榜 Top200，按最高分归一化 |
+| `itemcf` | 40% → 80 | 最近 ≤20 个正反馈种子；`seedWeight = actionWeight × 0.85^rank`，累加 `seedWeight × similarity`；离线 cosine Top-40，共 80,106 对；去种子后归一化 |
+| `tag` | 20% → 40 | 最近 ≤100 条正反馈按 `0.97^rank` 衰减，取 Top5 标签累计偏好分 |
+| `new` | 10% → 20 | 近 14 天发布的内容；`0.42×新鲜度 + 0.18×(播放数/最大播放数)`，新鲜度随 14 天窗口线性衰减 |
 
-**v1 的范围**：热门召回 → 推荐接口 → 行为上报先跑通，再补 ItemCF、标签、新内容、排序与过滤重排；向量召回、GBDT 和双塔都是加分项，不进第一版验收。
+行为权重：expose 0.1、click 0.5、play 1、finish 2、like 3、favorite 4、share 3；正反馈为 `actionType ≥ 4`。四路都返回自己的 `reason` 与分数，不是硬编码结果。
 
-## 07 / 评测：怎样才算达标
+### 并行、超时与融合
 
-项目尚未开始，没有任何实测结果。下面是一张**待验证的目标表**，不是成绩单：
+`RecallOrchestrator` 把四路一次提交到同一个执行器，并按 hot → itemcf → tag → new 的顺序消费 `CompletableFuture`；每路独立超时，整体截止后取消剩余任务。`channelTrace` 记录每路的配额、候选数、入选数、耗时、是否超时与状态；测试和压测都能据此定位是哪一路慢、哪一路被截。
 
-| 指标 | 目标 / 验收线 | 当前状态 |
+`QuotaFuser` 按配额截断后填满目标池，跨路按 `videoId` 去重、分数取最高；主来源取最高分通道，`recallChannels` 列出全部来源。某一路失败或超时不会让配额重新分配——宁可少几条，也不改变配额语义。
+
+### 排序、重排与兜底
+
+`RankingService` 使用手工权重：`finalScore = 0.60×recallScore + 0.25×hotNorm + 0.15×freshness`，其中 `freshness = 0.5^(max(0, now − publishTime) / halfLife)`，半衰期默认 30 天。下架与黑名单先过滤；同分按 `recallScore`、`hotNorm`、`videoId` 决定顺序。
+
+`RerankService` 按固定顺序：近 7 天已看（`actionType 3..7`）→ 标题归一化去重 → 同作者最多 2 条、同类目最多 4 条 → 长度 3 的窗口打散（不同类目且不同作者得 2 分，只差一项得 1 分）→ 截断到 `count`。
+
+兜底用热门 Top200，共四轮：热榜未看 → 其余按播放数（`0.5×playCount/max`）→ 热榜含已看（在 `reason` 里标注已看放宽）→ 其余含已看。触发原因有 `missing_user`、`no_history`、`overall_timeout`、`recall_error`、`filtered_empty`、`internal_error` 六类。
+
+### 接口、表与日志
+
+| 接口 | 说明 |
+|---|---|
+| `GET /api/v1/recommend` | `userId` 必填；`scene` 为 home / related / search / push；`device` 为 web / ios / android；`count` 默认 20，范围 1–50。返回 `items`、`channelTrace`、`fallback`、`fallbackReason`、`costMs` 等 |
+| `POST /api/v1/action/report` | `actionType` 1–7；可带 `rating`、`playDurationSec`、`requestId`。同步写 H2，无幂等，下一次推荐立即读到 |
+| `GET /api/v1/rec/logs` | 按 `userId` 查请求日志摘要 |
+| `GET /api/v1/health` | 健康检查 |
+| `GET /covers/{videoId}.svg` | 站内 SVG 封面 |
+
+响应采用 `non_null`：成功的正常响应不含 `fallbackReason` / `error`，客户端要按字段缺失处理。`count` 可能小于 `requestedCount`（目录不足或兜底可用不足）。`items` 带 `score`、`recallChannel` / `recallChannels`、`reason`；所有结果都来自真实请求链路。
+
+## 07 / 验证：51 个测试与两轮 1000 QPS
+
+### 自动化测试
+
+`mvn test` 为 **51/51 通过**：31 个单元测试 + 20 个 MockMvc 集成测试，0 failed / 0 error / 0 skipped。7 个测试类中，`QuotaFuserTest`（9）覆盖配额与去重，`RecallOrchestratorTest`（6）用可注入的慢 / 异常通道覆盖超时与降级，`RankingServiceTest`（5）与 `RerankServiceTest`（8）覆盖打分与打散，`TitlesTest`（3）覆盖标题归一化，`RecommendApiIntegrationTest`（14）与 `TimeoutFallbackIntegrationTest`（6）走 HTTP。
+
+集成夹具是自造的 30 条视频 / 7 个用户 / 40 条行为 / 110 条相似关系，使用内存 H2 与固定时钟 `2027-01-15T08:00:00Z`，不依赖 `.local/`、MovieLens 或网络。测试还断言了真实语义：上报后下一次推荐立即生效；无历史用户走兜底；`user4` 已看全量时会 `filtered_empty` 并出现已看放宽。
+
+### 压测：数字和条件
+
+环境：Windows 11、Intel Core Ultra 5 225F（10 物理核 / 10 逻辑核）、15.6 GB 内存（开始前可用约 0.6 GB，机器非独占）、JDK 21.0.10；同机 `127.0.0.1` keep-alive、一个服务进程。固定速率两轮各 30 秒、64 并发，先 warmup 8 秒，每轮 30,000 请求。压测过程中 `rec_log` 持续写入。
+
+| 验证 | 配置 | 实测 |
 |---|---|---|
-| 单机吞吐 | 1000 QPS | 待压测 |
-| P99 延迟 | < 150ms | 待压测 |
-| Redis 命中率 | > 95% | 待验证 |
-| 压测方式 | JMeter 1000 并发，持续 5 分钟；记录 QPS、P99、错误率、P50 / P95、兜底次数 | 待执行 |
-| 离线对照 | v1 规则排序 baseline vs v2 LR；Recall@K / NDCG@K | 待实现与实测 |
-| A/B | 看 CTR、人均播放时长、完播率；护栏看人均播放数、跳出率；10% 小流量跑 3 天再放量 | 只做 demo 内分桶，不是真实线上实验 |
+| 目标压测 · 第 1 轮 | 1000 QPS · 64 并发 · 30s · seed 20261223 | 999.9 QPS；P99 **12.65 ms**；0 错误；fallback 30 / 30,000（0.100%） |
+| 目标压测 · 第 2 轮 | 同上 · seed 20261224 | 1000.0 QPS；P99 **6.40 ms**；0 错误；fallback 7 / 30,000（0.0233%） |
+| 闭环容量补测 | 32 并发发满 · 20s · warmup 5s | 2603.2 QPS；P99 51.03 ms；0 错误；52,093 请求；fallback 17（0.0326%） |
+| 200 用户回放 | `eval_replay.py --users 200 --seed 42` | 0 错误 / 0 兜底；hot 41.9% / itemcf 26.3% / tag 26.3% / new 5.5% |
 
-如果实测没有达到目标，我会保留失败数据并解释原因，而不是把目标改写为结论。压测环境规格（CPU / 内存 / OS / JDK）也应在报告中写清，目前尚未确定。
+- 目标 **1000 QPS、P99 < 150 ms** 两轮均达到（脚本按 `QPS ≥ 990 且 P99 ≤ 150` 判 SLO）。严格按 1000 的硬门槛看，第一轮 999.9 差 0.1 QPS；两轮 P99.9 为 89.97 / 26.89 ms，max 为 479.92 / 45.72 ms，说明本机存在抖动。**这是 localhost、单实例、只测 `GET /api/v1/recommend`（包含同步 H2 `rec_log` 写入）的短时实测，不是生产 SLA。**
+- 闭环补测的 51.03 ms 包含排队，不能拿来与 150 ms 的固定速率验收线直接比较，也不是目标压测的替代。
+- 200 用户回放另有：平均 7.75 个类目、18.32 个作者；177/200 用户至少命中 1 条正反馈，平均命中 4.36/20；449 个不同视频；同类目最长连续 4 条。它检查链路行为是否合理，**不是 CTR、准确率或排序质量评估**。
 
-## 08 / 演示预案
+## 08 / 演示与使用
 
-项目尚未开始，演示也尚未录制。计划做一个 60–90 秒的录屏：先发一次正常请求，展示返回里的 `recallChannel`、`reason` 与 `requestId`；再停掉一路召回，观察其余路仍能返回；最后触发整体超时，展示来自 Redis 热门榜的 Top200 与 `fallback=true`，并接到 JMeter 压测面板。分镜脚本、录屏 / GIF 与演示链接均不存在。
+v0.1 没有前端、录屏或在线演示地址；可演示的是一条真正执行四路召回、返回结构化 trace 的 API，以及若干脚本。启动后：
+
+```bash
+curl "http://127.0.0.1:8080/api/v1/health"
+curl "http://127.0.0.1:8080/api/v1/recommend?userId=1&count=5&scene=home&device=web"
+curl -X POST "http://127.0.0.1:8080/api/v1/action/report" \
+  -H "Content-Type: application/json" \
+  -d '{"userId":1,"videoId":2762,"actionType":5,"rating":5,"requestId":"<上一步响应里的 requestId>"}'
+curl "http://127.0.0.1:8080/api/v1/rec/logs?userId=1&limit=5"
+```
+
+看返回里的三处：`channelTrace` 对应四路召回的配额、候选与超时；`items[]` 的 `score`、`recallChannel`、`reason` 对应融合与解释；`fallback` / `fallbackReason` 说明是否降级。`GET /covers/{videoId}.svg` 提供站内 SVG 封面。完整请求与响应字段见 README 的 API 一节；三份压测原始 JSON 与 200 用户回放 JSON 也都可以直接核对，没有做可视化面板。
 
 ## 09 / 局限与边界
 
-- **项目尚未开始，只有设计方案**；没有代码、仓库、可运行应用、压测或离线评测数字，所有性能与评测数字都是目标。
-- 10 万用户、5 万视频、1000 QPS 是演示级假设；MovieLens 1M 是公开离线数据，视频元数据为合成。
-- A/B 只是 demo 内分桶、日志与分析流程，不是真实线上实验。
-- 向量召回、GBDT 排序是加分项，不是 v1 的验收内容；Kafka / Flink 仅列为可选。
-- “规模 ×10、QPS ×10 时哪里先崩”尚未验证；v1 不承诺回答所有容量问题。
+- **压测只覆盖一条窄路径**：localhost、单实例、非独占开发机、仅 `GET /api/v1/recommend`（含同步 `rec_log` 写入）、30 秒或 20 秒；未测上报写入与读的混合负载、冷启动、内存 / CPU 曲线、GC、长时间稳定性、跨机网络或多实例。两轮 P99 和 max 的差异说明有抖动，**不构成生产 SLA**。
+- **没有上中间件或模型**：没有 Redis / 分布式缓存、MySQL 服务 / 驱动、向量召回、学习排序、在线特征或模型更新。排序权重是手工设定，没有离线 Recall@K / NDCG@K 或 CTR / A/B 结果；200 用户回放只是行为合理性检查。
+- **数据与画像有合成成分**：MovieLens 1M 的评分被重排成回放时间线，作者、时长、发布时间、播放数等元数据是确定性合成；不能代表真实业务分布。
+- **运行边界**：单实例、单写者；`InMemoryStore` 启动后不刷新 ItemCF / 热榜；启动导入约 13.3 秒；`rec_log` 没有保留策略，持续写入会让 H2 文件增长；没有离线评估、覆盖率报告或 Java 侧 code coverage。
+- **接口语义**：`fallback=true` 是“结果来自兜底”而不是错误；`fallback` 请求来自随机抽到的无正反馈用户时是设计内行为。已看过滤只覆盖近 7 天 `actionType 3..7`，更早看过的可能再次出现；兜底第三、四轮会放宽已看并标在 `reason` 里。成功响应里缺失字段就是 null；`count` 可能小于 `requestedCount`。
+- **无鉴权、无限流**：任何能访问 8080 的客户端都可以写行为、读日志，只适合本地 demo；上报无幂等，同一 `requestId` 可重复写。`mvn` 冷缓存、其他 JVM / OS 与极端输入也没有系统测试。
 
 ## 10 / 复现与下一步
 
-尚无复现脚本，项目还没有启动。计划用 Docker Compose 拉起 MySQL 8、Redis 7、Elasticsearch 8 与推荐服务，导入 MovieLens 1M 和合成视频元数据，再运行 JMeter 压测；目标是把首跑控制在 10 分钟内，并写清版本、数据来源、CPU / 内存规格与首跑耗时。
+前置：JDK 17+（本轮实测 21.0.10）、Maven 3.9+、Python 3.9+；只有数据准备需要 `numpy` 与 `scipy`。不需要 Docker、MySQL、Redis 或环境变量。
 
-**下一步顺序（尚未开始）**：先完成一条可运行链路（热门召回 → 推荐接口 → 行为上报），再补 ItemCF、标签、新内容、排序与过滤重排，随后做压测与降级演练。拿到实测数字后，再考虑多目标排序、冷启动、真实流量 A/B、监控告警，以及双塔 + GBDT 的 v3 排序和向量召回。
+```bash
+git clone https://github.com/mario-ai-mrl/videorec.git
+cd videorec
+python -m pip install numpy scipy
+python scripts/prepare_data.py --reference-time 2026-12-23T12:00:00Z
+mvn test
+mvn -DskipTests package
+java -jar target/videorec-0.1.0.jar --videorec.data-dir=.local
+```
 
-### 证据清单
+`prepare_data.py` 默认从 `<workspace>/.tmp-dataset/ml-1m/` 读取数据，并写入被 gitignore 的 `.local/`；仓库不含原始数据。启动时导入 1,000,209 条行为约 13.3 秒，等 `/api/v1/health` 返回 `UP` 后再调用。`mvn test` 不依赖 `.local/` 或 MovieLens。复跑基准：
 
-| 证据 | 状态 |
-|---|---|
-| 本设计拆解 | 本页（仅方案，不是实现证据） |
-| 公开仓库 + README | 尚未开始 |
-| 压测报告与环境规格 | 未实测 |
-| 离线评测报告 | 未实现、未实测 |
-| 60–90 秒演示 | 未开始 |
+```bash
+python scripts/benchmark.py --base-url http://127.0.0.1:8080 --rate 1000 \
+  --concurrency 64 --duration 30 --warmup 8 --users 6040 --seed 20261223 \
+  --target-qps 1000 --target-p99-ms 150
+python scripts/eval_replay.py --users 200 --seed 42 --data-dir .local
+```
+
+下一步先把证据补齐：用 **RecEval** 补 Recall@K / NDCG@K、活跃度分桶与 bootstrap 置信区间，做跨机器复现、长稳与混合读写；这些仍没开工，因此本页不给离线排序数字，也不把 200 用户回放写成质量结论。之后如果有多实例或共享缓存的需求，再评估 Redis、MySQL 8、向量召回、学习排序和 A/B。上游开源贡献目前仍为 0。
+
+## 11 / 证据清单
+
+| 核对项 | 位置 / 入口 | 内容 |
+|---|---|---|
+| 公开仓库与许可 | [mario-ai-mrl/videorec](https://github.com/mario-ai-mrl/videorec) · `LICENSE` | 代码 MIT（MovieLens 数据按原许可，不随仓库分发） |
+| 功能与边界 | `README.md`「推荐链路 v1」「实现 vs 计划」「已知局限与风险」 | 4 路召回、20ms / 120ms、配额、排序、兜底、未实现项 |
+| 实测与条件 | `docs/RESULTS.md`、`docs/benchmarks/*.json`、`docs/replay-200.json` | 两轮 1000 QPS × 30s、闭环补测、200 用户回放、环境与原始分位数 |
+| 自动化测试 | `src/test/java/com/videorec/` | 7 个测试类、51/51（31 单元 + 20 集成） |
+| 主要实现 | `src/main/java/com/videorec/{recall,ranking,service,web,data}/` | `RecallOrchestrator`、`QuotaFuser`、`RankingService`、`RerankService`、`FallbackService`、`DataBootstrap` 等 |
+| 数据与许可 | `README.md`「数据」、`scripts/prepare_data.py` | MovieLens 1M + 确定性合成元数据 / 时间线；`.local` 不入库 |
+| 复现命令 | `README.md`「Quick start」「基准与质量快照」 | prepare_data、mvn test、benchmark、eval_replay |
+| 没有提供的证据 | — | 离线 Recall@K / NDCG@K、CTR / A/B、生产容量、MySQL / Redis / 向量 / 学习排序 |
+
+数字来自 2026-12-23 的仓库文档与本机实测记录；代码或文档后续如有改动，以仓库当前 README 与 RESULTS 为准。

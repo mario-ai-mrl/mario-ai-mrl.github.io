@@ -3,77 +3,98 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
   AI_DEBUG_REPO,
-  BUILD_LOG,
+  AI_ASK_REPO,
   CONTRIBUTION_LADDER,
   EVIDENCE_CHAIN,
+  OPEN_SOURCE_REPOS,
   UPSTREAM_TARGETS,
+  VIDEOREC_REPO,
 } from '../data/content';
 import { SITE } from '../data/site';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const aiDebugPage = projects.find((project) => project.id === AI_DEBUG_REPO.projectId);
-const flagshipProjects = projects.filter((project) => project.id !== AI_DEBUG_REPO.projectId);
 const components = EVIDENCE_CHAIN.filter((item) => item.kind === '开源组件');
 const baseline = EVIDENCE_CHAIN.find((item) => item.kind === '公开复现');
 const upstream = EVIDENCE_CHAIN.find((item) => item.kind === '上游贡献');
-const aiDebugPublished = BUILD_LOG.find((entry) => entry.state === 'done');
 const asOf = SITE.updatedAt.replaceAll('-', '.');
+const openSourceCount = String(OPEN_SOURCE_REPOS.length).padStart(2, '0');
+const upstreamPrCount = '00';
+const componentCount = String(components.length).padStart(2, '0');
 
+const pageFor = (projectId: string) => projects.find((project) => project.id === projectId);
+const stackFor = (projectId: string, fallback: string[]) => pageFor(projectId)?.data.stack.slice(0, 4) ?? fallback;
+
+const aiDebugPage = pageFor(AI_DEBUG_REPO.projectId);
 const aiDebugHref = aiDebugPage ? AI_DEBUG_REPO.href : AI_DEBUG_REPO.repo;
 const aiDebugExternal = !aiDebugPage;
 const aiDebugLicenseHref = `${AI_DEBUG_REPO.repo}/blob/main/LICENSE.md`;
-const openSourceCount = '01';
-const upstreamPrCount = '00';
 
-const plannedStatus: Record<string, string> = {
-  planned: '计划中 · 尚未开始',
-  queued: '排队中 · 未开始',
-  building: '进行中',
+type LayerItem = {
+  id: string;
+  name: string;
+  description: string;
+  tags: string[];
+  when: string;
+  href?: string;
+  external?: boolean;
+  cta?: string;
+  repoUrl?: string;
+  published?: boolean;
+  status: string;
 };
 
-const aiDebugItem = {
-  id: 'PUB-01',
-  name: AI_DEBUG_REPO.name,
-  description: `${AI_DEBUG_REPO.summary} 已采用 MIT License（OSI 开源）；当前没有自动化测试或量化评测数据。`,
-  tags: aiDebugPage?.data.stack.slice(0, 5) ?? ['Kotlin', 'IntelliJ Platform', 'Gradle', 'LLM APIs', 'Loki'],
-  when: aiDebugPublished ? `${aiDebugPublished.date} · MIT 开源` : 'MIT 开源',
-  href: aiDebugHref,
-  external: aiDebugExternal,
-  cta: aiDebugExternal ? '去 GitHub 看仓库' : '读 AI Debug Assistant 案例',
-  repoUrl: AI_DEBUG_REPO.repo,
-  published: true,
-  status: '已开源 · MIT License',
-};
+const openSourceItems: LayerItem[] = [
+  {
+    id: 'PUB-01',
+    name: AI_DEBUG_REPO.name,
+    description: `${AI_DEBUG_REPO.summary} 已采用 MIT License；当前 0 自动化测试、0 量化评测、0 release。`,
+    tags: stackFor(AI_DEBUG_REPO.projectId, ['Kotlin', 'IntelliJ Platform', 'Gradle', 'LLM APIs', 'Loki']),
+    when: '2026.09 · MIT 开源',
+    href: aiDebugHref,
+    external: aiDebugExternal,
+    cta: aiDebugExternal ? '去 GitHub 看仓库' : '读 AI Debug Assistant 案例',
+    repoUrl: AI_DEBUG_REPO.repo,
+    published: true,
+    status: '已开源 · MIT · 0 测试',
+  },
+  {
+    id: 'PUB-02',
+    name: `${VIDEOREC_REPO.name} v0.1`,
+    description: `${VIDEOREC_REPO.summary} 150ms 是立项目标；两轮 1000 QPS × 30s 本机压测 0 错误，P99 12.65 / 6.40 ms，200 用户回放 0 兜底。没有 Redis、MySQL、向量召回、LTR 或 A/B；本机短时实测，不是生产 SLA。`,
+    tags: stackFor(VIDEOREC_REPO.projectId, ['Java 17', 'Spring Boot 3', 'H2', 'JUnit 5']),
+    when: '2026.12 · v0.1 已开源',
+    href: VIDEOREC_REPO.href,
+    external: false,
+    cta: '读 VideoRec 案例',
+    repoUrl: VIDEOREC_REPO.repo,
+    published: true,
+    status: '已开源 · MIT · 51 测试',
+  },
+  {
+    id: 'PUB-03',
+    name: `${AI_ASK_REPO.name} v0.1`,
+    description: `${AI_ASK_REPO.summary} 22 张表、9,736 行、22 个指标；50 题覆盖 40 题、覆盖内 40/40 通过，10 题如实返回 UNSUPPORTED；43 个测试、28/28 seed oracle。没有 LLM、登录鉴权或多轮对话。`,
+    tags: stackFor(AI_ASK_REPO.projectId, ['Java 17', 'Spring Boot 3', 'H2', 'JUnit 5']),
+    when: '2026.12 · v0.1 已开源',
+    href: AI_ASK_REPO.href,
+    external: false,
+    cta: '读 AI 问数案例',
+    repoUrl: AI_ASK_REPO.repo,
+    published: true,
+    status: '已开源 · MIT · 43 测试',
+  },
+];
 
-const flagshipItems = flagshipProjects.map((project) => ({
-  id: `0${project.data.order}`,
-  name: project.data.cardTitle ?? project.data.title,
-  description: project.data.summary,
-  tags: project.data.stack.slice(0, 4),
-  when: '待排期',
-  href: `/projects/${project.id}/`,
-  external: false,
-  cta: '看设计拆解',
-  repoUrl: undefined,
-  published: false,
-  status: '计划中 · 尚未开始',
-}));
-
-const componentItems = components.map((item) => ({
+const componentItems: LayerItem[] = components.map((item) => ({
   id: item.id,
   name: item.name,
   description: item.description,
   tags: item.tags,
   when: item.when,
-  href: undefined,
-  external: false,
-  cta: undefined,
-  repoUrl: undefined,
-  published: false,
-  status: plannedStatus[item.status] ?? '计划中 · 尚未开始',
+  status: '未开始',
 }));
 
-const baselineItems = baseline
+const baselineItems: LayerItem[] = baseline
   ? [
       {
         id: baseline.id,
@@ -81,12 +102,7 @@ const baselineItems = baseline
         description: baseline.description,
         tags: baseline.tags,
         when: baseline.when,
-        href: undefined,
-        external: false,
-        cta: undefined,
-        repoUrl: undefined,
-        published: false,
-        status: plannedStatus[baseline.status] ?? '计划中 · 尚未开始',
+        status: '未开始',
       },
     ]
   : [];
@@ -94,37 +110,26 @@ const baselineItems = baseline
 const layers = [
   {
     no: 'L1',
-    en: 'MIT OPEN SOURCE',
-    title: '一个以 MIT 开源的仓库：先把边界写清楚',
-    intro: '已经发生的只有这一件：AI Debug Assistant 以 MIT License 开源，仓库、README 与许可证都能直接查。没有自动化测试，也没有量化评测数据；这些缺口同样写在明面上。',
-    items: [aiDebugItem],
+    en: 'MIT OPEN SOURCE · 3 REPOS',
+    title: '三个 MIT 仓库：两个已有可运行的 v0.1',
+    intro: 'AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1 都已以 MIT License 开源，仓库、README 与许可证都能直接查。自动化测试是 0 / 51 / 43；未实现的范围与实测限制写在各自 README 与案例页里。',
+    items: openSourceItems,
   },
   {
     no: 'L2',
-    en: 'PLANNED PROJECTS',
-    title: '两个计划项目：还没开始，先写清设计',
-    intro: 'VideoRec 与 AI 问数尚未开始：没有代码、仓库或实测数据。下面只是设计目标与验收线，是路线，不是成绩。',
-    items: flagshipItems,
-  },
-  {
-    no: 'L3',
-    en: 'PLANNED COMPONENTS',
-    title: '两个组件：只是计划，还没有拆',
-    intro: 'SafeSQL Guard 与 RecEval 都还没开始：它们会在相关项目启动后才拆出来，不提前写成已完成。',
+    en: 'NEXT · REUSABLE COMPONENTS',
+    title: '两个组件：待排期，还没拆',
+    intro: 'SafeSQL Guard 会从 AI 问数 v0.1 已内建的只读 SQL 校验、表 / 列白名单与参数绑定里拆出来；RecEval 会从 VideoRec v0.1 已有的压测与 200 用户回放脚本里抽出来。现在都还是待排期。',
     items: componentItems,
   },
   {
-    no: 'L4',
-    en: 'PLANNED BENCHMARK',
-    title: '一个公开复现：尚未开始',
-    intro: '计划用公开数据集跑通一条可复现的 baseline，把数据切分、随机种子、环境与指标口径写进 README。现在只有计划，没有代码、仓库或数字。',
+    no: 'L3',
+    en: 'NEXT · PUBLIC BENCHMARK',
+    title: '一个公开复现：待排期',
+    intro: 'VideoRec v0.1 已有固定 seed 的 MovieLens 1M 复现实验与原始结果；下一步补跨机器复现、长稳与混合读写，把步骤整理成可复用 baseline。',
     items: baselineItems,
   },
 ];
-
-const flagshipCount = String(flagshipProjects.length).padStart(2, '0');
-const componentCount = String(components.length).padStart(2, '0');
-const componentAndBenchmarkCount = String(components.length + (baseline ? 1 : 0)).padStart(2, '0');
 
 const releaseChecks = [
   '仓库有 LICENSE，README 写清功能、安装、配置、已知限制与数据来源；不把许可证留给读者猜',
@@ -137,7 +142,7 @@ const releaseChecks = [
 
 <BaseLayout
   title="开源贡献"
-  description={`公开进度与路线图：${AI_DEBUG_REPO.name} 已以 MIT License 开源（OSI 开源），暂无自动化测试、量化评测或上游 PR；VideoRec、AI 问数、可复用组件与公开复现仍是计划，尚未开始。`}
+  description={`三个 MIT 开源项目：${AI_DEBUG_REPO.name}、${VIDEOREC_REPO.name} v0.1 与 ${AI_ASK_REPO.name} v0.1；自动化测试 0 / 51 / 43，上游 PR 目前 0 个。下一步是拆 SafeSQL Guard / RecEval、补公开复现与提交上游小 PR。`}
 >
   <header class="contrib-hero">
     <div class="container contrib-hero__inner">
@@ -148,10 +153,10 @@ const releaseChecks = [
       </nav>
       <p class="eyebrow eyebrow--light">PUBLIC BUILD <span aria-hidden="true">/</span> 02</p>
       <div class="contrib-hero__grid">
-        <h1>MIT 已开源，<br /><em>其余仍是计划</em>。</h1>
+        <h1>三个仓库，<br /><em>都已 MIT 开源</em>。</h1>
         <div class="contrib-hero__side">
           <p>
-            目前有 1 个以 MIT License 开源的仓库：{AI_DEBUG_REPO.name}，一个 IntelliJ IDEA 排障插件。它没有自动化测试或量化评测数据；上游 PR 仍为 0。VideoRec、AI 问数、可复用组件、公开复现与后续上游贡献，全部尚未开始，只是计划。
+            目前已有 {OPEN_SOURCE_REPOS.length} 个以 MIT License 开源的仓库：{AI_DEBUG_REPO.name}、{VIDEOREC_REPO.name} v0.1 与 {AI_ASK_REPO.name} v0.1。自动化测试是 0 / 51 / 43，{AI_DEBUG_REPO.name} 的测试缺口也写在明面上；上游 PR 仍为 0。下一步只有拆 SafeSQL Guard / RecEval、补公开复现与提交小 PR。
           </p>
           <div class="contrib-hero__links">
             <a class="btn btn--light btn--small" href="#roadmap">看进度与路线图 <span class="arrow" aria-hidden="true">↓</span></a>
@@ -164,22 +169,22 @@ const releaseChecks = [
       <dl class="contrib-stats">
         <div>
           <dt class="mono">OPEN-SOURCE REPOS</dt>
-          <dd><strong>{openSourceCount}</strong><span>{AI_DEBUG_REPO.name} · MIT License</span></dd>
+          <dd><strong>{openSourceCount}</strong><span>AI Debug · VideoRec v0.1 · AI 问数 v0.1</span></dd>
         </div>
         <div>
-          <dt class="mono">PLANNED PROJECTS</dt>
-          <dd><strong>{flagshipCount}</strong><span>VideoRec · AI 问数 · 尚未开始</span></dd>
+          <dt class="mono">AUTOMATED TESTS</dt>
+          <dd><strong class="contrib-stats__triple">0 / 51 / 43</strong><span>AI Debug · VideoRec · AI 问数</span></dd>
         </div>
         <div>
-          <dt class="mono">COMPONENTS + BENCHMARK</dt>
-          <dd><strong>{componentAndBenchmarkCount}</strong><span>{componentCount} 组件 + 1 复现 · 尚未开始</span></dd>
+          <dt class="mono">NEXT: COMPONENTS</dt>
+          <dd><strong>{componentCount}</strong><span>SafeSQL Guard · RecEval · 待排期</span></dd>
         </div>
         <div>
           <dt class="mono">UPSTREAM PRs</dt>
-          <dd><strong>{upstreamPrCount}</strong><span>尚无上游 PR</span></dd>
+          <dd><strong>{upstreamPrCount}</strong><span>当前 0 · 目标 2–3 个</span></dd>
         </div>
       </dl>
-      <p class="contrib-hero__foot mono">AS OF {asOf}: {openSourceCount} MIT OPEN-SOURCE REPO · {upstreamPrCount} UPSTREAM PRs · {flagshipCount} PLANNED PROJECTS · NO AUTOMATED TESTS OR BENCHMARKS YET</p>
+      <p class="contrib-hero__foot mono">AS OF {asOf}: {openSourceCount} MIT OPEN-SOURCE REPOS · {upstreamPrCount} UPSTREAM PRs · 0 / 51 / 43 AUTOMATED TESTS · NEXT: {componentCount} COMPONENTS + 01 BENCHMARK</p>
     </div>
   </header>
 
@@ -187,9 +192,9 @@ const releaseChecks = [
     <div class="container contrib-status__inner">
       <span class="contrib-status__stamp mono">HONEST<br />STATUS</span>
       <div>
-        <p class="contrib-status__lead">已经发生的：一个以 MIT License 开源的仓库。</p>
+        <p class="contrib-status__lead">已经发生的：三个 MIT 仓库，两个已有可运行的 v0.1。</p>
         <p>
-          截至 {asOf}：已 MIT 开源仓库 <strong>1</strong> 个（{AI_DEBUG_REPO.name}）；已合并上游 PR <strong>0</strong> 个；没有自动化测试或量化评测数据。VideoRec 与 AI 问数尚未开始，没有代码、仓库或实测数据；组件、公开复现与后续上游贡献也都在计划中。下面把“已经发生”和“尚未开始”分开写。
+          截至 {asOf}：已 MIT 开源仓库 <strong>3</strong> 个（AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1）；自动化测试 <strong>0 / 51 / 43</strong> 个——AI Debug 没有测试，也如实标注；已合并上游 PR <strong>0</strong> 个。下一步是拆 SafeSQL Guard / RecEval、补公开复现与提交小 PR。下面把“已经开源”和“待排期”分开写。
         </p>
       </div>
       <a class="btn btn--ghost btn--small" href="/about/">读公开说明 <span class="arrow" aria-hidden="true">→</span></a>
@@ -200,11 +205,11 @@ const releaseChecks = [
     <div class="container">
       <div class="roadmap__head">
         <div>
-          <p class="eyebrow">THE ROADMAP <span aria-hidden="true">/</span> 从已开源到路线图</p>
+          <p class="eyebrow">THE ROADMAP <span aria-hidden="true">/</span> 从已开源到下一步</p>
           <h2 class="section-title" id="roadmap-title">MIT 开源只是第一步，<br />再拆<em>可复用的部分</em>。</h2>
         </div>
         <p class="section-dek">
-          {AI_DEBUG_REPO.name} 已以 MIT License 开源，但它还没有自动化测试或量化评测数据。推荐在线链路与 LLM 应用是两个方向；其余层都尚未开始，按实际启动与验证的进度来，没做完的不提前写成成绩。
+          三个仓库都已以 MIT License 开源，其中两个已有可运行的 v0.1：AI Debug Assistant 0 个测试，VideoRec 51 个，AI 问数 43 个。下一步只剩拆组件、补公开复现与上游小 PR；没做完的不提前写成成绩。
         </p>
       </div>
 
@@ -270,7 +275,7 @@ const releaseChecks = [
           <h2 class="section-title" id="license-title">MIT 开源，<br />复用有<em>明确许可</em>。</h2>
         </div>
         <p class="section-dek">
-          {AI_DEBUG_REPO.name} 仓库采用 MIT License（OSI 认可的开源许可证）。可以阅读、使用、修改与再分发；再分发时要保留版权与许可声明。许可证只覆盖插件本身，模型与 Loki 服务各受其自身条款约束。
+          三个仓库都采用 MIT License（OSI 认可的开源许可证）。可以阅读、使用、修改与再分发，包括商业用途；再分发时要保留版权与许可声明。AI Debug Assistant 接入的模型与 Loki 服务各受其自身条款约束；推荐与问数两个仓库的数据来源也在 README 里写明。
         </p>
       </div>
       <div class="license__grid">
@@ -286,12 +291,14 @@ const releaseChecks = [
         </article>
         <article class="license-card">
           <span class="mono">SCOPE / 当前事实</span>
-          <h3>许可证不等于测试报告</h3>
-          <p>MIT 许可证不改变项目当前的事实：没有自动化测试、量化评测或线上数据，也没有可报告的效果数字。接入的模型与 Loki 服务还各自受其自身条款约束。</p>
+          <h3>许可证不替数字背书</h3>
+          <p>MIT License 只说明代码可以怎样被使用，不证明效果：AI Debug Assistant 有 0 个测试；VideoRec 的压测与 AI 问数的 40/50 覆盖都注明了环境与口径。未实现的范围与许可证无关，一样要读 README。</p>
         </article>
       </div>
       <div class="license__links">
-        <a class="text-link" href={AI_DEBUG_REPO.repo} target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={AI_DEBUG_REPO.repo} target="_blank" rel="noopener noreferrer">AI Debug Assistant 仓库 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={VIDEOREC_REPO.repo} target="_blank" rel="noopener noreferrer">VideoRec 仓库 <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href={AI_ASK_REPO.repo} target="_blank" rel="noopener noreferrer">AI 问数仓库 <span aria-hidden="true">↗</span></a>
         <a class="text-link" href={aiDebugLicenseHref} target="_blank" rel="noopener noreferrer">读 MIT LICENSE <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="#upstream">目前上游 PR：0，看目标与方向 <span class="arrow" aria-hidden="true">→</span></a>
       </div>
@@ -306,19 +313,19 @@ const releaseChecks = [
       </div>
       <div class="contrib-why__grid">
         <article>
-          <span class="mono">01 / RECOMMENDATION · PLANNED</span>
+          <span class="mono">01 / RECOMMENDATION · v0.1</span>
           <h3>推荐在线链路</h3>
-          <p>计划中的 VideoRec：把 Java 后端、并发与超时、Redis 兜底、离线评测连成一个闭环。它要回答的是：模型分数之外，一个推荐请求怎样稳定地在预算内返回。</p>
+          <p>VideoRec v0.1：把 Java 后端、并发与超时、热门兜底、H2 持久化与离线评测连成一个可运行的闭环。它要回答的是：模型分数之外，一个推荐请求怎样稳定地在预算内返回。实测 P99 12.65 / 6.40 ms，不是生产 SLA。</p>
         </article>
         <article>
-          <span class="mono">02 / LLM APPLICATION · PLANNED</span>
+          <span class="mono">02 / LLM APPLICATION · v0.1</span>
           <h3>可审计的 NL2SQL</h3>
-          <p>计划中的 AI 问数：22 张 ERP 表、语义层口径、只读连接、SQL 校验与 50 题评测，把“模型会写 SQL”推进到“业务敢用这个数”。</p>
+          <p>AI 问数 v0.1：22 张 ERP 表、语义层口径、只读 SQL 校验与 50 题评测，把“模型会写 SQL”推进到“业务敢用这个数”。当前没有 LLM 与登录鉴权，覆盖 40/50。</p>
         </article>
         <article>
           <span class="mono">03 / AI TOOLING &amp; REUSABLE INFRA</span>
           <h3>从 IDE 排障到可复用组件</h3>
-          <p>AI Debug Assistant 已以 MIT License 开源：把完整上下文、补丁预览与使用边界写清楚。SafeSQL Guard 与 RecEval 仍是计划中的组件，尚未开始。</p>
+          <p>AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1 都已 MIT 开源。SafeSQL Guard 与 RecEval 是从这两个 v0.1 里下一步要拆的组件，待排期；目前还没有拆出来。</p>
         </article>
       </div>
     </div>
@@ -330,11 +337,11 @@ const releaseChecks = [
         <p class="eyebrow">RELEASE STANDARD <span aria-hidden="true">/</span> 发布门槛</p>
         <h2 class="section-title" id="standards-title">不数仓库个数，<br />数<em>能被使用的次数</em>。</h2>
         <p class="section-dek">
-          这五条是接下来每次发布的自查标准。AI Debug Assistant 已以 MIT License 开源，但还没有自动化测试、量化评测或线上数据；所以它标“MIT 开源”，同时把缺口写在明面上。
+          这五条是面向 v1.0 的发布门槛，不是对 v0.1 的追认。三个仓库都已 MIT 开源，也各自把缺口写在明面上：AI Debug Assistant 是 0 个自动化测试，VideoRec v0.1 有 51 个，AI 问数 v0.1 有 43 个。还没达到的，不写成已达到。
         </p>
         <div class="standards__note">
           <span class="mono">LICENSE STATUS</span>
-          <p><strong style="color: var(--ink)">AI Debug Assistant 已采用 MIT License（OSI 开源）</strong>。还没有发布的代码会在启动时确定许可证（原则上 MIT，若上游要求则跟随其 license）；数据与模型权重单独注明来源与使用限制。</p>
+          <p><strong style="color: var(--ink)">三个仓库都已采用 MIT License（OSI 开源）</strong>。许可证允许阅读、修改与再分发，但只覆盖各自仓库的代码；数据与模型权重单独注明来源与使用限制。下一步拆出的组件仍在待排期，不提前写成已完成。</p>
         </div>
       </div>
       <ul class="checklist">
@@ -358,7 +365,7 @@ const releaseChecks = [
           <h2 class="section-title" id="upstream-title">去做一个<em>好用户</em>，<br />再交一个小 PR。</h2>
         </div>
         <p class="section-dek section-dek--light">
-          上游贡献不是刷 commit：从实际踩到的版本问题、文档缺口和边界测试开始。以下是目标仓库与切入方向，都还只是计划；目前还没有 issue 或 PR，上游 PR 数为 0。
+          上游贡献不是刷 commit：从实际踩到的版本问题、文档缺口和边界测试开始。以下是目标仓库与切入方向，都待排期；目前还没有 issue 或 PR，上游 PR 数为 0。
         </p>
       </div>
 
@@ -375,7 +382,7 @@ const releaseChecks = [
                 <p class="upstream-item__direction mono">切入：{target.direction}</p>
               </div>
               <div class="upstream-item__side">
-                <span class="pill pill--light">{target.status} · 未提交</span>
+                <span class="pill pill--light">待排期 · 未提交</span>
                 <span class="mono">0 PRs</span>
               </div>
             </li>
@@ -397,7 +404,7 @@ const releaseChecks = [
     <div class="container">
       <div class="contrib-ladder__head">
         <p class="eyebrow">HOW IT HAPPENS <span aria-hidden="true">/</span> 我的贡献方式</p>
-        <h2 class="section-title" id="ladder-title">先公开一个能用的，<br />再成为<em>可被 review 的贡献者</em>。</h2>
+        <h2 class="section-title" id="ladder-title">三个能用的已公开，<br />下一步是<em>可被 review 的贡献</em>。</h2>
       </div>
       <ol class="ladder">
         {
@@ -538,6 +545,12 @@ const releaseChecks = [
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1.05;
+  }
+
+  .contrib-stats strong.contrib-stats__triple {
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
   .contrib-stats dd span {

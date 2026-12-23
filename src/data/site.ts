@@ -5,7 +5,7 @@
  */
 export const SITE = {
   draft: false,
-  draftNotice: '公开版 v1.0 · 公司与项目名称已脱敏，业绩数字保留简历口径',
+  draftNotice: '公开版 v1.1 · 三个 AI 项目已开源，公司与项目名称已脱敏',
   updatedAt: '2026-12-23',
   name: '马睿隆',
   nameEn: 'Mario',
@@ -38,7 +38,7 @@ export const SITE = {
   ],
   focus: ['AI 应用工程', 'Java 后端', '全栈开发'],
   targetRoles: ['AI 应用（RAG / NL2SQL / IDE 工具）', 'Java 后端 / 全栈开发'],
-  current: '已开源 AI Debug Assistant（MIT）；VideoRec 与 AI 问数还在计划中',
+  current: '已开源 AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1（均 MIT）；下一步拆可复用组件与上游 PR',
   closing: '如果你正在招 AI 应用或 Java 后端方向的人，欢迎聊聊怎么把系统落地。',
 } as const;
 

@@ -7,7 +7,7 @@ readingTime: "约 6 分钟"
 relatedProject: "ai-debug-assistant"
 ---
 
-> AI Debug Assistant 是我公开在 GitHub 上的 IntelliJ IDEA 排障插件。项目 2026 年 9 月公开源码，2026 年 12 月改用 MIT License 开源；它没有自动化测试、量化评测或线上数据。这篇复盘只谈已经写进代码的机制，以及几个我觉得必须拆开的权限。
+> AI Debug Assistant 是我公开在 GitHub 上的 IntelliJ IDEA 排障插件。项目 2026 年 9 月公开源码，2026 年 12 月改用 MIT License 开源；它没有自动化测试、量化评测或线上数据。站点现在有三个 MIT 开源项目，它是其中唯一没有测试与量化评测的一个。这篇复盘只谈已经写进代码的机制，以及几个我觉得必须拆开的权限。
 
 ## 先承认它不做什么
 
