@@ -5,7 +5,7 @@
 **线上地址：** <https://mario-ai-mrl.github.io/>  
 **公开仓库：** <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io>
 
-**当前状态（2026-12-23）：** 公开版 **v1.1**，`SITE.draft = false`。**三个 AI 项目均已以 MIT License 开源**：AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1；自动化测试 **0 / 51 / 43**（按此顺序），上游 PR **0** 个。站点已上线；**本文编写时线上最新成功部署是 v1.0 的 `04e8bbe`（run 51308733646）**，本版 v1.1 已在本地通过 check / build / QA，发布记录见「部署记录」。
+**当前状态（2026-12-23）：** 公开版 **v1.1**，`SITE.draft = false`。**三个 AI 项目均已以 MIT License 开源**：AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1；自动化测试 **0 / 51 / 43**（按此顺序），上游 PR **0** 个。v1.1 已上线：`e5795b8` 经 run 51325495031 成功部署，线上严格 QA 0 errors / 0 warnings；发布记录见「部署记录」。
 
 ## v1.1 更新（2026-12-23）
 
@@ -102,11 +102,12 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 | 截图表 | 7 张必选图全部重拍；`home-desktop` / `home-mobile` 已换为三项目新版；新增 `project-video-rec.png`、`project-ai-ask-data.png` 两张可选首屏；`projects-desktop` 1440×4901、`contact-desktop` 1440×3581 |
 | 仓库 / 外链 | 三个项目仓库、GitHub 个人主页、AI Debug LICENSE 与三个 upstream 仓库均 200；三仓当前均无 tag、无 release |
 | 移动端 | QA 的 375×812 横向溢出检查通过；新 `home-mobile` 375×812 人工目检通过 |
-| Actions | `Deploy to GitHub Pages` 已成功部署 5 次；最新一次为 `04e8bbe` / run [51308733646](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51308733646)（v1.0 线上） |
+| Actions | 截至 v1.1 内容上线，`Deploy to GitHub Pages` 已成功部署 6 次；v1.1 由 `e5795b8` / run [51325495031](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51325495031) 上线（success，2026-12-23 19:52 CST 开始） |
+| 线上复核 | `npm run qa -- --url https://mario-ai-mrl.github.io --strict`：**通过，0 errors、0 warnings**（15 页；520 条内部链接；17 个同源资源；sitemap 14/14）。首次运行出现一次 `/og.png` fetch failed；手工 HEAD / GET 确认 `200 image/png`、273362B 后重跑通过 |
 
 **内容扫描**：旧姓名、旧邮箱、占位邮箱、手机号、旧许可措辞与旧计划状态均已清除；`#needed`、`#fill`、`OPEN_CONFIRMATIONS` 无残留。仅两类有意保留的历史语境：`UPSTREAM_TARGETS` 的 3 个目标标为“尚未开始”（上游贡献确实尚未开始），以及文章里对比旧方案时列的“5 路召回”一行。`DraftBar` 组件保留，但 `SITE.draft = false` 时不渲染。
 
-**验证边界**：本地 QA 使用无头 Edge 检查 `dist/`，视口 1440×900 与 375×812；未覆盖 Safari / Firefox、真实微信内置浏览器与人工可访问性审查。**本文编写时没有做 v1.1 的线上复核**；线上抽查到的仍是 v1.0。v1.1 推送并部署后，建议用 `npm run qa -- --url https://mario-ai-mrl.github.io --strict` 复核。`--external` 的 GitHub 超时属网络瞬态 / 限流，以手工 HEAD 200 为人工复核依据。
+**验证边界**：本地 QA 使用无头 Edge 检查 `dist/`，视口 1440×900 与 375×812；未覆盖 Safari / Firefox、真实微信内置浏览器与人工可访问性审查。v1.1 的线上复核通过（见上表），但线上 QA 的首次运行出现过一次请求级的 `/og.png` fetch failed，属网络瞬态；该资源手工 HEAD / GET 均为 200，重跑通过。`--external` 的 GitHub 超时同属网络瞬态 / 限流，以手工 HEAD 200 为人工复核依据。
 
 ## 站点结构
 
@@ -202,7 +203,7 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 
 站点已上线：<https://mario-ai-mrl.github.io/>；公开仓库 <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io>（`main` 分支）。Pages 的 Source 是 **GitHub Actions**（不是 Deploy from a branch）。
 
-**最新部署记录（截至本 README）**：5 次 `Deploy to GitHub Pages` workflow 运行全部成功：
+**部署记录（截至 v1.1 内容上线，2026-12-23 19:54 CST）**：6 次 `Deploy to GitHub Pages` workflow 运行全部成功：
 
 | # | commit | run | 结果 |
 |---|---|---|---|
@@ -210,9 +211,10 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 | 2 | `d62630d` Document live deployment and verification | [51305823839](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51305823839) | success |
 | 3 | `ccd385f` Refresh experience narrative | [51307757562](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51307757562) | success |
 | 4 | `20aeb24` Record updated deployment and resume print details | [51308450022](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51308450022) | success |
-| 5 | `04e8bbe` Clarify deployment record wording（**最新成功，v1.0 线上**） | [51308733646](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51308733646) | success |
+| 5 | `04e8bbe` Clarify deployment record wording | [51308733646](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51308733646) | success |
+| 6 | `e5795b8` Feature VideoRec and AI Ask Data v0.1 across portfolio（**v1.1 内容上线**） | [51325495031](https://github.com/mario-ai-mrl/mario-ai-mrl.github.io/actions/runs/51325495031) | success |
 
-- **部署状态（截至本文编写，2026-12-23）**：`https://mario-ai-mrl.github.io/` 线上内容为 v1.0；`04e8bbe` 成功部署于 2026-12-23 18:24 CST（run created 10:24:10Z，updated 10:24:56Z），线上首页 200、sitemap 14 条。**本文编写时 v1.1 尚未推送，因此 v1.1 尚无线上运行记录**；推送到 `main` 后同一 workflow 会自动构建发布。发布后请以 Actions 最新一次 `Deploy to GitHub Pages` 记录为准，补记新 run，并用 `npm run qa -- --url https://mario-ai-mrl.github.io --strict` 复核。
+- **部署状态（截至 2026-12-23 19:54 CST）**：`https://mario-ai-mrl.github.io/` 线上内容为 **v1.1**；`e5795b8` 的 run 51325495031 于 2026-12-23 19:52:37 CST 开始（11:52:37Z）并成功，线上首页与项目页 200、sitemap 14 条，`qa --url https://mario-ai-mrl.github.io --strict` 0 errors / 0 warnings。README 的部署记录同步提交只改文档，仍会由同一 workflow 再部署一次，不改变站点内容；以 Actions 最新一次 `Deploy to GitHub Pages` 的记录为准。
 - **旧失败记录**：首次推送时，GitHub 曾按默认 “Deploy from a branch（main /）” 自动跑过一次 `pages-build-deployment`（run 51304946492，Jekyll）并失败。那是一次性记录；Source 改为 GitHub Actions 后不再走该路径，不是站点构建失败，也不是 v1.1 的部署结果。
 - **触发**：向 `main` 推送，或 Actions 页面手动 `workflow_dispatch`。`.github/workflows/pages.yml` 依次执行 `actions/checkout@v4` → `actions/setup-node@v4`（Node 24 + npm 缓存）→ `actions/configure-pages@v5`（`enablement: true`）→ `npm ci` → `npm run build`（`SITE_URL` 取 `steps.pages.outputs.base_url`）→ `actions/upload-pages-artifact@v3`（`dist`）→ `actions/deploy-pages@v4`。
 - **权限**：`contents: read`、`pages: write`、`id-token: write`；无手写密钥；`concurrency: pages`、`cancel-in-progress: false`；`github-pages` environment 指向部署 URL。
