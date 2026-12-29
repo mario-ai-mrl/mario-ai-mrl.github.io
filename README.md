@@ -5,12 +5,17 @@
 **线上地址：** <https://mario-ai-mrl.github.io/>  
 **公开仓库：** <https://github.com/mario-ai-mrl/mario-ai-mrl.github.io>
 
-**当前状态（2026-12-23）：** 公开版 **v1.1**，`SITE.draft = false`。**三个 AI 项目均已以 MIT License 开源**：AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1；自动化测试 **0 / 51 / 43**（按此顺序），上游 PR **0** 个。v1.1 已上线：`e5795b8` 经 run 51325495031 成功部署，线上严格 QA 0 errors / 0 warnings；发布记录见「部署记录」。
+**当前状态（2026-12-29 更新）：** 公开版 **v1.1**，`SITE.draft = false`。**三个 AI 项目均已以 MIT License 开源**：AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1；自动化测试 **0 / 52 / 43**（按此顺序），上游 PR **0** 个。v1.1 已上线：`e5795b8` 经 run 51325495031 成功部署，线上严格 QA 0 errors / 0 warnings；发布记录见「部署记录」。2026-12-29 新增 VideoRec 在线演示：<https://mario-videorec.onrender.com/>（Render 免费实例；冷启动约 50 秒，偶发召回超时按设计降级）。
+
+## 2026-12-29 更新
+
+- VideoRec 增加原生推荐前台并部署到 Render 免费实例：<https://mario-videorec.onrender.com/>（0.1 CPU / 512 MB，闲置约 15 分钟后休眠，首次访问约 50 秒唤醒；部署环境把召回超时放宽为单路 80ms / 整体 250ms，本地基准仍为 20/120ms）。
+- VideoRec 案例页补上线状态、演示入口、前台说明与公开许可边界；测试数更新为 **52/52**（31 单元 + 21 MockMvc 集成）。
 
 ## v1.1 更新（2026-12-23）
 
 - **三项目状态翻新**：VideoRec v0.1 与 AI 问数 v0.1 已开源（MIT）；AI Debug Assistant 于 2026.12 改用 MIT（`02d7f55`）。首页、项目、开源贡献、关于、简历、联系、404 与文章中的状态、数字和措辞同步为真实进度。
-- **数字统一**：VideoRec **51/51** 测试、两轮 1000 QPS × 30s 实测；AI 问数 **43/43** 测试、50 题覆盖 **40/50**（**未达 ≥45/50** 验收线）；AI Debug Assistant **0** 自动化测试、**0** 量化评测；**0** 上游 PR。
+- **数字统一**：VideoRec **52/52** 测试、两轮 1000 QPS × 30s 实测；AI 问数 **43/43** 测试、50 题覆盖 **40/50**（**未达 ≥45/50** 验收线）；AI Debug Assistant **0** 自动化测试、**0** 量化评测；**0** 上游 PR。
 - **脱敏与真实渠道**：工作经历保留 3 段，公司名 / 项目名用行业代称、业绩数字保留简历口径；联系页改为真实 GitHub（`mario-ai-mrl`）与邮箱（`774328384@qq.com`），不显示手机号；原 P0 待确认清单改为 3 条公开说明。
 - **交付面**：`robots.txt` 在 `SITE.draft = false` 时 `Allow: /` 并声明 Sitemap；7 张必选截图全部重拍（另新增 2 张项目首屏），README 同步。
 - **历史**：v1.0（2026-12-23 18:04 首次上线）是上一个公开版本，已被本版取代；其线上部署记录仍保留在「部署记录」中。
@@ -34,7 +39,7 @@
 | 项目 | 当前真实状态 | 能核验什么 |
 |---|---|---|
 | **AI Debug Assistant** | **MIT 开源**。2026.09 公开源码，2026.12 改用 MIT License（`02d7f55`）；构建版本 `0.1.0`，但无 tag / release、无自动化测试、无量化评测，也未上架 Marketplace | [仓库](https://github.com/mario-ai-mrl/ai-debug-assistant)、[LICENSE](https://github.com/mario-ai-mrl/ai-debug-assistant/blob/main/LICENSE.md)、[案例页](https://mario-ai-mrl.github.io/projects/ai-debug-assistant/)；`4 类`上下文、`4 家`模型后端、`0` 自建服务端 |
-| **VideoRec** | **v0.1 已开源 · MIT**（2026.12） | [仓库](https://github.com/mario-ai-mrl/videorec)、[案例页](https://mario-ai-mrl.github.io/projects/video-rec/)；4 路召回并行 + 配额融合 + 规则排序 + 过滤重排 + 热门兜底；**51/51** 测试（31 单元 + 20 MockMvc 集成）；两轮 **1000 QPS × 30s** 本机压测 0 错误，P99 12.65 / 6.40 ms，32 并发闭环 2603.2 QPS；无 Redis / MySQL 服务 / 向量召回 / 学习排序 / A/B / 离线评测，**本机单实例短时实测，不是生产 SLA** |
+| **VideoRec** | **v0.1 已开源 · MIT · 已上线**（2026.12） | [仓库](https://github.com/mario-ai-mrl/videorec)、[案例页](https://mario-ai-mrl.github.io/projects/video-rec/)、[在线演示](https://mario-videorec.onrender.com/)；4 路召回并行 + 配额融合 + 规则排序 + 过滤重排 + 热门兜底；**52/52** 测试（31 单元 + 21 MockMvc 集成）；两轮 **1000 QPS × 30s** 本机压测 0 错误，P99 12.65 / 6.40 ms，32 并发闭环 2603.2 QPS；无 Redis / MySQL 服务 / 向量召回 / 学习排序 / A/B / 离线评测，**本机单实例短时实测，不是生产 SLA**；Render 免费实例见案例页部署说明 |
 | **AI 问数** | **v0.1 已开源 · MIT**（2026.12） | [仓库](https://github.com/mario-ai-mrl/ai-ask-data)、[案例页](https://mario-ai-mrl.github.io/projects/ai-ask-data/)；语义层 + 确定性规则规划 + 参数化只读 SQL + H2；22 表 / 9,736 行 / 22 指标 / 13 分组查询；50 题覆盖 **40/50**（覆盖内 40/40，10 题 UNSUPPORTED，28 题给出数据答案）；**43/43** 测试 + 28/28 seed oracle；**未达 ≥45/50 验收线**；不调用 LLM，无登录鉴权 / 多轮 |
 
 **成熟度并不相同**：VideoRec 与 AI 问数明确是 v0.1；AI Debug Assistant 的构建版本是 `0.1.0`，但当前没有 release / tag、没有自动化测试与量化评测，仓库 README 也没有称它为 v0.1。页面已按这个口径写：三个项目都已 MIT 开源，其中两个（VideoRec、AI 问数）已有可运行的 v0.1；本文按仓库事实区分，不把它写成与另两项同等成熟度的发布版。
@@ -59,7 +64,7 @@
 
 | VideoRec 案例 · 首屏（1440×900） | AI 问数案例 · 首屏（1440×900） |
 |:---:|:---:|
-| [![VideoRec v0.1 案例首屏：4 路召回、两轮 1000 QPS 实测与 51/51 测试](docs/screenshots/project-video-rec.png)](docs/screenshots/project-video-rec.png) | [![AI 问数 v0.1 案例首屏：40/50 题覆盖、43/43 测试、22 表 9,736 行](docs/screenshots/project-ai-ask-data.png)](docs/screenshots/project-ai-ask-data.png) |
+| [![VideoRec v0.1 案例首屏：4 路召回、两轮 1000 QPS 实测与 52/52 测试](docs/screenshots/project-video-rec.png)](docs/screenshots/project-video-rec.png) | [![AI 问数 v0.1 案例首屏：40/50 题覆盖、43/43 测试、22 表 9,736 行](docs/screenshots/project-ai-ask-data.png)](docs/screenshots/project-ai-ask-data.png) |
 
 | 关于页 · 首屏（1440×900） | 联系页 · 桌面整页（1440×3581） |
 |:---:|:---:|
@@ -120,7 +125,7 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 | `/` | `src/pages/index.astro` | 首页：三项目、工作方式、构建日志、简介、文章与联系 |
 | `/projects/` | `src/pages/projects/index.astro` | 项目总览：三个 MIT 开源项目与下一步 |
 | `/projects/ai-debug-assistant/` | `src/content/projects/ai-debug-assistant.md` | AI Debug Assistant 案例（MIT；构建版本 0.1.0；无 release、0 测试） |
-| `/projects/video-rec/` | `src/content/projects/video-rec.md` | VideoRec v0.1 案例（MIT；51/51；1000 QPS 实测） |
+| `/projects/video-rec/` | `src/content/projects/video-rec.md` | VideoRec v0.1 案例（MIT；52/52；1000 QPS 实测） |
 | `/projects/ai-ask-data/` | `src/content/projects/ai-ask-data.md` | AI 问数 v0.1 案例（MIT；40/50 覆盖；43/43） |
 | `/writing/` | `src/pages/writing/index.astro` | 文章列表（按日期动态排序，4 篇） |
 | `/writing/confirm-send-and-apply/` | `src/content/posts/confirm-send-and-apply.md` | AI Debug Assistant 的边界设计复盘 |
@@ -173,7 +178,7 @@ npm run qa               # headless 浏览器 QA（检查 dist/）
 
 - **目标、验收线、实测分开写**。VideoRec 的 150ms 是设计预算；v0.1 的两轮 1000 QPS × 30s、0 错误、P99 12.65 / 6.40 ms 是本机单实例、短时、非独占实测，不是生产 SLA。AI 问数的 ≥45/50 是验收线，v0.1 全量覆盖 40/50 **未达线**；覆盖内 40/40 不能写成全量 40/40。28 道 ANSWERED 有独立 seed SQL 复核（28/28），但 10 题 UNSUPPORTED；6 道 REJECTED 也不能写成“零越权已达成”（v0.1 没有登录鉴权，`orgIds` 与 `permissions` 由请求自报）。
 - **AI Debug Assistant 的已完成事实**：2026.09 公开源码、2026.12 改用 MIT（`02d7f55`）；仓库有源码、README、LICENSE 与 Gradle 构建（版本 `0.1.0`），但 **0 自动化测试、0 量化评测、无 release / tag、未上架 Marketplace**。别把“已改用 MIT”写成“2026.09 起就是 MIT”，也别把它写成与另两项同等的 v0.1 发布版。
-- **VideoRec v0.1 的边界**：有 4 路召回、51/51 测试（31 单元 + 20 MockMvc 集成）、两轮 1000 QPS × 30s 本机实测、MovieLens 1M 固定 seed 复现与 200 用户回放；**没有** Redis / MySQL 服务 / 向量召回 / 学习排序 / A/B / 离线 Recall·NDCG·CTR 评测。150ms 预算的内部分配是设计目标，不当作实测结果。
+- **VideoRec v0.1 的边界**：有 4 路召回、52/52 测试（31 单元 + 21 MockMvc 集成）、两轮 1000 QPS × 30s 本机实测、MovieLens 1M 固定 seed 复现与 200 用户回放；**没有** Redis / MySQL 服务 / 向量召回 / 学习排序 / A/B / 离线 Recall·NDCG·CTR 评测。150ms 预算的内部分配是设计目标，不当作实测结果。2026-12-29 起有 Render 免费实例在线演示（0.1 CPU / 512 MB，冷启动约 50 秒；部署环境放宽超时为 80/250ms，偶发 timeout 按设计降级）。
 - **AI 问数 v0.1 的边界**：有 22 表 / 9,736 行 / 22 指标 / 13 分组查询、43/43 测试（6 个测试类）、28/28 seed oracle、50 题覆盖 40/50；**没有** LLM、登录鉴权、多轮、审计落表或生产存储；只在 H2 内存库的 MySQL 模式下验证。
 - **上游贡献 0**：`UPSTREAM_TARGETS` 的 3 个目标状态都是“尚未开始”；`EVIDENCE_CHAIN` 中的 SafeSQL Guard、RecEval、Public benchmark 2.0、Upstream contributions 都是 `planned` / 待排期，不能写成已完成。`BUILD_LOG` 中“待排期”的两条也不能写成已发生。
 - **脱敏与隐私**：公开内容不出现原雇主名、客户名、品牌名或真实项目名；使用“某…”与行业代称。不发布手机号、年龄、性别、证件照、住址、身份证、薪资期望；联系只走公开邮箱与 GitHub。没有统计、Cookie、外部字体或第三方嵌入。

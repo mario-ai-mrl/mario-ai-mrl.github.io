@@ -1,7 +1,7 @@
 ---
 title: "VideoRec v0.1：4 路召回、两级超时，以及两轮 1000 QPS 实测"
 cardTitle: "VideoRec"
-subtitle: "从 MovieLens 1M 到可运行推荐 API：4 路召回、配额融合、规则排序与热门兜底，带 51 个测试和可复现压测。"
+subtitle: "从 MovieLens 1M 到可运行推荐服务：4 路召回、配额融合、规则排序与热门兜底，带原生推荐前台、52 个测试和可复现压测。"
 eyebrow: "FLAGSHIP 01 · RECOMMENDATION SYSTEM"
 summary: "一个从零实现、单机可运行的短视频推荐 MVP：4 路召回并行、单路 20ms 超时、整体 120ms 截止，失败回退热门 Top200。两轮本机 1000 QPS × 30s 压测 0 错误，P99 12.65 / 6.40 ms——本机单实例短时实测，不是生产 SLA。"
 heroMark: "1000 QPS"
@@ -9,36 +9,39 @@ order: 1
 kind: "recommendation"
 theme: "dark"
 status: "shipped"
-statusLabel: "v0.1 已开源 · MIT"
+statusLabel: "v0.1 已开源 · MIT · 已上线"
 featured: true
-draftNote: "v0.1 已开源，代码采用 MIT License。页面数字来自 2026-12-23 的 README 与 docs/RESULTS.md：51 个测试、两轮 1000 QPS × 30s、闭环容量补测与 200 用户回放。均为本机、单实例、非独占环境的短时实测；没有 Redis、MySQL 服务、向量召回、学习排序或 A/B 实验，也不是生产 SLA。"
-role: "独立设计与实现：后端、数据、评测与压测"
+draftNote: "v0.1 已开源并上线，代码采用 MIT License。页面数字来自 2026-12-23 的 README 与 docs/RESULTS.md：52 个测试、两轮 1000 QPS × 30s、闭环容量补测与 200 用户回放。均为本机、单实例、非独占环境的短时实测；没有 Redis、MySQL 服务、向量召回、学习排序或 A/B 实验，也不是生产 SLA。"
+role: "独立设计与实现：后端、数据、评测、压测与前端"
 period: "2026.12 · v0.1 已开源"
 readingTime: "约 10 分钟"
-stack: ["Java 17", "Spring Boot 3.3", "H2", "Maven", "JUnit 5", "Python"]
+stack: ["Java 17", "Spring Boot 3.3", "H2", "Maven", "JUnit 5", "Python", "原生 JS", "Docker"]
 metrics:
   - value: "1000 QPS"
     label: "两轮 × 30s 实测"
     note: "0 错误 · P99 12.65 / 6.40 ms · 本机单实例"
-  - value: "51/51"
+  - value: "52/52"
     label: "自动化测试"
-    note: "31 单元 + 20 MockMvc 集成"
+    note: "31 单元 + 21 MockMvc 集成"
   - value: "4 路"
     label: "召回"
     note: "hot / itemcf / tag / new · 配额 30/40/20/10"
 repo: "https://github.com/mario-ai-mrl/videorec"
+demo: "https://mario-videorec.onrender.com/"
 highlights:
   - "4 路召回并行：单路 20ms 超时，整体 120ms 截止"
   - "两轮 1000 QPS × 30s：999.9 / 1000.0 QPS，P99 12.65 / 6.40 ms"
-  - "H2 + 进程内只读视图；51 个测试；200 用户回放"
-seoDescription: "VideoRec v0.1 是一个已开源的短视频推荐服务：4 路召回并行、20ms/120ms 两级超时、热门 Top200 兜底；51 个测试，两轮本机 1000 QPS × 30s 压测 P99 12.65 / 6.40 ms。"
+  - "H2 + 进程内只读视图；52 个测试；200 用户回放"
+  - "原生推荐前台：片单、搜索、详情、模拟播放，以及喜欢/收藏/看完的服务端状态恢复"
+  - "Render 在线演示：0.1 CPU 免费实例，闲置休眠、首次访问约 50 秒恢复"
+seoDescription: "VideoRec v0.1 是一个已开源的短视频推荐服务：4 路召回并行、20ms/120ms 两级超时、热门 Top200 兜底；52 个测试，两轮本机 1000 QPS × 30s 压测 P99 12.65 / 6.40 ms。"
 ---
 
 ## 01 / 一句话
 
-VideoRec v0.1 是一个从零实现、单机可运行的短视频推荐服务：MovieLens 1M 离线准备 → H2 持久化 → 4 路召回并行 → 配额融合 → 规则排序 → 过滤/打散 → 热门兜底 → 行为上报与请求日志。它不是一张架构图：代码、51 个测试、两轮 1000 QPS × 30s 压测和 200 用户回放，都在同一个 MIT 仓库里。
+VideoRec v0.1 是一个从零实现、单机可运行的短视频推荐服务：MovieLens 1M 离线准备 → H2 持久化 → 4 路召回并行 → 配额融合 → 规则排序 → 过滤/打散 → 热门兜底 → 行为上报与请求日志；上面还有一个原生 HTML/CSS/JS 推荐前台。它不是一张架构图：代码、52 个测试、两轮 1000 QPS × 30s 压测和 200 用户回放，都在同一个 MIT 仓库里。
 
-**可运行、可测试、可复现；仅后端 API，没有前端页面。** 代码与文档见 [mario-ai-mrl/videorec](https://github.com/mario-ai-mrl/videorec)。
+**可运行、可测试、可演示；后端 API + 原生推荐前台，已部署到 Render 免费实例。** 代码与文档见 [mario-ai-mrl/videorec](https://github.com/mario-ai-mrl/videorec)，在线演示见 <https://mario-videorec.onrender.com/>。
 
 ## 02 / 背景与目标
 
@@ -50,16 +53,17 @@ VideoRec v0.1 是一个从零实现、单机可运行的短视频推荐服务：
 
 ## 03 / 我的角色与边界
 
-个人项目。我负责数据准备脚本、H2 导入与进程内只读视图、4 路召回与超时编排、配额融合、规则排序、过滤重排、兜底、API、测试、压测与文档。
+个人项目。我负责数据准备脚本、H2 导入与进程内只读视图、4 路召回与超时编排、配额融合、规则排序、过滤重排、兜底、API、原生推荐前台、测试、压测与文档。
 
 | 范围 | 内容 | 口径 |
 |---|---|---|
 | 我实现 | 4 路召回、并行与超时、配额融合、规则排序、过滤重排、兜底、API、日志、测试与压测 | 推荐链路本体；没有使用推荐框架 |
 | 开源依赖 | Spring Boot 3.3.5、H2 2.2.224、JUnit 5 + MockMvc、Maven；Python 的 numpy / scipy 只用于数据准备 | 框架与库不算自研 |
 | 数据 | MovieLens 1M（GroupLens）＋ 确定性合成的元数据 / 时间线 | 数据按原 Usage License，不随仓库分发；代码才是 MIT |
-| 未实现 | Redis、MySQL 服务、向量召回、学习排序、A/B、鉴权、前端、Docker | 不在 v0.1 的范围内，也不计入验收 |
+| 已有但不在核心验收 | 原生静态推荐前台（`src/main/resources/static/`）、`deploy` 分支的 Docker 部署包 | 前台只调用已有 API；Docker 用于公网演示，不改变后端核心实现 |
+| 未实现 | Redis、MySQL 服务、向量召回、学习排序、A/B、鉴权 | 不在 v0.1 的范围内，也不计入验收 |
 
-**MovieLens 数据不是 MIT。** 仓库不包含原始或衍生的 MovieLens 数据文件；测试夹具是自造的小数据，与 University of Minnesota / GroupLens 无关联，也未获得其背书。
+**MovieLens 数据不是 MIT。** `main` 不含原始或衍生的 MovieLens 数据文件；`deploy` 分支仅在线演示附带由 MovieLens 1M 生成的 56.9 MB 紧凑 H2 快照（`rec_log` 已清空），仍受原 Usage License 约束，不在 MIT 覆盖范围内。测试夹具是自造的小数据，与 University of Minnesota / GroupLens 无关联，也未获得其背书。
 
 ## 04 / 架构：一次请求的完整路径
 
@@ -135,11 +139,11 @@ v0.1 只需要单机可复现：H2 file 负责 8 张表与上报、日志持久�
 
 响应采用 `non_null`：成功的正常响应不含 `fallbackReason` / `error`，客户端要按字段缺失处理。`count` 可能小于 `requestedCount`（目录不足或兜底可用不足）。`items` 带 `score`、`recallChannel` / `recallChannels`、`reason`；所有结果都来自真实请求链路。
 
-## 07 / 验证：51 个测试与两轮 1000 QPS
+## 07 / 验证：52 个测试与两轮 1000 QPS
 
 ### 自动化测试
 
-`mvn test` 为 **51/51 通过**：31 个单元测试 + 20 个 MockMvc 集成测试，0 failed / 0 error / 0 skipped。7 个测试类中，`QuotaFuserTest`（9）覆盖配额与去重，`RecallOrchestratorTest`（6）用可注入的慢 / 异常通道覆盖超时与降级，`RankingServiceTest`（5）与 `RerankServiceTest`（8）覆盖打分与打散，`TitlesTest`（3）覆盖标题归一化，`RecommendApiIntegrationTest`（14）与 `TimeoutFallbackIntegrationTest`（6）走 HTTP。
+`mvn test` 为 **52/52 通过**：31 个单元测试 + 21 个 MockMvc 集成测试，0 failed / 0 error / 0 skipped。7 个测试类中，`QuotaFuserTest`（9）覆盖配额与去重，`RecallOrchestratorTest`（6）用可注入的慢 / 异常通道覆盖超时与降级，`RankingServiceTest`（5）与 `RerankServiceTest`（8）覆盖打分与打散，`TitlesTest`（3）覆盖标题归一化，`RecommendApiIntegrationTest`（15）与 `TimeoutFallbackIntegrationTest`（6）走 HTTP。
 
 集成夹具是自造的 30 条视频 / 7 个用户 / 40 条行为 / 110 条相似关系，使用内存 H2 与固定时钟 `2027-01-15T08:00:00Z`，不依赖 `.local/`、MovieLens 或网络。测试还断言了真实语义：上报后下一次推荐立即生效；无历史用户走兜底；`user4` 已看全量时会 `filtered_empty` 并出现已看放宽。
 
@@ -160,7 +164,9 @@ v0.1 只需要单机可复现：H2 file 负责 8 张表与上报、日志持久�
 
 ## 08 / 演示与使用
 
-v0.1 没有前端、录屏或在线演示地址；可演示的是一条真正执行四路召回、返回结构化 trace 的 API，以及若干脚本。启动后：
+**在线演示**：<https://mario-videorec.onrender.com/>（Render 免费实例，Asia/Singapore；闲置约 15 分钟后休眠，首次访问约 50 秒唤醒）。页面可以切换观众 ID、看「这次推荐怎么来的」四路配额与耗时、按类目/片名筛选、查看详情与模拟播放、上报喜欢/收藏/看完并刷新恢复状态；对应 API 与脚本仍可直接调用。免费实例只有 0.1 CPU，部署环境把两处超时放宽为单路 80ms / 整体 250ms（本地基准仍是 20/120ms）；`tag` / `new` 偶发超时会按设计降级，`channelTrace` 会标 `timeout`。容器重启后演示数据恢复初始状态。
+
+本地启动后（默认 `http://127.0.0.1:8080/`）：
 
 ```bash
 curl "http://127.0.0.1:8080/api/v1/health"
@@ -176,15 +182,17 @@ curl "http://127.0.0.1:8080/api/v1/rec/logs?userId=1&limit=5"
 ## 09 / 局限与边界
 
 - **压测只覆盖一条窄路径**：localhost、单实例、非独占开发机、仅 `GET /api/v1/recommend`（含同步 `rec_log` 写入）、30 秒或 20 秒；未测上报写入与读的混合负载、冷启动、内存 / CPU 曲线、GC、长时间稳定性、跨机网络或多实例。两轮 P99 和 max 的差异说明有抖动，**不构成生产 SLA**。
+- **公网演示不是容量环境**：Render Free 只有 0.1 CPU / 512 MB，应用冷启动约 50 秒、闲置约 15 分钟后休眠；空闲后的前几次请求可能看到 1–3 路召回超时并按设计减少配额或回退热门。`deploy` 分支为展示部署放宽了超时（80ms / 250ms），不用于评估本机 20ms / 120ms 目标的达成情况；容器文件系统临时，重启后演示数据恢复初始状态，也没有持久化扩容或高可用。
 - **没有上中间件或模型**：没有 Redis / 分布式缓存、MySQL 服务 / 驱动、向量召回、学习排序、在线特征或模型更新。排序权重是手工设定，没有离线 Recall@K / NDCG@K 或 CTR / A/B 结果；200 用户回放只是行为合理性检查。
 - **数据与画像有合成成分**：MovieLens 1M 的评分被重排成回放时间线，作者、时长、发布时间、播放数等元数据是确定性合成；不能代表真实业务分布。
 - **运行边界**：单实例、单写者；`InMemoryStore` 启动后不刷新 ItemCF / 热榜；启动导入约 13.3 秒；`rec_log` 没有保留策略，持续写入会让 H2 文件增长；没有离线评估、覆盖率报告或 Java 侧 code coverage。
 - **接口语义**：`fallback=true` 是“结果来自兜底”而不是错误；`fallback` 请求来自随机抽到的无正反馈用户时是设计内行为。已看过滤只覆盖近 7 天 `actionType 3..7`，更早看过的可能再次出现；兜底第三、四轮会放宽已看并标在 `reason` 里。成功响应里缺失字段就是 null；`count` 可能小于 `requestedCount`。
 - **无鉴权、无限流**：任何能访问 8080 的客户端都可以写行为、读日志，只适合本地 demo；上报无幂等，同一 `requestId` 可重复写。`mvn` 冷缓存、其他 JVM / OS 与极端输入也没有系统测试。
+- **公网实例没有鉴权**：在线演示同样没有登录、限流或管理后台；任何人都可以调用行为上报和日志接口，因此它只作作品演示，不存真实个人信息。免费实例可能休眠并重置数据；不要把它当作生产服务。
 
 ## 10 / 复现与下一步
 
-前置：JDK 17+（本轮实测 21.0.10）、Maven 3.9+、Python 3.9+；只有数据准备需要 `numpy` 与 `scipy`。不需要 Docker、MySQL、Redis 或环境变量。
+前置：JDK 17+（本轮实测 21.0.10）、Maven 3.9+、Python 3.9+；只有数据准备需要 `numpy` 与 `scipy`。本地运行不需要 Docker、MySQL、Redis 或环境变量；在线演示的部署步骤在仓库 README「公网部署（Docker，`deploy` 分支）」。
 
 ```bash
 git clone https://github.com/mario-ai-mrl/videorec.git
@@ -212,9 +220,11 @@ python scripts/eval_replay.py --users 200 --seed 42 --data-dir .local
 | 核对项 | 位置 / 入口 | 内容 |
 |---|---|---|
 | 公开仓库与许可 | [mario-ai-mrl/videorec](https://github.com/mario-ai-mrl/videorec) · `LICENSE` | 代码 MIT（MovieLens 数据按原许可，不随仓库分发） |
+| 在线演示 | <https://mario-videorec.onrender.com/> | Render Free（0.1 CPU / 512 MB）上的可交互推荐前台；冷启动约 50 秒，偶发召回超时按设计降级 |
 | 功能与边界 | `README.md`「推荐链路 v1」「实现 vs 计划」「已知局限与风险」 | 4 路召回、20ms / 120ms、配额、排序、兜底、未实现项 |
 | 实测与条件 | `docs/RESULTS.md`、`docs/benchmarks/*.json`、`docs/replay-200.json` | 两轮 1000 QPS × 30s、闭环补测、200 用户回放、环境与原始分位数 |
-| 自动化测试 | `src/test/java/com/videorec/` | 7 个测试类、51/51（31 单元 + 20 集成） |
+| 推荐前台与状态 | `src/main/resources/static/`、`README.md`「前台页面」 | 片单、搜索、详情、模拟播放；喜欢/收藏/看完状态按观众 ID 回填；Headless Edge 联调记录 |
+| 自动化测试 | `src/test/java/com/videorec/` | 7 个测试类、52/52（31 单元 + 21 集成） |
 | 主要实现 | `src/main/java/com/videorec/{recall,ranking,service,web,data}/` | `RecallOrchestrator`、`QuotaFuser`、`RankingService`、`RerankService`、`FallbackService`、`DataBootstrap` 等 |
 | 数据与许可 | `README.md`「数据」、`scripts/prepare_data.py` | MovieLens 1M + 确定性合成元数据 / 时间线；`.local` 不入库 |
 | 复现命令 | `README.md`「Quick start」「基准与质量快照」 | prepare_data、mvn test、benchmark、eval_replay |

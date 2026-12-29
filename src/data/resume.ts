@@ -159,7 +159,7 @@ export const RESUME = {
         '单机可运行的短视频推荐 v0.1：4 路召回并行 → 配额融合 → 规则排序 → 过滤重排 → 热门兜底；MovieLens 1M 公开数据 + 合成回放，不含公司或客户数据。',
       points: [
         '4 路召回并行，单路 20ms 超时、整体 120ms 兜底；200 用户回放 0 fallback。',
-        '51 个测试；两轮 1000 QPS × 30s 本机压测 0 错误，P99 12.65 / 6.40 ms；32 并发闭环 2603.2 QPS。短时单实例，非生产 SLA。',
+        '52 个测试；两轮 1000 QPS × 30s 本机压测 0 错误，P99 12.65 / 6.40 ms；32 并发闭环 2603.2 QPS。短时单实例，非生产 SLA。',
         'H2 持久化；无 Redis / MySQL / 向量召回 / LTR / A/B；仅 GET /recommend 路径，时间线为合成回放。',
       ],
       stack: ['Java 17', 'Spring Boot', 'H2', 'Maven', 'JUnit 5', 'MockMvc'],

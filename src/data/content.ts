@@ -165,7 +165,7 @@ export const CONTRIBUTION_LADDER = [
   {
     step: '02',
     title: '把复用边界讲清楚',
-    body: '测试、README、许可证与已知限制要跟代码同仓。三个项目目前分别有 0 / 51 / 43 个自动化测试——AI Debug Assistant 的测试缺口也写在明面上。',
+    body: '测试、README、许可证与已知限制要跟代码同仓。三个项目目前分别有 0 / 52 / 43 个自动化测试——AI Debug Assistant 的测试缺口也写在明面上。',
   },
   {
     step: '03',
@@ -207,10 +207,10 @@ export const VIDEOREC_REPO = {
   status: 'v0.1 已开源',
   license: 'MIT License · OSI 开源',
   summary:
-    '单机可运行的短视频推荐 MVP：4 路召回并行、配额融合、规则排序、过滤重排与热门兜底，H2 持久化，带 51 个测试和可复现压测。',
+    '单机可运行的短视频推荐 MVP：4 路召回并行、配额融合、规则排序、过滤重排与热门兜底，H2 持久化，带 52 个测试和可复现压测。',
   facts: [
     { value: '1000 QPS', label: '两轮 × 30s 实测', note: '0 错误 · P99 12.65 / 6.40 ms' },
-    { value: '51/51', label: '自动化测试', note: 'JUnit 5 + MockMvc' },
+    { value: '52/52', label: '自动化测试', note: 'JUnit 5 + MockMvc' },
     { value: '4 路', label: '召回', note: 'hot / itemcf / tag / new' },
   ],
 };

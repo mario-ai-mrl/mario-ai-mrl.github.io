@@ -36,10 +36,10 @@ const readingOrder = [
   {
     no: '02',
     title: '再看 VideoRec',
-    detail: '看一个可运行的推荐 v0.1：4 路召回并行、热门兜底与 H2 持久化，51 个测试；两轮 1000 QPS × 30s 本机实测 P99 12.65 / 6.40 ms、0 错误。没有 Redis、向量召回或学习排序。',
+    detail: '看一个可运行的推荐 v0.1：4 路召回并行、热门兜底与 H2 持久化，52 个测试；两轮 1000 QPS × 30s 本机实测 P99 12.65 / 6.40 ms、0 错误。没有 Redis、向量召回或学习排序。',
     href: '/projects/video-rec/',
     external: false,
-    cta: 'v0.1 已开源 · 51 个测试',
+    cta: 'v0.1 已开源 · 52 个测试',
   },
   {
     no: '03',
@@ -62,7 +62,7 @@ const readingOrder = [
 
 <BaseLayout
   title="项目"
-  description={`${totalCount} 个已 MIT 开源的项目：AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1。都有公开仓库；VideoRec 与 AI 问数还有可运行的 v0.1。测试数 0 / 51 / 43，未实现的范围与实测口径各自写清。`}
+  description={`${totalCount} 个已 MIT 开源的项目：AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1。都有公开仓库；VideoRec 与 AI 问数还有可运行的 v0.1。测试数 0 / 52 / 43，未实现的范围与实测口径各自写清。`}
 >
   <header class="page-hero projects-hero">
     <div class="container page-hero__inner">
@@ -78,7 +78,7 @@ const readingOrder = [
       </p>
       <div class="page-hero__meta">
         <span class="pill pill--orange">{totalCount} 个项目 · 全部 MIT 开源</span>
-        <span class="pill">自动化测试 0 / 51 / 43</span>
+        <span class="pill">自动化测试 0 / 52 / 43</span>
         <span class="pill">0 个上游 PR · 下一步：组件与公开复现</span>
         <span class="pill">状态截至 {asOf}</span>
       </div>
@@ -147,7 +147,7 @@ const readingOrder = [
         otherProjects.length > 0 && (
           <>
             <p class="project-grid__label mono">ALSO OPEN SOURCE / {otherCount} 个 MIT 项目 · 都有可运行的 v0.1</p>
-            <p class="project-grid__note">VideoRec 与 AI 问数都已以 MIT License 开源：前者有 51 个自动化测试与两轮 1000 QPS 压测，后者覆盖 40/50 题、有 43 个测试。没有实现的范围也写在各自案例页与 README 里。</p>
+            <p class="project-grid__note">VideoRec 与 AI 问数都已以 MIT License 开源：前者有 52 个自动化测试与两轮 1000 QPS 压测，后者覆盖 40/50 题、有 43 个测试。没有实现的范围也写在各自案例页与 README 里。</p>
             <div class="project-grid">
               {otherProjects.map((project) => <ProjectCard project={project} />)}
             </div>
@@ -236,7 +236,7 @@ const readingOrder = [
       </div>
       <div class="projects-foot__side">
         <p>
-          截至 {asOf}：AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1 都已以 MIT License 开源，仓库、README 与许可证都能直接打开。自动化测试分别是 0 / 51 / 43；VideoRec 的压测与 AI 问数的 40/50 覆盖都注明了环境与口径。下一步只有拆组件、补公开复现与上游 PR——当前 0 个上游 PR。
+          截至 {asOf}：AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1 都已以 MIT License 开源，仓库、README 与许可证都能直接打开。自动化测试分别是 0 / 52 / 43；VideoRec 的压测与 AI 问数的 40/50 覆盖都注明了环境与口径。下一步只有拆组件、补公开复现与上游 PR——当前 0 个上游 PR。
         </p>
         <div class="projects-foot__actions">
           <a class="btn btn--light btn--small" href="/contributions/#license">看 MIT 许可证 <span class="arrow" aria-hidden="true">→</span></a>

@@ -68,7 +68,7 @@ const openSourceItems: LayerItem[] = [
     cta: '读 VideoRec 案例',
     repoUrl: VIDEOREC_REPO.repo,
     published: true,
-    status: '已开源 · MIT · 51 测试',
+    status: '已开源 · MIT · 52 测试',
   },
   {
     id: 'PUB-03',
@@ -112,7 +112,7 @@ const layers = [
     no: 'L1',
     en: 'MIT OPEN SOURCE · 3 REPOS',
     title: '三个 MIT 仓库：两个已有可运行的 v0.1',
-    intro: 'AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1 都已以 MIT License 开源，仓库、README 与许可证都能直接查。自动化测试是 0 / 51 / 43；未实现的范围与实测限制写在各自 README 与案例页里。',
+    intro: 'AI Debug Assistant、VideoRec v0.1 与 AI 问数 v0.1 都已以 MIT License 开源，仓库、README 与许可证都能直接查。自动化测试是 0 / 52 / 43；未实现的范围与实测限制写在各自 README 与案例页里。',
     items: openSourceItems,
   },
   {
@@ -142,7 +142,7 @@ const releaseChecks = [
 
 <BaseLayout
   title="开源贡献"
-  description={`三个 MIT 开源项目：${AI_DEBUG_REPO.name}、${VIDEOREC_REPO.name} v0.1 与 ${AI_ASK_REPO.name} v0.1；自动化测试 0 / 51 / 43，上游 PR 目前 0 个。下一步是拆 SafeSQL Guard / RecEval、补公开复现与提交上游小 PR。`}
+  description={`三个 MIT 开源项目：${AI_DEBUG_REPO.name}、${VIDEOREC_REPO.name} v0.1 与 ${AI_ASK_REPO.name} v0.1；自动化测试 0 / 52 / 43，上游 PR 目前 0 个。下一步是拆 SafeSQL Guard / RecEval、补公开复现与提交上游小 PR。`}
 >
   <header class="contrib-hero">
     <div class="container contrib-hero__inner">
@@ -156,7 +156,7 @@ const releaseChecks = [
         <h1>三个仓库，<br /><em>都已 MIT 开源</em>。</h1>
         <div class="contrib-hero__side">
           <p>
-            目前已有 {OPEN_SOURCE_REPOS.length} 个以 MIT License 开源的仓库：{AI_DEBUG_REPO.name}、{VIDEOREC_REPO.name} v0.1 与 {AI_ASK_REPO.name} v0.1。自动化测试是 0 / 51 / 43，{AI_DEBUG_REPO.name} 的测试缺口也写在明面上；上游 PR 仍为 0。下一步只有拆 SafeSQL Guard / RecEval、补公开复现与提交小 PR。
+            目前已有 {OPEN_SOURCE_REPOS.length} 个以 MIT License 开源的仓库：{AI_DEBUG_REPO.name}、{VIDEOREC_REPO.name} v0.1 与 {AI_ASK_REPO.name} v0.1。自动化测试是 0 / 52 / 43，{AI_DEBUG_REPO.name} 的测试缺口也写在明面上；上游 PR 仍为 0。下一步只有拆 SafeSQL Guard / RecEval、补公开复现与提交小 PR。
           </p>
           <div class="contrib-hero__links">
             <a class="btn btn--light btn--small" href="#roadmap">看进度与路线图 <span class="arrow" aria-hidden="true">↓</span></a>
@@ -173,7 +173,7 @@ const releaseChecks = [
         </div>
         <div>
           <dt class="mono">AUTOMATED TESTS</dt>
-          <dd><strong class="contrib-stats__triple">0 / 51 / 43</strong><span>AI Debug · VideoRec · AI 问数</span></dd>
+          <dd><strong class="contrib-stats__triple">0 / 52 / 43</strong><span>AI Debug · VideoRec · AI 问数</span></dd>
         </div>
         <div>
           <dt class="mono">NEXT: COMPONENTS</dt>
@@ -184,7 +184,7 @@ const releaseChecks = [
           <dd><strong>{upstreamPrCount}</strong><span>当前 0 · 目标 2–3 个</span></dd>
         </div>
       </dl>
-      <p class="contrib-hero__foot mono">AS OF {asOf}: {openSourceCount} MIT OPEN-SOURCE REPOS · {upstreamPrCount} UPSTREAM PRs · 0 / 51 / 43 AUTOMATED TESTS · NEXT: {componentCount} COMPONENTS + 01 BENCHMARK</p>
+      <p class="contrib-hero__foot mono">AS OF {asOf}: {openSourceCount} MIT OPEN-SOURCE REPOS · {upstreamPrCount} UPSTREAM PRs · 0 / 52 / 43 AUTOMATED TESTS · NEXT: {componentCount} COMPONENTS + 01 BENCHMARK</p>
     </div>
   </header>
 
@@ -194,7 +194,7 @@ const releaseChecks = [
       <div>
         <p class="contrib-status__lead">已经发生的：三个 MIT 仓库，两个已有可运行的 v0.1。</p>
         <p>
-          截至 {asOf}：已 MIT 开源仓库 <strong>3</strong> 个（AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1）；自动化测试 <strong>0 / 51 / 43</strong> 个——AI Debug 没有测试，也如实标注；已合并上游 PR <strong>0</strong> 个。下一步是拆 SafeSQL Guard / RecEval、补公开复现与提交小 PR。下面把“已经开源”和“待排期”分开写。
+          截至 {asOf}：已 MIT 开源仓库 <strong>3</strong> 个（AI Debug Assistant、VideoRec v0.1、AI 问数 v0.1）；自动化测试 <strong>0 / 52 / 43</strong> 个——AI Debug 没有测试，也如实标注；已合并上游 PR <strong>0</strong> 个。下一步是拆 SafeSQL Guard / RecEval、补公开复现与提交小 PR。下面把“已经开源”和“待排期”分开写。
         </p>
       </div>
       <a class="btn btn--ghost btn--small" href="/about/">读公开说明 <span class="arrow" aria-hidden="true">→</span></a>
@@ -209,7 +209,7 @@ const releaseChecks = [
           <h2 class="section-title" id="roadmap-title">MIT 开源只是第一步，<br />再拆<em>可复用的部分</em>。</h2>
         </div>
         <p class="section-dek">
-          三个仓库都已以 MIT License 开源，其中两个已有可运行的 v0.1：AI Debug Assistant 0 个测试，VideoRec 51 个，AI 问数 43 个。下一步只剩拆组件、补公开复现与上游小 PR；没做完的不提前写成成绩。
+          三个仓库都已以 MIT License 开源，其中两个已有可运行的 v0.1：AI Debug Assistant 0 个测试，VideoRec 52 个，AI 问数 43 个。下一步只剩拆组件、补公开复现与上游小 PR；没做完的不提前写成成绩。
         </p>
       </div>
 
@@ -337,7 +337,7 @@ const releaseChecks = [
         <p class="eyebrow">RELEASE STANDARD <span aria-hidden="true">/</span> 发布门槛</p>
         <h2 class="section-title" id="standards-title">不数仓库个数，<br />数<em>能被使用的次数</em>。</h2>
         <p class="section-dek">
-          这五条是面向 v1.0 的发布门槛，不是对 v0.1 的追认。三个仓库都已 MIT 开源，也各自把缺口写在明面上：AI Debug Assistant 是 0 个自动化测试，VideoRec v0.1 有 51 个，AI 问数 v0.1 有 43 个。还没达到的，不写成已达到。
+          这五条是面向 v1.0 的发布门槛，不是对 v0.1 的追认。三个仓库都已 MIT 开源，也各自把缺口写在明面上：AI Debug Assistant 是 0 个自动化测试，VideoRec v0.1 有 52 个，AI 问数 v0.1 有 43 个。还没达到的，不写成已达到。
         </p>
         <div class="standards__note">
           <span class="mono">LICENSE STATUS</span>
